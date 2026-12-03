@@ -272,3 +272,10 @@ footer a:hover{color:#F6D9B6}
 .reveal.in{opacity:1;transform:none}
 @media (max-width:960px){.tcats{grid-template-columns:1fr 1fr 1fr;gap:12px}.tcol{grid-template-columns:1fr;gap:28px}.tcases{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.brand{padding:80px 0}.brand h2{font-size:28px}.big{padding:76px 0}.big .head h2{font-size:26px}.tcats{grid-template-columns:1fr}.tcat{aspect-ratio:16/10}.task{padding:80px 0}.task h2{font-size:24px}}
+
+/* メニューの今いる場所・写真のない事例 */
+.gnav ul a[aria-current]{color:var(--kakishibu)}
+.gnav .menu a[aria-current]{color:var(--kakishibu);font-weight:700}
+.case.nt{grid-template-columns:1fr}
+a.case:hover b{color:var(--kakishibu)}
+@media (max-width:600px){.btn.o{margin-left:0}.tcenter .btn{margin:8px 4px 0}}

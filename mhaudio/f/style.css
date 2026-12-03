@@ -246,3 +246,9 @@ footer ul{list-style:none;font-size:13px;line-height:2}
  footer .fg > div:first-child{grid-column:1/-1}
  .badge{font-size:10px;right:8px;bottom:8px;padding:5px 8px}
 }
+
+/* メニューの今いる場所 */
+.gnav a[aria-current]{color:var(--kakishibu)}
+.mnav nav a[aria-current]{color:var(--kakishibu);font-weight:700}
+.cases a.case{display:block}
+.cat .kicker{letter-spacing:.2em;margin-bottom:2px}
