@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ja">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH audio 世界最小の本格オーディオ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="index.html">MH audio<small>エムエイチオーディオ</small></a>
+  <nav class="gnav" aria-label="グローバルナビ">
+   <a href="category/index.html">カテゴリ</a>
+   <a href="column/index.html">コラム</a>
+   <a class="cta" href="contact.html">お問い合わせ</a>
+  </nav>
+  <details class="mnav"><summary>メニュー</summary>
+   <nav aria-label="グローバルナビ（スマホ）">
+    <a href="category/index.html">カテゴリ</a><a href="column/index.html">コラム</a>
+    <a href="contact.html">お問い合わせ</a>
+   </nav>
+  </details>
+ </div>
+</header>
+<main>
+
+<div class="top">
+<div class="hero">
+ <img src="../img/waon_17.jpg" alt="ノートパソコンの両脇に置いたWAON">
+ <div class="cp wrap">
+  <p class="k">MH audio　長野県富士見町の小さな工房から</p>
+  <h1>世界最小の、<br>本格オーディオ。</h1>
+  <a href="#play">部屋に置いてみる</a>
+ </div>
+</div>
+<div id="play">
+<div class="stage">
+ <div class="wrap">
+  <p class="kicker">世界最小の本格オーディオ　長野県富士見町の小さな工房から</p>
+  <h1>部屋に、置いてみる。</h1>
+  <p class="lead">CDジャケットほどのスピーカーを、あなたの部屋のどこに置くか。見取り図の上でスピーカー2台と、聞く場所を動かしてみてください。置き方で、聞こえ方が変わります。</p>
+
+  <div class="play">
+   <div>
+    <div class="step">
+     <h3><span>一</span>部屋をえらぶ</h3>
+     <p>見本の部屋を選ぶか、お部屋の写真を入れてください。見取り図が描かれます。</p>
+     <div class="rooms" id="rooms">
+      <button data-room="desk" class="on">書斎・机</button>
+      <button data-room="living">リビング</button>
+      <button data-room="cafe">カフェ</button>
+     </div>
+     <label class="up">お部屋の写真を入れる<input type="file" id="photo" accept="image/*"></label>
+     <div class="thumb" id="thumb"><img id="thumbImg" alt="入れていただいたお部屋の写真"></div>
+    </div>
+    <div class="step">
+     <h3><span>二</span>スピーカーを置く</h3>
+     <p>茶色の箱（左・右）を指やマウスで動かします。点線の枠がおすすめの置き場所の目安です。</p>
+    </div>
+    <div class="step">
+     <h3><span>三</span>聞く場所に立つ・座る</h3>
+     <p>黒い丸が、あなたです。動かすと左右の聞こえ方・音量・こもり方が変わります。</p>
+     <div class="ctl"><button id="playBtn">音を鳴らす</button><button id="stopBtn">止める</button></div>
+     <p class="note">見本の音です。実際の音は試聴でお確かめください。</p>
+    </div>
+   </div>
+
+   <div class="plan">
+    <div class="plan-top"><span id="roomName">書斎・机の見取り図（上から見た図）</span><span>スピーカー WAON ×2 ／ アンプ DA-1</span></div>
+    <svg id="room" viewBox="0 0 480 340" role="img" aria-label="部屋の見取り図。スピーカー2台と聞く人の印を動かせます">
+     <g id="furn" class="furn"></g>
+     <path id="wall" class="wall" d=""></path>
+     <polygon id="tri" class="tri" points=""></polygon>
+     <rect id="g0" class="ghost" width="30" height="24" rx="2"></rect>
+     <rect id="g1" class="ghost" width="30" height="24" rx="2"></rect>
+     <g id="s0" class="spk"><circle class="wave" r="8"></circle><rect x="-12" y="-9" width="24" height="18" rx="2"></rect><text y="4" text-anchor="middle" fill="#fff">左</text></g>
+     <g id="s1" class="spk"><circle class="wave" r="8"></circle><rect x="-12" y="-9" width="24" height="18" rx="2"></rect><text y="4" text-anchor="middle" fill="#fff">右</text></g>
+     <g id="L" class="lis"><circle r="16" fill="rgba(43,43,43,.08)"></circle><circle class="b" r="9"></circle><text y="30" text-anchor="middle" fill="#2B2B2B">あなた</text></g>
+    </svg>
+    <div class="meters">
+     <div class="meter"><b>左右のバランス</b><div class="bar c"><i id="mPan"></i></div><span id="tPan">まんなか</span></div>
+     <div class="meter"><b>音量</b><div class="bar"><i id="mVol"></i></div><span id="tVol">ちょうどよい</span></div>
+     <div class="meter"><b>こもり方</b><div class="bar"><i id="mLp"></i></div><span id="tLp">すっきり</span></div>
+    </div>
+    <div class="advice" id="advice"><b>置き方の目安：</b>あなたと2台のスピーカーが、同じ長さの三角形になる位置。</div>
+   </div>
+  </div>
+ </div>
+</div>
+</div>
+<div class="brand">
+ <div class="wrap">
+  <h2>小さな音でも、<br>奥まで届く。</h2>
+  <p>CDジャケットほどの箱から、柔らかく自然な響き。<br>机の上にも、お店にも、ホテルの客室にも。</p>
+ </div>
+</div>
+<section>
+ <div class="wrap">
+  <div class="sh"><p class="kicker">CATEGORY</p><h2>選ぶものへ</h2></div>
+  <div class="cats"><a class="cat" href="category/speakers.html"><img src="../img/waon_10.jpg" alt="スピーカー"><div class="b"><h3>スピーカー<small>小型スピーカー</small></h3><p>WAON・WAON wn・WAON take・KION。比較表もあります。</p><span class="go">スピーカーの一覧へ</span></div></a><a class="cat" href="category/amps.html"><img src="../img/ua1_11.jpg" alt="アンプ"><div class="b"><h3>アンプ<small>手のひらに乗る大きさ</small></h3><p>真空管の UA-1 と、小型の DA-1。</p><span class="go">アンプの一覧へ</span></div></a><a class="cat" href="category/headphone-amps.html"><img src="../img/ha11_02.jpg" alt="ヘッドホンアンプ"><div class="b"><h3>ヘッドホンアンプ<small></small></h3><p>持ち歩ける HA-1。HA-11 はオーディオ銘機賞2014 受賞（販売終了）。</p><span class="go">ヘッドホンアンプの一覧へ</span></div></a></div>
+ </div>
+</section>
+<section>
+ <div class="wrap tcol">
+  <img src="../img/waon_17.jpg" alt="机に置いたWAON">
+  <div>
+   <p class="kicker">COLUMN</p><h2 style="font-size:30px">迷う順番に読めるコラム</h2>
+   <ul><li><a href="column/article.html">パッシブスピーカーって何？アンプは要る？</a></li><li><a href="column/index.html">真空管とデジタル、何が違う？</a></li></ul>
+   <a class="btn" href="column/index.html">コラムの一覧へ</a>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <div class="sh"><p class="kicker">CASES</p><h2>お客様の置き方</h2></div>
+  <div class="cases">
+   <div class="case"><img src="../img/katakura_03.jpg" alt="かたくらシルクホテルの客室"><b>かたくらシルクホテル 様</b><span>長野県諏訪市・ホテル</span><p>全ての客室に WAON のオーディオセット。</p></div>
+   <div class="case"><img src="../img/tsutaya_07.jpg" alt="六本木蔦屋書店の店内"><b>六本木蔦屋書店 様</b><span>東京都港区・書店</span><p>広い店内のBGMに WAON。</p></div>
+   <div class="case"><img src="../img/manruyama_03.jpg" alt="万る山の客席"><b>和食レストラン「万る山」様</b><span>長野県安曇野市・飲食店</span><p>照明のレールと受付カウンターに。</p></div>
+   <div class="case"><img src="../img/bayfm_02.jpg" alt="ベイエフエムのロビーの壁に付けたWAON"><b>ベイエフエム「bayfm78」様</b><span>千葉県千葉市・放送局</span><p>本社ロビーの壁の金具に取り付け。</p></div>
+  </div>
+ </div>
+</section>
+<section class="cta-b">
+ <div class="wrap">
+  <h2>この置き方で、相談する</h2>
+  <p>カートはありません。メールで使う場所をうかがってから、ご提案します。</p>
+  <a class="btn" href="contact.html">相談する</a>
+ </div>
+</section>
+</div>
+</main>
+<footer>
+ <div class="wrap fg">
+  <div><p class="lg">MH audio</p><p>エムエイチオーディオ<br>長野県諏訪郡富士見町<br>世界最小の本格オーディオ</p></div>
+  <div><h4>カテゴリ</h4><ul><li><a href="category/speakers.html">スピーカー</a></li><li><a href="category/amps.html">アンプ</a></li><li><a href="category/headphone-amps.html">ヘッドホンアンプ</a></li></ul></div>
+  <div><h4>読む</h4><ul><li><a href="column/index.html">コラム</a></li><li><a href="index.html#play">部屋に置いてみる</a></li></ul></div>
+  <div><h4>このサイトについて</h4><ul><li><a href="contact.html">お問い合わせ</a></li></ul></div>
+ </div>
+ <div class="wrap"><p style="margin-top:24px;font-size:11.5px;color:var(--sumi2)">© MH audio</p></div>
+</footer>
+<div class="badge">デザイン提案（株式会社hoshimi）／実際のサイトではありません</div>
+<script>
+(function(){
+const svg=document.getElementById('room');
+const NS='http://www.w3.org/2000/svg';
+const ROOMS={
+ desk:{name:'書斎・机',wall:'M20 20 H460 V320 H300 M240 320 H20 Z',
+  furn:[['rect',150,40,180,60,'机'],['rect',30,200,90,110,'本棚'],['rect',360,220,90,90,'ソファ']],
+  s:[[185,70],[295,70]],l:[240,175]},
+ living:{name:'リビング',wall:'M20 20 H200 M260 20 H460 V320 H20 Z',
+  furn:[['rect',150,30,180,30,'テレビ台'],['rect',140,220,200,70,'ソファ'],['rect',190,140,100,50,'テーブル']],
+  s:[[130,50],[350,50]],l:[240,250]},
+ cafe:{name:'カフェ',wall:'M20 20 H460 V320 H120 M60 320 H20 Z',
+  furn:[['rect',30,30,200,40,'カウンター'],['circle',330,110,28,'席'],['circle',330,230,28,'席'],['circle',180,200,28,'席']],
+  s:[[60,90],[420,40]],l:[260,180]}
+};
+let st={room:'desk',s:[[0,0],[0,0]],l:[0,0]};
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function loadRoom(key){
+ const R=ROOMS[key];st.room=key;
+ st.s=R.s.map(p=>p.slice());st.l=R.l.slice();
+ svg.classList.remove('drawn');void svg.getBoundingClientRect();
+ document.getElementById('wall').setAttribute('d',R.wall);
+ const f=document.getElementById('furn');f.innerHTML='';
+ R.furn.forEach(it=>{
+  if(it[0]==='rect'){f.appendChild(el('rect',{x:it[1],y:it[2],width:it[3],height:it[4],rx:4}));
+   const t=el('text',{x:it[1]+it[3]/2,y:it[2]+it[4]/2+4,'text-anchor':'middle'});t.textContent=it[5];f.appendChild(t)}
+  else{f.appendChild(el('circle',{cx:it[1],cy:it[2],r:it[3]}));
+   const t=el('text',{x:it[1],y:it[2]+4,'text-anchor':'middle'});t.textContent=it[4];f.appendChild(t)}
+ });
+ requestAnimationFrame(()=>svg.classList.add('drawn'));
+ document.getElementById('roomName').textContent=R.name+'の見取り図（上から見た図）';
+ const at=document.getElementById('att');if(at)at.textContent='上の見取り図（'+R.name+'）の置き方を、相談に添えます。';
+ update();
+}
+// 写真を入れたら、見取り図を描き直す演出
+document.getElementById('photo').addEventListener('change',e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ const img=document.getElementById('thumbImg');img.src=URL.createObjectURL(f);
+ document.getElementById('thumb').style.display='block';
+ document.querySelectorAll('#rooms button').forEach(b=>b.classList.remove('on'));
+ loadRoom('living');
+ document.getElementById('roomName').textContent='お写真のお部屋の見取り図（見本）';
+});
+document.querySelectorAll('#rooms button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#rooms button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ document.getElementById('thumb').style.display='none';loadRoom(b.dataset.room);
+}));
+
+// ドラッグ
+function pt(ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+ return [Math.max(30,Math.min(450,q.x)),Math.max(30,Math.min(310,q.y))]}
+let drag=null;
+[['s0',0],['s1',1],['L',-1]].forEach(([id,i])=>{
+ const g=document.getElementById(id);
+ g.addEventListener('pointerdown',ev=>{drag=i;g.setPointerCapture(ev.pointerId);ev.preventDefault()});
+ g.addEventListener('pointermove',ev=>{if(drag!==i)return;const p=pt(ev);if(i<0)st.l=p;else st.s[i]=p;update()});
+ g.addEventListener('pointerup',()=>{drag=null});
+ g.addEventListener('pointercancel',()=>{drag=null});
+});
+
+// 計算と表示
+function calc(){
+ const [lx,ly]=st.l;const mx=(st.s[0][0]+st.s[1][0])/2,my=(st.s[0][1]+st.s[1][1])/2;
+ const fa=Math.atan2(my-ly,mx-lx);
+ return st.s.map(([x,y])=>{
+  const d=Math.hypot(x-lx,y-ly);let a=Math.atan2(y-ly,x-lx)-fa;
+  while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;
+  const pan=Math.max(-1,Math.min(1,Math.sin(a)));
+  const gain=Math.min(1.2,90/(40+d));
+  const off=Math.abs(a);
+  const wallNear=Math.min(x-20,460-x,y-20,320-y)<22?0.6:1;
+  const lp=Math.max(500,(16000-d*28)*Math.max(.2,Math.cos(Math.min(off,1.5)))*wallNear);
+  return {d,pan,gain,lp};
+ });
+}
+function update(){
+ st.s.forEach((p,i)=>document.getElementById('s'+i).setAttribute('transform','translate('+p[0]+' '+p[1]+')'));
+ document.getElementById('L').setAttribute('transform','translate('+st.l[0]+' '+st.l[1]+')');
+ // おすすめ：聞く場所から見て正三角形になる2点
+ const [lx,ly]=st.l;const mx=(st.s[0][0]+st.s[1][0])/2,my=(st.s[0][1]+st.s[1][1])/2;
+ const fa=Math.atan2(my-ly,mx-lx);const D=Math.max(90,Math.min(170,Math.hypot(mx-lx,my-ly)));
+ const g=[-1,1].map(sg=>{const a=fa+sg*Math.PI/6;return [Math.max(35,Math.min(445,lx+D*Math.cos(a))),Math.max(35,Math.min(305,ly+D*Math.sin(a)))]});
+ g.forEach((p,i)=>{const r=document.getElementById('g'+i);r.setAttribute('x',p[0]-15);r.setAttribute('y',p[1]-12)});
+ document.getElementById('tri').setAttribute('points',[st.l,st.s[0],st.s[1]].map(p=>p.join(',')).join(' '));
+ const c=calc();
+ const pan=(c[0].gain*c[0].pan+c[1].gain*c[1].pan)/(c[0].gain+c[1].gain);
+ const vol=Math.min(1,(c[0].gain+c[1].gain)/1.6);
+ const lp=(c[0].lp+c[1].lp)/2;const muff=Math.max(0,Math.min(1,1-lp/14000));
+ const mp=document.getElementById('mPan');mp.style.left=(50+pan*45)+'%';
+ document.getElementById('tPan').textContent=Math.abs(pan)<.12?'まんなか':(pan<0?'左に寄っている':'右に寄っている');
+ document.getElementById('mVol').style.width=(vol*100)+'%';
+ document.getElementById('tVol').textContent=vol>.85?'大きめ':vol>.45?'ちょうどよい':'小さめ';
+ document.getElementById('mLp').style.width=(muff*100)+'%';
+ document.getElementById('tLp').textContent=muff<.35?'すっきり':muff<.65?'少しこもる':'こもっている';
+ const d0=c[0].d,d1=c[1].d,ds=Math.hypot(st.s[0][0]-st.s[1][0],st.s[0][1]-st.s[1][1]);
+ const ok=Math.abs(d0-d1)<25&&Math.abs(ds-(d0+d1)/2)<35;
+ document.getElementById('advice').innerHTML=ok?'<b>よい置き方です：</b>あなたと2台が、ほぼ同じ長さの三角形になっています。':'<b>置き方の目安：</b>点線の枠の位置に寄せると、あなたと2台が同じ長さの三角形になります。';
+ if(A.ctx){const t=A.ctx.currentTime;c.forEach((v,i)=>{A.ch[i].g.gain.setTargetAtTime(v.gain*.5,t,.05);A.ch[i].p.pan.setTargetAtTime(v.pan,t,.05);A.ch[i].f.frequency.setTargetAtTime(v.lp,t,.05)})}
+}
+
+// 見本の音（Web Audio で合成した短いループ）
+const A={ctx:null,ch:[],timer:null,next:0,step:0};
+function voice(dest,freq,t,dur,type,vol){
+ const o=A.ctx.createOscillator(),g=A.ctx.createGain();o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+ o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05);
+}
+const CH=[[220,277.2,329.6],[196,246.9,293.7],[174.6,220,261.6],[196,246.9,293.7]];
+const MEL=[659.3,587.3,523.3,587.3,659.3,784,659.3,587.3,523.3,493.9,523.3,587.3,523.3,440,493.9,523.3];
+function sched(){
+ const spb=60/88/2;
+ while(A.next<A.ctx.currentTime+.2){
+  const s=A.step%32,bar=Math.floor(s/8)%4,t=A.next;
+  if(s%8===0){CH[bar].forEach(f=>voice(A.ch[1].in,f,t,spb*8,'triangle',.07));voice(A.ch[0].in,CH[bar][0]/2,t,spb*3,'sine',.25);voice(A.ch[1].in,CH[bar][0]/2,t,spb*3,'sine',.25)}
+  if(s%8===4){voice(A.ch[0].in,CH[bar][0]/2,t,spb*2,'sine',.18);voice(A.ch[1].in,CH[bar][0]/2,t,spb*2,'sine',.18)}
+  if(s%2===0)voice(A.ch[0].in,MEL[(s/2)%16],t,spb*1.6,'triangle',.12);
+  if(s%4===2)voice(A.ch[1].in,4000,t,.04,'square',.015);
+  A.next+=spb;A.step++;
+ }
+}
+document.getElementById('playBtn').addEventListener('click',()=>{
+ if(!A.ctx){
+  const C=window.AudioContext||window.webkitAudioContext;A.ctx=new C();
+  const master=A.ctx.createGain();master.gain.value=.8;master.connect(A.ctx.destination);
+  for(let i=0;i<2;i++){const inp=A.ctx.createGain(),f=A.ctx.createBiquadFilter(),g=A.ctx.createGain(),p=A.ctx.createStereoPanner();
+   f.type='lowpass';inp.connect(f);f.connect(g);g.connect(p);p.connect(master);A.ch.push({in:inp,f,g,p})}
+ }
+ A.ctx.resume();if(A.timer)return;A.next=A.ctx.currentTime+.05;A.step=0;
+ A.timer=setInterval(sched,50);svg.classList.add('playing');update();
+});
+document.getElementById('stopBtn').addEventListener('click',()=>{
+ if(A.timer){clearInterval(A.timer);A.timer=null}svg.classList.remove('playing');
+ if(A.ctx)A.ctx.suspend();
+});
+loadRoom('desk');
+})();
+</script>
+</body>
+</html>
