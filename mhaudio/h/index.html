@@ -3,14 +3,14 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工房をのぞく｜MH audio</title>
+<title>世界最小の本格オーディオ｜MH audio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="hd">
+<body class="home">
+<header class="hd over" id="hd">
   <div class="wrap">
     <a class="logo" href="index.html">MH audio<small>エムエイチオーディオ</small></a>
     <nav class="gnav" aria-label="グローバルナビ">
@@ -20,7 +20,10 @@
         <a class="c" href="category/amps.html">アンプ</a>
         <a class="c" href="category/headphone-amps.html">ヘッドホンアンプ</a>
       </div></details>
+      <a href="feature/index.html">特集</a>
+      <a href="cases/index.html">お客様事例</a>
       <a href="column/index.html">コラム</a>
+      <a href="furusato/index.html">ふるさと納税</a>
       <a class="cta" href="contact.html">お問い合わせ</a>
     </nav>
     <details class="mnav"><summary>メニュー</summary><div class="mlist">
@@ -29,94 +32,88 @@
       <a class="c" href="category/speakers.html">スピーカー</a>
       <a class="c" href="category/amps.html">アンプ</a>
       <a class="c" href="category/headphone-amps.html">ヘッドホンアンプ</a>
+      <a href="feature/index.html">特集</a>
+      <a href="cases/index.html">お客様事例</a>
       <a href="column/index.html">コラム</a>
+      <a href="furusato/index.html">ふるさと納税</a>
       <a href="contact.html">お問い合わせ</a>
     </div></details>
   </div>
 </header>
 <main>
-<section class="peek" id="peek" style="padding:0">
-  <div class="stick">
-    <div>
-      <p class="kicker">工房をのぞく</p>
-      <h1>小さな箱を、<br><em>ばらして</em>みる。</h1>
-      <p class="lead">長野県富士見町の小さな工房で作る、スピーカー WAON。下へ進むと、部品がひとつずつ離れていきます。</p>
-      <p class="hint">↓ 下へ進む／部品を押す</p>
-      <div class="why" id="why" aria-live="polite"><b>なぜ、小さいのに良い音がするのか</b><p>部品を押すと、その部品の話が出ます。</p></div>
+<section class="hero3" id="hero" aria-label="スピーカー WAON を光で見る">
+  <div class="st" id="st">
+    <canvas id="gl" aria-label="スピーカー WAON の立体。ドラッグで回り、カーソルの位置から光が当たります"></canvas>
+    <img class="fb" src="../img/waon_18.jpg" alt="暗い棚の前に置いたスピーカー WAON">
+    <div class="glow" id="glow"></div>
+    <div class="h-copy" id="hcopy">
+      <p class="h-k">MH audio　—　長野県富士見町の小さな工房</p>
+      <h1>世界最小の、本格オーディオ。</h1>
     </div>
-    <svg class="exp" id="exp" viewBox="0 0 640 470" role="img" aria-label="スピーカーWAONの分解図">
-      <g class="part" data-k="back" tabindex="0"><g class="mv">
-        <rect class="sh2" x="250" y="110" width="150" height="230" rx="6" fill="#6E452C" stroke="#4E3020" stroke-width="2"/>
-        <text class="lbl" x="325" y="362" text-anchor="middle">裏板</text></g></g>
-      <g class="part" data-k="term" tabindex="0"><g class="mv">
-        <rect class="sh2" x="300" y="270" width="50" height="34" rx="3" fill="#3A322C" stroke="#2B2B2B" stroke-width="2"/>
-        <circle cx="314" cy="287" r="6" fill="#B23A2E"/><circle cx="336" cy="287" r="6" fill="#2B2B2B" stroke="#999"/>
-        <text class="lbl" x="325" y="326" text-anchor="middle">端子</text></g></g>
-      <g class="part" data-k="wire" tabindex="0"><g class="mv">
-        <rect class="sh2" x="262" y="150" width="126" height="150" fill="none" stroke="#CFC5B4" stroke-width="2" stroke-dasharray="4 4"/>
-        <path d="M290 170 C300 220 340 220 335 285" fill="none" stroke="#B23A2E" stroke-width="3"/>
-        <path d="M300 170 C320 230 300 240 315 285" fill="none" stroke="#2B2B2B" stroke-width="3"/>
-        <text class="lbl" x="325" y="320" text-anchor="middle">中の配線</text></g></g>
-      <g class="part" data-k="box" tabindex="0"><g class="mv">
-        <path class="sh2" d="M240 120 h160 v230 h-160 z M254 134 v202 h132 v-202 z" fill="#A9785A" fill-rule="evenodd" stroke="#6E452C" stroke-width="2"/>
-        <text class="lbl" x="320" y="372" text-anchor="middle">箱（キャビネット）</text></g></g>
-      <g class="part" data-k="front" tabindex="0"><g class="mv">
-        <rect class="sh2" x="240" y="120" width="160" height="230" rx="6" fill="#8A5A3B" stroke="#6E452C" stroke-width="2"/>
-        <circle cx="320" cy="210" r="46" fill="#F4EFE6" opacity=".18"/>
-        <text class="lbl" x="320" y="372" text-anchor="middle">前の板</text></g></g>
-      <g class="part" data-k="unit" tabindex="0"><g class="mv">
-        <circle class="sh2" cx="320" cy="210" r="44" fill="#3A322C" stroke="#2B2B2B" stroke-width="2"/>
-        <circle cx="320" cy="210" r="30" fill="#5A4E44"/><circle cx="320" cy="210" r="12" fill="#2B2B2B"/>
-        <text class="lbl" x="320" y="274" text-anchor="middle">スピーカーユニット（振動板）</text></g></g>
-    </svg>
-  </div>
-</section>
-
-<section class="brand">
-  <div class="wrap">
-    <p class="big">小さい方が、反応が良く、<br>素直な音がした。</p>
-    <p class="sm">MH audio 代表　星野</p>
-  </div>
-</section>
-
-<section class="topsec">
-  <div class="wrap">
-    <div class="sh"><span class="n">カテゴリ</span><h2>製品を見る</h2><p>3つのカテゴリから、商品の一覧へ。</p></div>
-    <div class="map">
-      <a class="ent" href="category/speakers.html"><img src="../img/waon_01.jpg" alt="スピーカーWAONを2台並べた写真"><div class="b"><span class="t">小型スピーカー</span><h3>スピーカー</h3><p>WAON・WAON wn・WAON take・KION</p><div class="ln">一覧へ</div></div></a>
-      <a class="ent" href="category/amps.html"><img src="../img/ua1_11.jpg" alt="真空管ハイブリッドアンプUA-1"><div class="b"><span class="t">アンプ</span><h3>アンプ</h3><p>真空管の UA-1、デジタルの DA-1</p><div class="ln">一覧へ</div></div></a>
-      <a class="ent" href="category/headphone-amps.html"><img src="../img/da1_02.jpg" alt="デジタルアンプDA-1"><div class="b"><span class="t">ヘッドホンアンプ</span><h3>ヘッドホンアンプ</h3><p>持ち歩けるポータブル型（写真は DA-1）</p><div class="ln">一覧へ</div></div></a>
+    <div class="h-line" id="hline">
+      <p>小さな箱が、部屋を満たす。</p>
+      <span>WAON　｜　柿渋を重ねた、CDジャケットほどの木の箱</span>
     </div>
+    <div class="h-hint" id="hhint"><span class="d">ドラッグで回す　／　光を動かす</span><span class="m">指でなぞると、光が動きます</span><i></i></div>
   </div>
 </section>
 
-<section class="topsec" style="background:var(--paper)">
+<section class="phil">
   <div class="wrap">
-    <div class="sh"><span class="n">コラム</span><h2>選び方を読む</h2><p>デスクトップ用のオーディオの話。</p></div>
-    <div class="entry">
-      <a class="ent" href="column/article.html"><img src="../img/about_04.jpg" alt="ノートパソコンの両脇にWAONを置き、手前にUA-1を置いた机"><div class="b"><span class="t">コラム</span><h3>パッシブスピーカーとは？アンプが要る理由</h3><div class="ln">記事を読む</div></div></a>
-      <a class="ent" href="column/index.html"><img src="../img/about_03.jpg" alt="WAONと小さな真空管アンプをケーブルでつないだ様子"><div class="b"><span class="t">コラム</span><h3>記事の一覧</h3><div class="ln">コラムへ</div></div></a>
+    <p class="eyeb rv">Philosophy</p>
+    <p class="phil-q rv">大きく複雑なものが良い音がする。<br>本当でしょうか。</p>
+    <ol class="phil3">
+      <li class="rv"><span class="no">I</span><h3>小さな箱</h3><p>小さい箱の方が反応が良く、素直に鳴る。音の立ち上がりと収まりが速く、輪郭がはっきりします。</p></li>
+      <li class="rv"><span class="no">II</span><h3>箱ごと鳴らす</h3><p>箱の中だけでなく、ボディそのものも鳴らして、空間に音を出します。</p></li>
+      <li class="rv"><span class="no">III</span><h3>柿渋を重ねた木</h3><p>木の箱が生む柔らかく自然な響き。耳障りな響きが少なく、一日聴いても疲れません。</p></li>
+    </ol>
+    <p class="phil-by rv">小さい方が、反応が良く、素直な音がした。<span>MH audio 代表　星野</span></p>
+  </div>
+</section>
+
+<section class="coll">
+  <div class="wrap">
+    <div class="sec-h rv"><p class="eyeb">Collection</p><h2>製品</h2></div>
+    <div class="coll3">
+      <a class="tile rv" href="category/speakers.html"><div class="ti"><img src="../img/waon_10.jpg" alt="スピーカー WAON を2台並べた写真"></div><span class="en">Speakers</span><h3>スピーカー</h3><p>WAON・WAON wn・WAON take・KION</p></a>
+      <a class="tile rv" href="category/amps.html"><div class="ti"><img src="../img/ua1_11.jpg" alt="真空管ハイブリッドアンプ UA-1"></div><span class="en">Amplifiers</span><h3>アンプ</h3><p>真空管の UA-1、手のひらの DA-1</p></a>
+      <a class="tile rv" href="category/headphone-amps.html"><div class="ti"><img src="../img/ha11_02.jpg" alt="ヘッドホンアンプ HA-11"></div><span class="en">Headphone Amplifiers</span><h3>ヘッドホンアンプ</h3><p>オーディオ銘機賞2014 の HA-11 ほか</p></a>
     </div>
+    <p class="coll-all rv"><a class="thin" href="category/index.html">カテゴリをすべて見る</a></p>
   </div>
 </section>
 
-<section class="topsec">
-  <div class="wrap">
-    <div class="sh"><span class="n">事例</span><h2>選んでくださった場所</h2><p>ホテルの客室、書店、酒蔵、放送局のロビー。</p></div>
-    <div class="cases4">
-      <a href="product/waon.html"><img src="../img/katakura_05.jpg" alt="かたくらシルクホテルの客室"><p>かたくらシルクホテル 様</p></a>
-      <a href="product/waon.html"><img src="../img/tsutaya_07.jpg" alt="六本木蔦屋書店の店内"><p>六本木蔦屋書店 様</p></a>
-      <a href="product/waon.html"><img src="../img/masumi_06.jpg" alt="セラ真澄の店内"><p>宮坂醸造「セラ真澄」様</p></a>
-      <a href="product/waon.html"><img src="../img/bayfm_02.jpg" alt="ベイエフエムのロビーの壁に付けたWAON"><p>ベイエフエム「bayfm78」様</p></a>
+<section class="feat">
+  <a class="feat-in" href="feature/small-room.html">
+    <img src="../img/tsutaya_07.jpg" alt="六本木蔦屋書店の店内">
+    <div class="feat-t rv">
+      <p class="eyeb">Feature　Vol. 01</p>
+      <h2>小さなスピーカーで、<br>空間を満たす。</h2>
+      <span class="thin l">特集を読む</span>
     </div>
+  </a>
+</section>
+
+<section class="plc">
+  <div class="wrap">
+    <div class="sec-h rv"><p class="eyeb">Places</p><h2>選んでくださった場所</h2></div>
+    <div class="plc-g">
+      <a class="pl a rv" href="cases/katakura.html"><img src="../img/katakura_04.jpg" alt="かたくらシルクホテルの客室"><span>かたくらシルクホテル 様<small>ホテル　全室に導入</small></span></a>
+      <a class="pl b rv" href="cases/index.html"><img src="../img/tsutaya_05.jpg" alt="六本木蔦屋書店の店内"><span>六本木蔦屋書店 様<small>書店</small></span></a>
+      <a class="pl c rv" href="cases/index.html"><img src="../img/masumi_06.jpg" alt="セラ真澄の店内"><span>宮坂醸造「セラ真澄」様<small>酒蔵</small></span></a>
+      <a class="pl d rv" href="cases/index.html"><img src="../img/bayfm_02.jpg" alt="ベイエフエムのロビーの壁に付けたWAON"><span>ベイエフエム「bayfm78」様<small>放送局</small></span></a>
+      <a class="pl e rv" href="cases/index.html"><img src="../img/tarot_04.jpg" alt="カフェタローの店内"><span>CAFÉ Tarot 様<small>カフェ</small></span></a>
+    </div>
+    <p class="coll-all rv"><a class="thin" href="cases/index.html">お客様事例をすべて見る</a></p>
   </div>
 </section>
 
-<section class="bigcta" style="background:var(--paper)">
-  <div class="wrap">
-    <h2>まずは、作り手にご相談ください</h2>
-    <p>使う場所をうかがって、組み合わせをご提案します。</p>
-    <a class="pbtn" href="contact.html">相談する</a>
+<section class="ask">
+  <div class="wrap rv">
+    <p class="eyeb">Consultation</p>
+    <h2>まずは、作り手にご相談ください。</h2>
+    <p>カートはありません。使う場所をうかがって、組み合わせをご提案します。</p>
+    <a class="thin w" href="contact.html">相談する</a>
   </div>
 </section>
 
@@ -125,52 +122,192 @@
   <div class="wrap">
     <div class="ft-grid">
       <div><a class="logo" href="index.html">MH audio<small style="color:#BDB4A6">エムエイチオーディオ</small></a><p style="margin-top:10px">長野県諏訪郡富士見町<br>世界最小の本格オーディオ</p></div>
-      <div><h4>カテゴリ</h4><ul><li><a href="category/speakers.html">スピーカー</a></li><li><a href="category/amps.html">アンプ</a></li><li><a href="category/headphone-amps.html">ヘッドホンアンプ</a></li></ul></div>
-      <div><h4>コラム</h4><ul><li><a href="column/index.html">記事の一覧</a></li></ul></div>
-      <div><h4>ご案内</h4><ul><li><a href="contact.html">お問い合わせ</a></li></ul></div>
+      <div><h4>カテゴリ</h4><ul><li><a href="category/index.html">カテゴリのトップ</a></li><li class="c"><a href="category/speakers.html">スピーカー</a></li><li class="c"><a href="category/amps.html">アンプ</a></li><li class="c"><a href="category/headphone-amps.html">ヘッドホンアンプ</a></li></ul></div>
+      <div><h4>読む・見る</h4><ul><li><a href="feature/index.html">特集</a></li><li><a href="cases/index.html">お客様事例</a></li><li><a href="column/index.html">コラム</a></li></ul></div>
+      <div><h4>ご案内</h4><ul><li><a href="furusato/index.html">ふるさと納税</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></div>
     </div>
     <div class="cp"><span>© MH audio</span><span>デザイン提案（株式会社hoshimi）／実際のサイトではありません</span></div>
   </div>
 </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-document.querySelectorAll('.mnav a,.gnav .drop a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details'); if(d) d.removeAttribute('open');});});
 (function(){
-  var peek=document.getElementById('peek'), why=document.getElementById('why');
-  var off={unit:[-245,10],front:[-130,-25],box:[0,0],wire:[95,-45],term:[220,95],back:[205,-35]};
-  var txt={
-    unit:['スピーカーユニット（振動板）','小さな箱と組み合わせると、音の立ち上がりと収まりが速く、輪郭がはっきりします。'],
-    front:['前の板','箱の中だけでなく、ボディそのものも鳴らして、空間に音を出します。'],
-    box:['箱（キャビネット）','大きいほど良い音、という常識の反対。小さい箱の方が反応が良く、素直に鳴ります。'],
-    wire:['中の配線','約20年前、シンプルで小さなものを作ってみた。それが WAON につながる最初の一台です。'],
-    term:['端子','アンプが別に要るパッシブ型。DA-1・UA-1 とつないで鳴らします。'],
-    back:['裏板','WAON は木の箱に、柿渋を重ねた仕上げ。箱ごと鳴らす考えです。']
-  };
-  var parts=[].slice.call(document.querySelectorAll('#exp .part'));
-  function draw(){
-    var r=peek.getBoundingClientRect(), span=peek.offsetHeight-window.innerHeight;
-    var p=span>0?Math.min(1,Math.max(0,-r.top/span*1.25)):1;
-    var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-    parts.forEach(function(g){
-      var o=off[g.getAttribute('data-k')];
-      g.querySelector('.mv').setAttribute('transform','translate('+(o[0]*e).toFixed(1)+','+(o[1]*e).toFixed(1)+')');
-      g.querySelectorAll('.lbl').forEach(function(t){t.style.opacity=e>.6?1:0;});
-    });
+  var hero=document.getElementById('hero'), st=document.getElementById('st'), cv=document.getElementById('gl');
+  var hd=document.getElementById('hd'), glow=document.getElementById('glow');
+  var hcopy=document.getElementById('hcopy'), hline=document.getElementById('hline'), hhint=document.getElementById('hhint');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sm(a,b,x){var t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);}
+
+  /* 光の位置（カーソル・指）とスクロールの進み */
+  var L={x:.38,y:.32,tx:.38,ty:.32}, P=0;
+  function setLight(cx,cy){var r=st.getBoundingClientRect();L.tx=Math.min(1,Math.max(0,(cx-r.left)/r.width));L.ty=Math.min(1,Math.max(0,(cy-r.top)/r.height));}
+  hero.addEventListener('pointermove',function(e){setLight(e.clientX,e.clientY);},{passive:true});
+  hero.addEventListener('pointerdown',function(e){setLight(e.clientX,e.clientY);},{passive:true});
+  function onScroll(){
+    var r=hero.getBoundingClientRect(), span=hero.offsetHeight-window.innerHeight;
+    P=span>0?Math.min(1,Math.max(0,-r.top/span)):0;
+    var a=1-sm(.04,.24,P), b=sm(.32,.62,P);
+    hcopy.style.opacity=a; hcopy.style.transform='translateY('+(-24*(1-a)).toFixed(1)+'px)';
+    hline.style.opacity=b; hline.style.visibility=b>.01?'visible':'hidden'; hcopy.style.visibility=a>.01?'visible':'hidden'; hline.style.letterSpacing='';
+    hline.querySelector('p').style.letterSpacing=(0.42-0.2*b).toFixed(3)+'em';
+    hhint.style.opacity=Math.max(0,1-sm(.02,.14,P));
+    hd.classList.toggle('solid',r.bottom<70);
   }
-  function pick(g){
-    parts.forEach(function(x){x.classList.toggle('sel',x===g);});
-    var t=txt[g.getAttribute('data-k')];
-    why.innerHTML='<b>'+t[0]+'</b><p>'+t[1]+'</p>';
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+  (function glowLoop(){
+    L.x+=(L.tx-L.x)*.06; L.y+=(L.ty-L.y)*.06;
+    glow.style.setProperty('--gx',(L.x*100).toFixed(2)+'%');
+    glow.style.setProperty('--gy',(L.y*100).toFixed(2)+'%');
+    glow.style.opacity=(.55+.45*sm(.3,.7,P)).toFixed(3);
+    requestAnimationFrame(glowLoop);
+  })();
+
+  /* 三次元が使えるか。使えなければ写真に切り替える */
+  var ok=false;
+  try{var t=document.createElement('canvas');ok=!!(window.WebGLRenderingContext&&(t.getContext('webgl')||t.getContext('experimental-webgl')));}catch(e){ok=false;}
+  if(!ok||typeof THREE==='undefined'){hero.classList.add('nogl');return;}
+
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});}
+  catch(e){hero.classList.add('nogl');return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=.92;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  hero.classList.add('gl');
+
+  var scene=new THREE.Scene();
+  var cam=new THREE.PerspectiveCamera(28,1,.1,60);
+
+  /* 木目（canvas で描く） */
+  function rnd(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function wood(base,dark,light,seed,rings){
+    var N=1024,c=document.createElement('canvas');c.width=c.height=N;var g=c.getContext('2d'),r=rnd(seed),i,y;
+    var gr=g.createLinearGradient(0,0,N,0);gr.addColorStop(0,base[0]);gr.addColorStop(.5,base[1]);gr.addColorStop(1,base[0]);
+    g.fillStyle=gr;g.fillRect(0,0,N,N);
+    if(rings){ /* 山形の木目 */
+      var x0=N*(.35+r()*.3);
+      for(i=0;i<26;i++){
+        var wdt=30+i*22+r()*10, y0=N*(.1+r()*.08)+i*6;
+        g.globalAlpha=.10+r()*.14;g.strokeStyle=i%2?dark:light;g.lineWidth=1.2+r()*3.5;g.beginPath();
+        for(y=y0;y<=N+20;y+=6){var k=Math.sqrt((y-y0)/N);var dx=wdt*k*1.4+Math.sin(y*.012+i)*6;
+          if(y===y0)g.moveTo(x0-dx,y);else g.lineTo(x0-dx,y);}
+        g.stroke();g.beginPath();
+        for(y=y0;y<=N+20;y+=6){var k2=Math.sqrt((y-y0)/N);var dx2=wdt*k2*1.4+Math.sin(y*.011+i*1.3)*6;
+          if(y===y0)g.moveTo(x0+dx2,y);else g.lineTo(x0+dx2,y);}
+        g.stroke();
+      }
+    }
+    for(i=0;i<300;i++){ /* まっすぐな木目 */
+      var x=r()*N, amp=3+r()*16, fr=.002+r()*.006, ph=r()*6.3;
+      g.globalAlpha=.04+r()*.15;g.strokeStyle=r()<.62?dark:light;g.lineWidth=.5+r()*2.6;g.beginPath();
+      for(y=-10;y<=N+10;y+=8){var xx=x+Math.sin(y*fr+ph)*amp+Math.sin(y*fr*3.1+ph*2)*amp*.25;if(y<0)g.moveTo(xx,y);else g.lineTo(xx,y);}
+      g.stroke();
+    }
+    g.fillStyle=dark; /* 導管 */
+    for(i=0;i<7000;i++){g.globalAlpha=.06+r()*.14;g.fillRect(r()*N,r()*N,1,2+r()*7);}
+    g.globalAlpha=1;return c;
   }
-  parts.forEach(function(g){
-    g.addEventListener('click',function(){pick(g);});
-    g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(g);}});
-  });
-  var tk=false;
-  window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){draw();tk=false;});}},{passive:true});
-  window.addEventListener('resize',draw);
-  draw();
+  function tex(c,rep){var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.offset.set(.5,.5);
+    t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.encoding=THREE.sRGBEncoding;return t;}
+  function btex(c,rep){var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.offset.set(.5,.5);return t;}
+  var walnut=wood(['#3b2215','#472a1a'],'#170c06','#6e4730',7,true);
+  var maple=wood(['#a98c69','#b49674'],'#6f5236','#cdb48f',21,false);
+  function fabric(){var N=256,c=document.createElement('canvas');c.width=c.height=N;var g=c.getContext('2d'),r=rnd(3);
+    g.fillStyle='#2b221d';g.fillRect(0,0,N,N);
+    for(var y=0;y<N;y+=2){g.globalAlpha=.25;g.fillStyle=(y/2)%2?'#3a2f28':'#1d1714';g.fillRect(0,y,N,1);}
+    for(var x=0;x<N;x+=2){g.globalAlpha=.18;g.fillStyle=(x/2)%2?'#3a2f28':'#16110e';g.fillRect(x,0,1,N);}
+    for(var i=0;i<2500;i++){g.globalAlpha=.12;g.fillStyle=r()<.5?'#000':'#4a3d33';g.fillRect(r()*N,r()*N,1,1);}
+    g.globalAlpha=1;return c;}
+  var fab=fabric();
+
+  var mBody=new THREE.MeshPhysicalMaterial({map:tex(walnut,.9),bumpMap:btex(walnut,.9),bumpScale:.012,roughness:.52,metalness:0,clearcoat:.35,clearcoatRoughness:.38});
+  var mFront=new THREE.MeshPhysicalMaterial({map:tex(maple,1.05),bumpMap:btex(maple,1.05),bumpScale:.008,roughness:.5,clearcoat:.25,clearcoatRoughness:.4});
+  var ft=new THREE.CanvasTexture(fab);ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(10,10);ft.encoding=THREE.sRGBEncoding;
+  var fb=new THREE.CanvasTexture(fab);fb.wrapS=fb.wrapT=THREE.RepeatWrapping;fb.repeat.set(10,10);
+  var mFab=new THREE.MeshStandardMaterial({map:ft,bumpMap:fb,bumpScale:.004,roughness:.96,metalness:0});
+  var mGold=new THREE.MeshStandardMaterial({color:0xc9a35a,roughness:.28,metalness:1});
+  var mBlack=new THREE.MeshStandardMaterial({color:0x0b0907,roughness:.85});
+
+  /* 角の丸い箱 */
+  function rbox(w,h,d,rad,bv){
+    var s=new THREE.Shape(),a=w/2-bv,b=h/2-bv,r=rad;
+    s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);
+    s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
+    var g=new THREE.ExtrudeGeometry(s,{depth:d-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:6,curveSegments:10});
+    g.center();return g;
+  }
+  var S=1, spk=new THREE.Group();
+  var body=new THREE.Mesh(rbox(S,S,S*.96,.05,.045),mBody);body.castShadow=true;body.receiveShadow=true;spk.add(body);
+  var zf=S*.96/2;
+  var face=new THREE.Mesh(new THREE.PlaneGeometry(S-.11,S-.11),mFront);face.position.z=zf+.002;face.receiveShadow=true;spk.add(face);
+  var R=S*.39;
+  var disc=new THREE.Mesh(new THREE.CylinderGeometry(R,R,.03,128),mFab);disc.rotation.x=Math.PI/2;disc.position.z=zf+.016;disc.castShadow=true;spk.add(disc);
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(R,.008,16,160),new THREE.MeshStandardMaterial({color:0x1a1411,roughness:.55}));rim.position.z=zf+.031;spk.add(rim);
+  var dome=new THREE.Mesh(new THREE.SphereGeometry(R*.9,64,24,0,Math.PI*2,0,.22),mFab);dome.rotation.x=Math.PI/2;dome.position.z=zf+.031-R*.9*Math.cos(.22);spk.add(dome);
+  /* 裏：端子と穴 */
+  var zb=-zf;
+  var plate=new THREE.Mesh(new THREE.BoxGeometry(.28,.11,.01),mBlack);plate.position.set(.16,.22,zb-.006);spk.add(plate);
+  [.09,.23].forEach(function(x,i){var tm=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.07,32),mGold);tm.rotation.x=Math.PI/2;tm.position.set(x,.22,zb-.04);spk.add(tm);
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(.03,.007,12,40),new THREE.MeshStandardMaterial({color:i?0x1a1a1a:0x8e2a22,roughness:.5}));ring.position.set(x,.22,zb-.014);spk.add(ring);});
+  var port=new THREE.Mesh(new THREE.CircleGeometry(.075,48),mBlack);port.rotation.y=Math.PI;port.position.set(.18,-.2,zb-.002);spk.add(port);
+  scene.add(spk);
+
+  /* 床の影 */
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:.5}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-.62;floor.receiveShadow=true;scene.add(floor);
+
+  /* 光 */
+  var amb=new THREE.HemisphereLight(0xffeedd,0x0a0806,.12);scene.add(amb);
+  var key=new THREE.SpotLight(0xffecd2,2.4,0,.55,.85,1);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0004;key.shadow.radius=6;
+  key.target=spk;scene.add(key);
+  var rimL=new THREE.DirectionalLight(0xffd7a8,.55);rimL.position.set(-2.5,2.2,-3);scene.add(rimL);
+  var fill=new THREE.PointLight(0xfff2e2,.25,0,2);fill.position.set(0,.4,4);scene.add(fill);
+
+  /* 回す（ドラッグ・指） */
+  var rot={x:.12,y:-.62,tx:.12,ty:-.62},drag=null;
+  cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};hero.classList.add('touched');try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};
+    rot.ty+=dx*.0065;rot.tx=Math.max(-.32,Math.min(.45,rot.tx+dy*.004));});
+  function end(){drag=null;}
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('pointerleave',end);
+
+  function size(){var w=st.clientWidth,h=st.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  window.addEventListener('resize',size);size();
+
+  var vis=true;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{threshold:0}).observe(hero);}
+
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!vis)return;
+    if(!drag&&!reduce)rot.ty+=.0011;
+    rot.x+=(rot.tx-rot.x)*.06;rot.y+=(rot.ty-rot.y)*.06;
+    spk.rotation.set(rot.x,rot.y,0);
+    var narrow=cam.aspect<.9, b=sm(.3,.65,P);
+    var dist=(narrow?8.4:6.1)+.6*b;
+    cam.position.set(0,.55+.25*b,dist);cam.lookAt(0,narrow?-.12:-.3+.05*b,0);
+    spk.position.y=(narrow?.18:.04)+.06*b;
+    /* 光の向き＝カーソル（指）の位置 */
+    var lx=(L.x-.5)*7.5, ly=(.5-L.y)*5.5+1.4;
+    key.position.set(lx,ly,3.6);
+    key.intensity=1.7+1.6*b;
+    key.angle=.42+.2*b;
+    amb.intensity=.1+.16*b;
+    fill.intensity=.18+.22*b;
+    renderer.render(scene,cam);
+  }
+  frame();
 })();
 
+</script>
+<script>
+document.querySelectorAll('.mnav a,.gnav .drop a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details'); if(d) d.removeAttribute('open');});});
+(function(){var els=[].slice.call(document.querySelectorAll('.rv'));if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e);});})();
 </script>
 </body>
 </html>
