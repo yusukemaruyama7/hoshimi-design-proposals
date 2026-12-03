@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>アポ獲得隊サイト トップページ デザイン案</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Jost:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--main:#4C678E;--ink:#1d2433;--line:#d9dee6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:#f5f6f8;line-height:1.7}
+header{background:var(--main);color:#fff;padding:20px 16px}
+header small{font-family:Jost;letter-spacing:.15em;opacity:.8;font-size:12px}
+header h1{font-size:22px;line-height:1.4;margin-top:4px}
+header p{font-size:13px;opacity:.9;margin-top:6px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+a.card{display:block;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit}
+.thumb{position:relative;width:100%;height:520px;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
+.thumb iframe{position:absolute;top:0;left:0;width:390px;height:1700px;border:0;transform-origin:0 0;pointer-events:none}
+.info{padding:14px 16px 16px}
+.info .tag{font-family:Jost;font-weight:700;color:var(--main);font-size:13px;letter-spacing:.1em}
+.info h2{font-size:18px;margin:2px 0 4px}
+.info p{font-size:14px}
+.info .go{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--main);border-bottom:2px solid var(--main)}
+section.note{margin-top:32px;background:#fff;border:1px solid var(--line);padding:18px 16px}
+section.note h3{font-size:16px;border-left:4px solid var(--main);padding-left:8px;margin-bottom:8px}
+section.note li{font-size:14px;margin-left:1.2em}
+footer{text-align:center;font-size:11px;color:#777;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<small>DESIGN PROPOSAL</small>
+<h1>アポ獲得隊サイト（lead.hoshimi.ltd）<br>トップページのデザイン案 5案</h1>
+<p>カードを押すと、その案がスマホの全画面で開きます。</p>
+</header>
+<main>
+<div class="grid">
+<a class="card" href="design-a.html"><div class="thumb"><iframe src="design-a.html" loading="lazy" tabindex="-1"></iframe></div><div class="info"><span class="tag">A</span><h2>王道・信頼</h2><p>BtoBの定番の作り。白と会社の青で、実績380件を大きく見せる。</p><span class="go">この案を開く →</span></div></a>
+<a class="card" href="design-b.html"><div class="thumb"><iframe src="design-b.html" loading="lazy" tabindex="-1"></iframe></div><div class="info"><span class="tag">B</span><h2>雑誌・編集</h2><p>雑誌の表紙のような作り。コラム（記事）を特集として前に出し、知識で信頼してもらう。</p><span class="go">この案を開く →</span></div></a>
+<a class="card" href="design-c.html"><div class="thumb"><iframe src="design-c.html" loading="lazy" tabindex="-1"></iframe></div><div class="info"><span class="tag">C</span><h2>アポ取り隊（親しみ）</h2><p>隊員が決裁者の城へ行進する絵。「ちょっとおバカで可愛い」アポ取り隊らしさを前に出す。</p><span class="go">この案を開く →</span></div></a>
+<a class="card" href="design-d.html"><div class="thumb"><iframe src="design-d.html" loading="lazy" tabindex="-1"></iframe></div><div class="info"><span class="tag">D</span><h2>実測・データ</h2><p>管理画面のような暗い画面に、アポ数・承認率のグラフ。数字で語る先進的な見せ方。</p><span class="go">この案を開く →</span></div></a>
+<a class="card" href="design-e.html"><div class="thumb"><iframe src="design-e.html" loading="lazy" tabindex="-1"></iframe></div><div class="info"><span class="tag">E</span><h2>昔ながら・問い合わせ重視</h2><p>赤と黄色の大きな文字とボタン。山口さんの「昔ながらの見た目のほうが問い合わせが来る」に寄せた案。</p><span class="go">この案を開く →</span></div></a>
+</div>
+<section class="note">
+<h3>前提</h3>
+<ul>
+<li>中身（文章・数字・事例・料金）は、いまのサイトに載っている事実だけを使い、全案同じです。違うのは見た目だけです。</li>
+<li>URLと記事は変えず、トップページの見た目だけを差し替える前提です（11/9 山口さんとの打ち合わせで決定）。</li>
+<li>料金は 月額15万円（税抜）・6ヶ月契約・初期費用10万円（税抜）で載せています。</li>
+</ul>
+</section>
+</main>
+<footer>デザイン提案（株式会社hoshimi）／実際のサイトではありません</footer>
+<script>
+function fit(){document.querySelectorAll('.thumb').forEach(t=>{const f=t.querySelector('iframe');const s=t.clientWidth/390;f.style.transform='scale('+s+')';t.style.height=Math.round(844*s*0.75)+'px'})}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
