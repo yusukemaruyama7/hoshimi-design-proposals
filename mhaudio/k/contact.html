@@ -7,51 +7,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1539">
 </head>
 <body>
 <header><div class="hd">
 <a class="logo" href="index.html">MH audio<small>エムエイチオーディオ</small></a>
 <input type="checkbox" id="nv" class="nvt" aria-label="メニューを開く"><label for="nv" class="nvb" aria-hidden="true"><i></i><i></i></label>
-<nav class="gnav" aria-label="グローバルナビ"><a href="category/index.html">カテゴリ</a><a href="feature/index.html">特集</a><a href="cases/index.html">お客様事例</a><a href="column/index.html">コラム</a><a href="furusato/index.html">ふるさと納税</a><a class="ask" href="contact.html" aria-current="page">お問い合わせ</a></nav>
+<nav class="gnav" aria-label="グローバルナビ"><div class="dd"><a class="ddt" href="category/index.html">カテゴリ</a><button class="ddb" type="button" aria-expanded="false" aria-label="カテゴリの選択肢を開く"></button><div class="ddm"><a class="top" href="category/index.html">カテゴリのトップ</a><a href="category/speakers.html">スピーカー</a><a href="category/amps.html">アンプ</a><a href="category/headphone-amps.html">ヘッドホンアンプ</a></div></div><a href="feature/index.html">特集</a><div class="dd"><a class="ddt" href="cases/index.html">お客様事例</a><button class="ddb" type="button" aria-expanded="false" aria-label="お客様事例の選択肢を開く"></button><div class="ddm"><a class="top" href="cases/index.html">事例の一覧</a><a href="cases/katakura.html">かたくらシルクホテル 様</a><a href="cases/tsutaya.html">六本木蔦屋書店 様</a><a href="cases/masumi.html">宮坂醸造「セラ真澄」様</a><a href="cases/manruyama.html">和食レストラン「万る山」様</a><a href="cases/tarot.html">CAFÉ Tarot・東京タロット美術館 様</a><a href="cases/bayfm.html">ベイエフエム「bayfm78」様</a></div></div><div class="dd"><a class="ddt" href="column/index.html">コラム</a><button class="ddb" type="button" aria-expanded="false" aria-label="コラムの選択肢を開く"></button><div class="ddm"><a class="top" href="column/index.html">コラムの一覧</a><a href="column/passive.html">パッシブスピーカーとは？アンプが要る理由</a><a href="column/placement.html">小さいスピーカーの置き方：机・棚・壁・天井</a><a href="column/tube-digital.html">真空管アンプとデジタルアンプ、何が違う？</a><a href="column/connect.html">パソコンやレコードとのつなぎ方</a><a href="column/desk-speaker.html">机に置ける、高音質なスピーカーの選び方</a></div></div><a href="furusato/index.html">ふるさと納税</a><a class="ask" href="contact.html" aria-current="page">お問い合わせ</a></nav>
 </div></header>
 <main>
-<div class="wrap"><nav class="crumb" aria-label="パンくず"><a href="index.html">トップ</a><i>＞</i><span>お問い合わせ</span></nav></div>
-<section class="first"><div class="wrap">
-<div class="pghead"><div class="kicker">お問い合わせ</div><h1 class="ph1">まずは、ご相談ください。</h1><p>カートはありません。メールで使う場所をうかがってから、スピーカーとアンプの組み合わせをご提案します。</p></div>
-</div></section>
-<section style="border-top:0;padding-top:0"><div class="wrap"><div class="two">
-<div>
-<div class="lbl" style="margin-bottom:28px"><span class="en">Flow</span><b>ご注文までの流れ</b></div>
-<ol class="steps">
-<li><div><b>使う場所をうかがう</b><p>ご自宅の机、お店、ホテルの客室など。広さや、いま使っている機器を下の欄からお知らせください。</p></div></li>
-<li><div><b>組み合わせのご提案</b><p>メールで、スピーカーとアンプの組み合わせと置き方をご提案します。</p></div></li>
-<li><div><b>試聴のご相談</b><p>実際の音は、取扱店でお確かめいただけます。展示の内容はお店によって異なります。</p>
-<ul class="shops"><li>銀座 山野楽器 本店</li><li>代官山 蔦屋書店</li><li>二子玉川 蔦屋家電</li></ul></div></li>
-<li><div><b>ご注文</b><p>内容が決まりましたら、メールでご注文をうかがいます。</p></div></li>
-</ol>
-</div>
-<div>
-<div class="lbl" style="margin-bottom:28px"><span class="en">Form</span><b>相談の入力欄（見本）</b></div>
-<form class="form" onsubmit="return false">
-<label><span>お名前</span><input type="text" autocomplete="name"></label>
-<label><span>メールアドレス</span><input type="email" autocomplete="email"></label>
-<label><span>使う場所</span><select><option>ご自宅・デスク</option><option>お店・カフェ</option><option>ホテル・宿</option><option>事務所・そのほか</option></select></label>
-<label><span>ご相談の内容</span><textarea placeholder="広さ、いま使っている機器、試聴したいお店など"></textarea></label>
-<div class="send"><button class="btn" type="button">送信する</button><small>見本のため送信されません。</small></div>
-</form>
-</div>
-</div></div></section>
+<div class="ph"><img src="../img/katakura_02.jpg" alt="かたくらシルクホテル様の客室"><div class="phs"></div><div class="phc"><h1>お問い合わせ</h1><p class="kven">Contact</p></div><div class="phb"><span class="phk">Contact</span><p>カートはありません。メールで使う場所をうかがってから、スピーカーとアンプの組み合わせをご提案します。</p></div></div>
+<div class="crumbs"><div class="wrap"><nav class="crumb" aria-label="パンくず"><a href="index.html">トップ</a><i>＞</i><span>お問い合わせ</span></nav></div></div>
+<section class="vs"><div class="wrap vsg"><h2 class="vh"><span>ご注文までの流れ</span><em>Flow</em></h2><div class="vb"><ol class="steps"><li><div><b>使う場所をうかがう</b><p>ご自宅の机、お店、ホテルの客室など。広さや、いま使っている機器を、下の欄からお知らせください。</p></div></li><li><div><b>作り手からお返事</b><p>作り手が順にメールでお返事します。場所に合うスピーカーの数と、アンプの組み合わせ、置き方をご提案します。</p></div></li><li><div><b>試聴のご相談</b><p>実際の音は、銀座 山野楽器 本店・代官山 蔦屋書店・二子玉川 蔦屋家電で確かめられます。展示の内容はお店によって異なります。</p></div></li><li><div><b>ご注文とお届け</b><p>内容が決まりましたら、メールでご注文をうかがいます。ひとつずつ手作りのため、価格・送料・納期もメールでご案内します。ホテルやお店では、取り付けの方法も一緒に考えます。</p></div></li></ol></div></div></section>
+<section class="vs tone"><div class="wrap vsg"><h2 class="vh"><span>相談の入力欄</span><em>Form</em></h2><div class="vb"><div class="k-form"><form class="form" onsubmit="return false"><label><span>お名前</span><input type="text" autocomplete="name"></label><label><span>メールアドレス</span><input type="email" autocomplete="email"></label><label><span>使う場所</span><select><option>ご自宅・デスク</option><option>お店・カフェ</option><option>ホテル・宿</option><option>事務所・そのほか</option></select></label><label><span>気になる商品</span><select><option>まだ決めていない</option><option>WAON・WAON wn・WAON take</option><option>KION</option><option>UA-1</option><option>DA-1</option><option>HA-1</option><option>オーディオセット</option></select></label><label><span>ご相談の内容（広さ・いまお使いの機器など）</span><textarea></textarea></label><div class="send"><button class="kbtn d" type="submit">相談を送る</button><small>見本のため送信されません。</small></div></form></div></div></div></section>
 </main>
 <footer><div class="wrap">
 <div class="ft">
 <div><div class="fl">MH audio</div>長野県諏訪郡富士見町<br>世界最小の本格オーディオ</div>
-<div><b>カテゴリ</b><a href="category/speakers.html">スピーカー</a><a href="category/amps.html">アンプ</a><a href="category/headphone-amps.html">ヘッドホンアンプ</a><a href="product/waon.html">WAON</a></div>
+<div><b>商品</b><a href="category/speakers.html">スピーカー</a><a href="product/waon.html">WAON・WAON wn・WAON take</a><a href="category/amps.html">アンプ（UA-1・DA-1）</a><a href="category/headphone-amps.html">ヘッドホンアンプ</a><a href="product/set.html">オーディオセット</a></div>
 <div><b>読む</b><a href="feature/index.html">特集</a><a href="cases/index.html">お客様事例</a><a href="column/index.html">コラム</a></div>
 <div><b>相談</b><a href="furusato/index.html">ふるさと納税</a><a href="contact.html">お問い合わせ</a></div>
 </div>
 <div class="copy"><span>© MH audio</span><span>デザイン提案（株式会社hoshimi）／実際のサイトではありません</span></div>
 </div></footer>
-
+<script src="nav.js?v=1539"></script>
 </body>
 </html>
