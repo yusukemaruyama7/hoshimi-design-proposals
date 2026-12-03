@@ -21,12 +21,36 @@
     var L = dust ? 5 : (i % 5);
     lay[i] = L;
     ang[i] = Math.random() * TAU;
-    rb[i] = dust ? 0.25 + Math.random() * 1.6 : RINGS[L] + gauss() * (0.010 + L * 0.004);
+    rb[i] = dust ? 0.62 + Math.random() * 1.3 : RINGS[L] + gauss() * (0.010 + L * 0.004);
     ph[i] = Math.random() * TAU;
     sp[i] = 0.4 + Math.random() * 1.2;
     sz[i] = dust ? 0.6 + Math.random() * 0.7 : 0.7 + Math.random() * 1.0;
     var u = ang[i] / TAU, m = u < 0.5 ? u * 2 : (1 - u) * 2;
     bd[i] = Math.min(NB - 1, Math.floor(m * NB));
+  }
+
+  /* ---------- スピーカーの写真（img/waon_06.jpg の左の WAON。振動板の中心 224,339・半径 84） ---------- */
+  var SPK = { cx: 224, cy: 339, r: 84 }, spkImg = new Image(), bg = document.createElement('canvas'), RD = 0;
+  spkImg.onload = function () { if (W) buildBg(); };
+  spkImg.src = hero.getAttribute('data-spk') || '../img/waon_06.jpg';
+  function buildBg() {
+    bg.width = W; bg.height = H;
+    var g = bg.getContext('2d');
+    g.fillStyle = '#0A1428'; g.fillRect(0, 0, W, H);
+    if (!spkImg.complete || !spkImg.naturalWidth) return;
+    var s = RD / SPK.r, half = SPK.r * 2.0;
+    var tmp = document.createElement('canvas'), tw = Math.ceil(half * 2 * s), tg;
+    tmp.width = tmp.height = tw; tg = tmp.getContext('2d');
+    tg.drawImage(spkImg, SPK.cx - half, SPK.cy - half, half * 2, half * 2, 0, 0, tw, tw);
+    tg.globalCompositeOperation = 'multiply';                   // 木の色は残して、少し藍に寄せる
+    tg.fillStyle = 'rgb(236,222,214)'; tg.fillRect(0, 0, tw, tw);
+    tg.globalCompositeOperation = 'destination-in';             // ふちをぼかす
+    var m = tg.createRadialGradient(tw / 2, tw / 2, tw * 0.27, tw / 2, tw / 2, tw * 0.47);
+    m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    tg.fillStyle = m; tg.fillRect(0, 0, tw, tw);
+    g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.80;  // 黒い背景は藍のまま、箱だけが暗めに浮かぶ
+    g.drawImage(tmp, CX - tw / 2, CY - tw / 2);
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   }
 
   /* ---------- 画面の大きさ ---------- */
@@ -36,9 +60,13 @@
     var r = hero.getBoundingClientRect();
     W = Math.max(1, Math.round(r.width * D)); H = Math.max(1, Math.round(r.height * D));
     cv.width = W; cv.height = H;
-    CX = W / 2; CY = H * (small ? 0.40 : 0.44);
-    R = Math.min(W * (small ? 0.40 : 0.30), H * 0.30);
-    cx.fillStyle = '#0A1428'; cx.fillRect(0, 0, W, H);
+    CX = W / 2; CY = H * (small ? 0.315 : 0.44);
+    R = Math.min(W * (small ? 0.36 : 0.30), H * (small ? 0.19 : 0.30));
+    RD = R * 0.40;
+    buildBg();
+    var cap = document.getElementById('spkcap');                  // 写真の下に「これは WAON」の小さな名札
+    if (cap) { cap.style.left = (CX / D) + 'px'; cap.style.top = ((CY + RD * 1.55) / D) + 'px'; }
+    cx.drawImage(bg, 0, 0);
   }
   size();
   window.addEventListener('resize', function () { small = window.innerWidth < 700; size(); });
@@ -168,7 +196,7 @@
   }
 
   /* ---------- 描く ---------- */
-  var t = 0, last = performance.now(), visible = true, raf = 0;
+  var t = 0, last = performance.now(), visible = true, raf = 0, waves = [], lastWave = -10;
   var lineCol = 'rgba(190,210,240,', dotCol = ['#F4F7FC', '#DDE7F5', '#C6D6EE', '#B0C5E6', '#9DB5DD', '#8EA3C6'];
   function rAt(a, L, base) {
     var w = 0.016 * Math.sin(3 * a + t * 0.27 + L * 1.3) + 0.011 * Math.sin(5 * a - t * 0.19 + L) + 0.007 * Math.sin(8 * a + t * 0.41);
@@ -184,8 +212,26 @@
     readAudio();
     pull += (pullT - pull) * 0.03;
     cx.globalCompositeOperation = 'source-over';
-    cx.fillStyle = 'rgba(10,20,40,' + (0.20 - lvl * 0.06).toFixed(3) + ')';
-    cx.fillRect(0, 0, W, H);
+    cx.globalAlpha = 0.20 - lvl * 0.06;                     // 写真の入った背景へ少しずつ戻す（光の尾が残る）
+    cx.drawImage(bg, 0, 0);
+    cx.globalAlpha = 1;
+
+    /* 振動板から広がる波（音を流すと強く・速く出る） */
+    cx.globalCompositeOperation = 'lighter';
+    var every = playing ? 0.9 : 3.2;
+    if (t - lastWave > every) { waves.push({ b: t, k: playing ? 0.6 + lvl * 1.4 : 0.35 }); lastWave = t; }
+    for (var wv = waves.length - 1; wv >= 0; wv--) {
+      var age = (t - waves[wv].b) / (playing ? 3.2 : 4.5);
+      if (age >= 1) { waves.splice(wv, 1); continue; }
+      var wr = RD * (1.02 + age * 2.0);
+      cx.strokeStyle = 'rgba(205,220,245,' + ((1 - age) * (1 - age) * 0.22 * waves[wv].k).toFixed(3) + ')';
+      cx.lineWidth = (1.4 - age) * D;
+      cx.beginPath(); cx.ellipse(CX, CY, wr, wr * 0.96, 0, 0, TAU); cx.stroke();
+    }
+    /* 振動板のふちのかすかな光（音に合わせて息をする） */
+    var gl = cx.createRadialGradient(CX, CY, RD * 0.9, CX, CY, RD * 1.25);
+    gl.addColorStop(0, 'rgba(160,190,235,0)'); gl.addColorStop(0.35, 'rgba(160,190,235,' + (0.04 + lvl * 0.22).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(160,190,235,0)');
+    cx.fillStyle = gl; cx.beginPath(); cx.arc(CX, CY, RD * 1.25, 0, TAU); cx.fill();
 
     /* 細い線 */
     cx.globalCompositeOperation = 'lighter';

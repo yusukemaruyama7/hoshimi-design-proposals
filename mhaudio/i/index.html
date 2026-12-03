@@ -13,16 +13,18 @@
 <header><div class="hd">
 <a class="logo" href="index.html">MH audio<small>エムエイチオーディオ</small></a>
 <input type="checkbox" id="nv" class="nvt" aria-label="メニューを開く"><label for="nv" class="nvb" aria-hidden="true"><i></i><i></i></label>
-<nav class="gnav" aria-label="グローバルナビ"><a href="category/index.html">カテゴリ</a><a href="feature/index.html">特集</a><a href="cases/index.html">お客様事例</a><a href="column/index.html">コラム</a><a href="furusato/index.html">ふるさと納税</a><a class="ask" href="contact.html">お問い合わせ</a></nav>
+<nav class="gnav" aria-label="グローバルナビ"><div class="dd"><a class="ddt" href="category/index.html" aria-haspopup="true">カテゴリ</a><input type="checkbox" class="ddc" id="dd-cat" aria-label="カテゴリの選択肢を開く"><label class="ddb" for="dd-cat" aria-hidden="true"></label><ul class="ddm"><li><a href="category/index.html">カテゴリのトップ</a></li><li><a href="category/speakers.html">スピーカー</a></li><li><a href="category/amps.html">アンプ</a></li><li><a href="category/headphone-amps.html">ヘッドホンアンプ</a></li></ul></div><a href="feature/index.html">特集</a><div class="dd"><a class="ddt" href="cases/index.html" aria-haspopup="true">お客様事例</a><input type="checkbox" class="ddc" id="dd-cases" aria-label="お客様事例の選択肢を開く"><label class="ddb" for="dd-cases" aria-hidden="true"></label><ul class="ddm"><li><a href="cases/index.html">事例の一覧</a></li><li><a href="cases/katakura.html">かたくらシルクホテル 様</a></li><li><a href="cases/tsutaya.html">六本木蔦屋書店 様</a></li><li><a href="cases/masumi.html">宮坂醸造「セラ真澄」様</a></li><li><a href="cases/manruyama.html">和食レストラン「万る山」様</a></li><li><a href="cases/tarot.html">CAFÉ Tarot（カフェタロー）様</a></li><li><a href="cases/bayfm.html">ベイエフエム「bayfm78」様</a></li></ul></div><div class="dd"><a class="ddt" href="column/index.html" aria-haspopup="true">コラム</a><input type="checkbox" class="ddc" id="dd-col" aria-label="コラムの選択肢を開く"><label class="ddb" for="dd-col" aria-hidden="true"></label><ul class="ddm"><li><a href="column/index.html">コラムの一覧</a></li><li><a href="column/passive-speaker.html">パッシブスピーカーとは</a></li><li><a href="column/placement.html">小さいスピーカーの置き方</a></li><li><a href="column/tube-digital.html">真空管とデジタルの違い</a></li><li><a href="column/connect.html">パソコンやレコードとのつなぎ方</a></li><li><a href="column/desk-choose.html">机に置ける高音質なスピーカーの選び方</a></li></ul></div><a href="furusato/index.html">ふるさと納税</a><a class="ask" href="contact.html">お問い合わせ</a></nav>
 </div></header>
 <main>
-<div class="oto" id="oto" aria-label="音のかたち">
+<div class="oto" id="oto" data-spk="../img/waon_06.jpg" aria-label="音のかたち：スピーカー WAON から広がる音">
+<a class="spkcap" id="spkcap" href="product/waon.html"><b>WAON</b><span>CDジャケットほどの木のスピーカー</span></a>
 <canvas id="form" aria-hidden="true"></canvas><div class="vg"></div>
 <div class="cp">
 <div>
 <div class="en">The shape of sound</div>
 <h1>小さな箱から、本物の音。</h1>
 <div class="sub">世界最小の本格オーディオ</div>
+<p class="what">長野県富士見町の小さな工房で、CDジャケットほどのスピーカー WAON と、手のひらに乗るアンプを作っています。</p>
 </div>
 <div class="lis">
 <button class="listen" id="listen" aria-pressed="false"><span class="rg"></span><span id="lt">音を聴く</span></button>
@@ -54,17 +56,24 @@
 <div class="fr"><img src="../img/masumi_05.jpg" alt="宮坂醸造「セラ真澄」様の蔵元ショップ"></div>
 <div><div class="kicker">特集 01</div><h2>小さなスピーカーで、<br>空間を満たす。</h2><p>130㎡ほどの蔵元ショップ、広い書店、放送局のロビー。大音量でなくても、よく聴こえる理由を、使われている場所からたどります。</p><span class="lk">特集を読む</span></div>
 </a>
+<div class="more2" style="display:flex;gap:32px;flex-wrap:wrap"><a class="lk" href="feature/maker.html">作り手の話</a><a class="lk" href="feature/shops.html">お店で使われる理由</a><a class="lk" href="feature/index.html">特集の一覧へ</a></div>
 </div></section>
 
 <section class="t-sec"><div class="wrap">
 <div class="lbl"><span class="en">Places</span><b>お客様事例</b></div>
 <div class="gal">
 <a href="cases/katakura.html"><div class="fr"><img src="../img/katakura_05.jpg" alt="かたくらシルクホテル様"></div><b>かたくらシルクホテル 様</b><small>ホテル　長野県諏訪市</small></a>
-<a href="cases/index.html#books"><div class="fr"><img src="../img/tsutaya_07.jpg" alt="六本木蔦屋書店様"></div><b>六本木蔦屋書店 様</b><small>書店　東京都港区</small></a>
-<a href="cases/index.html#food"><div class="fr"><img src="../img/manruyama_03.jpg" alt="和食レストラン「万る山」様"></div><b>和食レストラン「万る山」様</b><small>飲食店　長野県安曇野市</small></a>
-<a href="cases/index.html#radio"><div class="fr"><img src="../img/bayfm_02.jpg" alt="ベイエフエム「bayfm78」様"></div><b>ベイエフエム「bayfm78」様</b><small>放送局　千葉県千葉市</small></a>
+<a href="cases/tsutaya.html"><div class="fr"><img src="../img/tsutaya_07.jpg" alt="六本木蔦屋書店様"></div><b>六本木蔦屋書店 様</b><small>書店　東京都港区</small></a>
+<a href="cases/manruyama.html"><div class="fr"><img src="../img/manruyama_03.jpg" alt="和食レストラン「万る山」様"></div><b>和食レストラン「万る山」様</b><small>飲食店　長野県安曇野市</small></a>
+<a href="cases/bayfm.html"><div class="fr"><img src="../img/bayfm_02.jpg" alt="ベイエフエム「bayfm78」様"></div><b>ベイエフエム「bayfm78」様</b><small>放送局　千葉県千葉市</small></a>
 </div>
 <div class="more2"><a class="lk" href="cases/index.html">事例の一覧へ</a></div>
+</div></section>
+
+<section class="t-sec"><div class="wrap">
+<div class="lbl"><span class="en">Column</span><b>コラム</b></div>
+<ul class="cols"><li><a href="column/passive-speaker.html"><b>パッシブスピーカーとは</b></a></li><li><a href="column/placement.html"><b>小さいスピーカーの置き方</b></a></li><li><a href="column/tube-digital.html"><b>真空管とデジタルの違い</b></a></li><li><a href="column/connect.html"><b>パソコンやレコードとのつなぎ方</b></a></li><li><a href="column/desk-choose.html"><b>机に置ける高音質なスピーカーの選び方</b></a></li></ul>
+<div class="more2"><a class="lk" href="column/index.html">コラムの一覧へ</a></div>
 </div></section>
 
 <section class="askline"><div class="wrap">
