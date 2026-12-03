@@ -5,131 +5,202 @@
 <title>世界最小の本格オーディオ｜MH audio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1541">
 </head>
-<body>
-<nav class="gnav" aria-label="グローバルナビ">
+<body class="home">
+<nav class="gnav over" id="gnav" aria-label="グローバルナビ">
   <div class="in">
     <a class="logo" href="index.html">MH audio<small>エムエイチオーディオ</small></a>
-    <ul><li><a href="category/index.html">カテゴリ</a></li><li><a href="feature/index.html">特集</a></li><li><a href="cases/index.html">お客様事例</a></li><li><a href="column/index.html">コラム</a></li><li><a href="furusato/index.html">ふるさと納税</a></li></ul>
+    <ul class="menu">
+      <li class="dd"><a class="top" href="category/index.html" aria-haspopup="true">カテゴリ</a><div class="drop"><div class="dropin"><a href="category/index.html">カテゴリのトップ</a><a href="category/speakers.html">スピーカー</a><a href="category/amps.html">アンプ</a><a href="category/headphone-amps.html">ヘッドホンアンプ</a></div></div></li>
+      <li><a class="top" href="feature/index.html">特集</a></li>
+      <li class="dd"><a class="top" href="cases/index.html" aria-haspopup="true">お客様事例</a><div class="drop"><div class="dropin"><a href="cases/index.html">事例の一覧</a><a href="cases/katakura.html"><small>ホテル</small>かたくらシルクホテル 様</a><a href="cases/tsutaya.html"><small>書店</small>六本木蔦屋書店 様</a><a href="cases/tarot.html"><small>カフェ・美術館</small>CAFÉ Tarot 様</a><a href="cases/masumi.html"><small>酒蔵</small>宮坂醸造「セラ真澄」様</a><a href="cases/manruyama.html"><small>飲食店</small>和食レストラン「万る山」様</a><a href="cases/bayfm.html"><small>放送局</small>ベイエフエム「bayfm78」様</a></div></div></li>
+      <li class="dd"><a class="top" href="column/index.html" aria-haspopup="true">コラム</a><div class="drop"><div class="dropin"><a href="column/index.html">コラムの一覧</a><a href="column/article.html">パッシブスピーカーとは？アンプは要る？</a><a href="column/placement.html">小さいスピーカーの置き方</a><a href="column/tube-digital.html">真空管アンプとデジタルアンプの違い</a><a href="column/connect.html">パソコンやレコードとのつなぎ方</a><a href="column/desk-speaker.html">机に置ける、音の良いスピーカーの選び方</a></div></div></li>
+      <li><a class="top" href="furusato/index.html">ふるさと納税</a></li>
+    </ul>
     <a class="cta" href="contact.html">お問い合わせ</a>
-    <details><summary>メニュー</summary><div class="menu">
-      <a href="category/index.html">カテゴリ</a><a href="category/speakers.html">　└ スピーカー</a><a href="category/amps.html">　└ アンプ</a><a href="category/headphone-amps.html">　└ ヘッドホンアンプ</a>
-      <a href="feature/index.html">特集</a><a href="cases/index.html">お客様事例</a><a href="column/index.html">コラム</a><a href="furusato/index.html">ふるさと納税</a><a href="contact.html">お問い合わせ</a></div></details>
+    <details class="mnav"><summary><span></span>メニュー</summary><div class="mlist">
+      <a href="index.html">トップ</a>
+      <details class="msub"><summary>カテゴリ</summary><div><a href="category/index.html">カテゴリのトップ</a><a href="category/speakers.html">スピーカー</a><a href="category/amps.html">アンプ</a><a href="category/headphone-amps.html">ヘッドホンアンプ</a></div></details>
+      <a href="feature/index.html">特集</a>
+      <details class="msub"><summary>お客様事例</summary><div><a href="cases/index.html">事例の一覧</a><a href="cases/katakura.html"><small>ホテル</small>かたくらシルクホテル 様</a><a href="cases/tsutaya.html"><small>書店</small>六本木蔦屋書店 様</a><a href="cases/tarot.html"><small>カフェ・美術館</small>CAFÉ Tarot 様</a><a href="cases/masumi.html"><small>酒蔵</small>宮坂醸造「セラ真澄」様</a><a href="cases/manruyama.html"><small>飲食店</small>和食レストラン「万る山」様</a><a href="cases/bayfm.html"><small>放送局</small>ベイエフエム「bayfm78」様</a></div></details>
+      <details class="msub"><summary>コラム</summary><div><a href="column/index.html">コラムの一覧</a><a href="column/article.html">パッシブスピーカーとは？アンプは要る？</a><a href="column/placement.html">小さいスピーカーの置き方</a><a href="column/tube-digital.html">真空管アンプとデジタルアンプの違い</a><a href="column/connect.html">パソコンやレコードとのつなぎ方</a><a href="column/desk-speaker.html">机に置ける、音の良いスピーカーの選び方</a></div></details>
+      <a href="furusato/index.html">ふるさと納税</a>
+      <a href="contact.html">お問い合わせ</a>
+    </div></details>
   </div>
 </nav>
-
-<!-- ===== 最初の画面：使われている場所に入る ===== -->
-<header class="enter" id="top">
-  <div class="bg" id="bg"></div>
-  <div class="in">
-    <div class="intro">
-      <div class="kicker">世界最小の本格オーディオ</div>
-      <h1>使われている場所に、<br>入ってみる。</h1>
-      <p>ホテルの客室、書店、古民家の食事処、ラジオ局、ご自宅の机。小さなスピーカーが鳴っている場所を選んでください。光る印を押すと、その場所の製品が分かります。</p>
-      <ul class="places" id="places"></ul>
-    </div>
-    <div class="stage">
-      <div class="photo" id="photo">
-        <img id="ph" src="../img/katakura_02.jpg" alt="">
-        <div class="cap" id="cap"></div>
-        <div class="pop" id="pop" role="dialog" aria-live="polite"></div>
-      </div>
-      <div class="sound">
-        <button class="play" id="play" type="button"><i></i><span id="playt">この場所の音を流す</span></button>
-        <div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="mood" id="mood"></span>
-        <p class="note">見本の音です。実際の音は試聴でお確かめください。（この画面で合成した音で、MH audio の製品の録音ではありません）</p>
-      </div>
+<header class="enter" id="enter">
+  <div class="layers" id="layers"></div>
+  <div class="shade"></div>
+  <div class="hots" id="hots"></div>
+  <div class="copy"><div class="wrap">
+    <div class="k">MH audio　世界最小の本格オーディオ</div>
+    <h1>使われている場所に、<br>入ってみる。</h1>
+    <p>小さなスピーカーが鳴っている場所を選んでください。光る印を押すと、その場所の製品が分かります。</p>
+  </div></div>
+  <div class="now" id="now">
+    <div class="swap"><div class="who" id="who"></div><div class="where" id="where"></div><p class="cap" id="cap"></p></div>
+    <div class="sound">
+      <button class="play" id="play" type="button" aria-label="この場所の音を流す"><i></i></button>
+      <div class="lbl"><span id="playt">この場所の音を聴く</span><small id="mood"></small></div>
+      <div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
+  <p class="snote">音は、この画面で合成した見本です。MH audio の製品の録音ではありません。実際の音は試聴でお確かめください。</p>
+  <div class="index"><div class="wrap"><ul class="places" id="places"></ul></div></div>
+  <div class="pop" id="pop" role="dialog" aria-live="polite"></div>
 </header>
 <main>
-<section class="brand"><div class="wrap reveal"><div class="k">MH audio</div><h2>世界最小の、<br>本格オーディオ。</h2><p>長野県富士見町の工房から。小さな音でも聴こえて、会話を邪魔しない。ホテルの客室にも、書店にも、ご自宅の机にも。</p></div></section>
-<section class="big"><div class="wrap reveal"><div class="head"><div class="k">カテゴリ</div><h2>探しているものから</h2></div><div class="tcats"><a class="tcat" href="category/speakers.html"><img src="../img/waon_01.jpg" alt="スピーカー"><div><b>スピーカー</b><span>CDジャケットほどの木の箱と、手のひらに乗る陶器の箱。4つの違いは比較表で。</span></div></a><a class="tcat" href="category/amps.html"><img src="../img/ua1_01.jpg" alt="アンプ"><div><b>アンプ</b><span>大きく重い真空管アンプの良さを手のひらに。WAON を鳴らす小さなデジタルアンプも。</span></div></a><a class="tcat" href="category/headphone-amps.html"><img src="../img/ha11_01.jpg" alt="ヘッドホンアンプ"><div><b>ヘッドホンアンプ</b><span>オーディオ銘機賞2014 を受けた HA-11 の流れをくむ、持ち歩けるヘッドホンアンプ。</span></div></a></div></div></section>
-<section class="big" style="background:var(--paper)"><div class="wrap reveal"><div class="tcol"><img src="../img/home_01.jpg" alt="机に置いた WAON と UA-1"><div><div class="head" style="margin:0"><div class="k">コラム</div></div><h3>選び方・置き方・<br>つなぎ方の話。</h3><p>パッシブスピーカーとは何か、机にどう置くか。読み終えたら、合う商品のページへ進めます。</p><a class="btn" href="column/index.html">コラムを読む</a></div></div></div></section>
-<section class="big"><div class="wrap reveal"><div class="head"><div class="k">使われている場所</div><h2>小さなスピーカーが、鳴っている場所</h2></div><div class="tcases"><figure><img src="../img/katakura_04.jpg" alt=""><figcaption>かたくらシルクホテル 様</figcaption></figure><figure><img src="../img/tsutaya_07.jpg" alt=""><figcaption>六本木蔦屋書店 様</figcaption></figure><figure><img src="../img/manruyama_04.jpg" alt=""><figcaption>和食レストラン「万る山」様</figcaption></figure><figure><img src="../img/bayfm_02.jpg" alt=""><figcaption>ベイエフエム「bayfm78」様</figcaption></figure></div><div class="tcenter"><a class="btn" href="cases/index.html">お客様事例の一覧へ</a><a class="btn o" href="product/waon.html">WAON の事例を見る</a></div></div></section>
-<section class="task"><div class="wrap reveal"><h2>使う場所を、教えてください。</h2><p>カートはありません。場所をうかがってから、作り手がご提案します。</p><a class="btn" href="contact.html">お問い合わせ</a></div></section>
-</main>
-<footer>
-  <div class="wrap">
-    <div class="grid">
-      <div><b>MH audio</b>長野県諏訪郡富士見町<br>世界最小の本格オーディオ</div>
-      <div><b>カテゴリ</b><a href="category/speakers.html">スピーカー</a><a href="category/amps.html">アンプ</a><a href="category/headphone-amps.html">ヘッドホンアンプ</a></div>
-      <div><b>商品</b><a href="product/waon.html">WAON</a><a href="product/kion.html">KION</a><a href="product/ua1.html">UA-1</a><a href="product/da1.html">DA-1</a><a href="product/ha1.html">HA-1</a></div>
-      <div><b>このサイトについて</b><a href="column/index.html">コラム</a><a href="contact.html">お問い合わせ</a></div>
+<section class="brand"><div class="wrap reveal">
+  <div class="k">MH audio</div>
+  <h2>小さな箱から、<br>本物の音。</h2>
+  <p>大きく重く、複雑なオーディオは良い音がする。本当でしょうか。長野県富士見町の小さな工房で、CDジャケットほどのスピーカーと、手のひらに乗るアンプを一台ずつ作っています。</p>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="head c reveal"><div class="k">カテゴリ</div><h2>探しているものから</h2></div>
+  <div class="tcats reveal">
+    <a class="tcat" href="category/speakers.html"><img src="../img/waon_11.jpg" alt="スピーカー WAON"><div><span class="no">01</span><b>スピーカー</b><span>CDジャケットほどの木の箱と、手のひらに乗る陶器の箱。</span></div></a>
+    <a class="tcat" href="category/amps.html"><img src="../img/ua1_10.jpg" alt="手のひらに乗せた UA-1"><div><span class="no">02</span><b>アンプ</b><span>真空管アンプの良さを手のひらに。WAON を鳴らす小さなデジタルアンプも。</span></div></a>
+    <a class="tcat" href="category/headphone-amps.html"><img src="../img/ha11_09.jpg" alt="ヘッドホンアンプ HA-11"><div><span class="no">03</span><b>ヘッドホンアンプ</b><span>オーディオ銘機賞2014 を受けた HA-11 と、持ち歩ける HA-1。</span></div></a>
+  </div>
+</div></section>
+<section class="sec paper"><div class="wrap">
+  <div class="head reveal"><div class="k">特集</div><h2>小さな音の、大きな話</h2></div>
+  <div class="feat reveal">
+    <a class="card lead" href="feature/small-speaker-space.html"><div class="ph"><img src="../img/manruyama_02.jpg" alt="照明のレールに付けた WAON"></div><div class="bd"><div class="k">店舗・ホテル</div><b>小さなスピーカーで、空間を満たす</b><p>書店、客室、古民家の食事処。小さな音でも、よく聴こえる理由。</p></div></a>
+    <div class="side">
+      <a class="card" href="feature/maker.html"><div class="ph"><img src="../img/about_05.jpg" alt="並べた WAON"></div><div class="bd"><div class="k">作り手</div><b>無意味な豪華さは要らない</b><p>富士見町の工房から。</p></div></a>
+      <a class="card" href="feature/desk.html"><div class="ph"><img src="../img/da1_09.jpg" alt="窓辺の机の WAON"></div><div class="bd"><div class="k">ご自宅</div><b>机の上の、本格オーディオ</b><p>スピーカーとアンプだけで。</p></div></a>
     </div>
-    <p class="demo">デザイン提案（株式会社hoshimi）／実際のサイトではありません</p>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="head reveal"><div class="k">お客様事例</div><h2>小さなスピーカーが、鳴っている場所</h2><p>ホテル、書店、酒蔵、食事処、放送局。全16件のうち、主な場所をご紹介します。</p></div>
+  <div class="cards c4 tall reveal">
+    <a class="card" href="cases/katakura.html"><div class="ph"><img src="../img/katakura_03.jpg" alt=""></div><div class="bd"><div class="k">ホテル</div><b>かたくらシルクホテル 様</b></div></a>
+    <a class="card" href="cases/tsutaya.html"><div class="ph"><img src="../img/tsutaya_09.jpg" alt=""></div><div class="bd"><div class="k">書店</div><b>六本木蔦屋書店 様</b></div></a>
+    <a class="card" href="cases/masumi.html"><div class="ph"><img src="../img/masumi_02.jpg" alt=""></div><div class="bd"><div class="k">酒蔵</div><b>宮坂醸造「セラ真澄」様</b></div></a>
+    <a class="card" href="cases/bayfm.html"><div class="ph"><img src="../img/bayfm_02.jpg" alt=""></div><div class="bd"><div class="k">放送局</div><b>ベイエフエム「bayfm78」様</b></div></a>
+  </div>
+  <div class="btns reveal" style="justify-content:center;margin-top:56px"><a class="btn line" href="cases/index.html">お客様事例の一覧へ</a></div>
+</div></section>
+<section class="sec paper"><div class="wrap">
+  <div class="split reveal">
+    <figure class="fig"><img src="../img/home_02.jpg" alt="本棚に置いた WAON"></figure>
+    <div class="txt"><div class="k">コラム</div><h3>選び方・置き方・<br>つなぎ方の話。</h3>
+      <p>パッシブスピーカーとは何か。机にどう置くか。真空管とデジタルは何が違うのか。読み終えたら、合う商品のページへ進めます。</p>
+      <div class="btns"><a class="btn line" href="column/index.html">コラムを読む</a></div></div>
+  </div>
+</div></section>
+<section class="ctaband"><img class="bgimg" src="../img/katakura_07.jpg" alt=""><div class="wrap reveal"><div class="k">ご相談</div><h2>使う場所を、教えてください。</h2><p>カートはありません。メールで場所をうかがってから、作り手がご提案します。</p><a class="btn" href="contact.html">お問い合わせ</a></div></section>
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ftop"><a class="logo" href="index.html">MH audio</a><p>世界最小の本格オーディオ<br>長野県諏訪郡富士見町</p><a class="btn line" href="contact.html">お問い合わせ</a></div>
+    <div class="grid">
+      <div><b>カテゴリ</b><a href="category/speakers.html">スピーカー</a><a href="category/amps.html">アンプ</a><a href="category/headphone-amps.html">ヘッドホンアンプ</a></div>
+      <div><b>商品</b><a href="product/waon.html">WAON</a><a href="product/waon-wn.html">WAON wn</a><a href="product/waon-take.html">WAON take</a><a href="product/kion.html">KION</a><a href="product/ua1.html">UA-1</a><a href="product/da1.html">DA-1</a><a href="product/set.html">オーディオセット</a><a href="product/ha1.html">HA-1</a><a href="product/ha11.html">HA-11</a></div>
+      <div><b>読む・見る</b><a href="feature/index.html">特集</a><a href="cases/index.html">お客様事例</a><a href="column/index.html">コラム</a></div>
+      <div><b>ご案内</b><a href="furusato/index.html">ふるさと納税</a><a href="contact.html">お問い合わせ</a></div>
+    </div>
+    <div class="cp"><span>© MH audio</span><span>デザイン提案（株式会社hoshimi）／実際のサイトではありません</span></div>
   </div>
 </footer>
+<script src="site.js?v=1541"></script>
 <script>
 (function(){
 var S=[
- {id:'hotel',name:'ホテルの客室',who:'かたくらシルクホテル 様（長野県諏訪市）',img:'../img/katakura_02.jpg',ar:1400/1399,
-  cap:'全ての客室に WAON のオーディオセット。テレビの横に置ける大きさです。',mood:'静かな夜の客室・ゆったりした和音',
-  hots:[{x:78,y:69,t:'この場所で使われている製品',h:'WAON のオーディオセット',p:'リニューアルの計画段階からご相談をいただき、全室に置いていただきました。',l:[['p','WAON','product/waon.html'],['','スピーカー','category/speakers.html']]}],
+ {name:'ホテルの客室',who:'かたくらシルクホテル 様',where:'長野県諏訪市',img:'../img/katakura_04.jpg',ar:1,fx:.5,fy:.55,
+  cap:'全ての客室に WAON のオーディオセット。テレビの横に置ける大きさです。',mood:'静かな夜の客室',
+  hots:[{x:59,y:55,lb:'WAON',t:'この客室で鳴っている製品',h:'WAON のオーディオセット',p:'リニューアルの計画段階からご相談をいただき、全ての客室に置いていただきました。',l:[['この事例を読む','cases/katakura.html'],['WAON','product/waon.html'],['オーディオセット','product/set.html']]}],
   snd:{bpm:56,verb:4.2,wet:.55,kind:'pad'}},
- {id:'book',name:'書店',who:'六本木蔦屋書店 様（東京都港区）',img:'../img/tsutaya_08.jpg',ar:800/600,
-  cap:'広い店内のBGMに。本棚の上で、静かに鳴っています。',mood:'本をめくる午後・やわらかなピアノ',
-  hots:[{x:27,y:17,t:'この場所で使われている製品',h:'WAON',p:'六本木ヒルズけやき坂の店内BGMに使っていただいています。',l:[['p','WAON','product/waon.html']]}],
+ {name:'書店',who:'六本木蔦屋書店 様',where:'東京都港区 六本木',img:'../img/tsutaya_07.jpg',ar:1,fx:.5,fy:.12,
+  cap:'六本木ヒルズけやき坂の「大人の蔦屋」。広い店内のBGMに。',mood:'本をめくる午後',
+  hots:[{x:36,y:12,lb:'WAON',t:'この店内で鳴っている製品',h:'WAON',p:'天井から、広い店内に静かにBGMを届けています。',l:[['この事例を読む','cases/tsutaya.html'],['WAON','product/waon.html']]}],
   snd:{bpm:80,verb:2.6,wet:.4,kind:'piano'}},
- {id:'wa',name:'古民家の食事処',who:'和食レストラン「万る山」様（長野県安曇野市）',img:'../img/manruyama_02.jpg',ar:1,
-  cap:'築200年の古民家。照明のレールに、さりげなく WAON。',mood:'木の梁と畳・はじく弦の音',
-  hots:[{x:40,y:36,t:'この場所で使われている製品',h:'WAON 2ペア と DA-1',p:'照明のレールと受付カウンターに設置しています。',l:[['p','WAON','product/waon.html'],['p','DA-1','product/da1.html'],['','アンプ','category/amps.html']]}],
+ {name:'古民家の食事処',who:'和食レストラン「万る山」様',where:'長野県安曇野市',img:'../img/manruyama_04.jpg',ar:1,fx:.5,fy:.15,
+  cap:'築200年の古民家。照明のレールに、さりげなく WAON。',mood:'木の梁と畳の間',
+  hots:[{x:80,y:24,lb:'WAON',l2:1,t:'この座敷で鳴っている製品',h:'WAON 2ペア と DA-1',p:'照明のレールと受付カウンターに設置しています。',l:[['この事例を読む','cases/manruyama.html'],['WAON','product/waon.html'],['DA-1','product/da1.html']]}],
   snd:{bpm:66,verb:1.4,wet:.3,kind:'koto'}},
- {id:'radio',name:'ラジオ局',who:'ベイエフエム「bayfm78」様（千葉市美浜区）',img:'../img/bayfm_03.jpg',ar:998/674,
-  cap:'本社ロビーでオンエアの音声を。壁の金具に、WAON の底のネジで取り付け。',mood:'明るいロビー・軽やかなリズム',
-  hots:[{x:7,y:9,t:'この場所で使われている製品',h:'WAON（壁の金具に取り付け）',p:'「小型なのに低域もちゃんと出ている」とエンジニアの方の感想をいただきました。',l:[['p','WAON','product/waon.html']]}],
+ {name:'カフェ',who:'CAFÉ Tarot 様',where:'東京都台東区 浅草橋',img:'../img/tarot_04.jpg',ar:1,fx:.5,fy:.12,
+  cap:'東京タロット美術館のミュージアムカフェ。計画段階からご相談をいただきました。',mood:'植物と木の壁のカフェ',
+  hots:[{x:76,y:19,lb:'スピーカー',l2:1,t:'このカフェで鳴っている製品',h:'WAON と UA-1',p:'スピーカーと真空管アンプを導入いただきました。',l:[['この事例を読む','cases/tarot.html'],['WAON','product/waon.html'],['UA-1','product/ua1.html']]}],
+  snd:{bpm:72,verb:1.8,wet:.35,kind:'keys'}},
+ {name:'ラジオ局',who:'ベイエフエム「bayfm78」様',where:'千葉県千葉市美浜区',img:'../img/bayfm_02.jpg',ar:944/670,fx:.5,fy:.4,
+  cap:'本社ロビーでオンエアの音声を。壁の金具に、WAON の底のネジで取り付け。',mood:'明るいロビー',
+  hots:[{x:73,y:42,lb:'WAON',t:'このロビーで鳴っている製品',h:'WAON（壁の金具に取り付け）',p:'「小型なのに低域もちゃんと出ている」と、エンジニアの方に感想をいただきました。',l:[['この事例を読む','cases/bayfm.html'],['WAON','product/waon.html']]}],
   snd:{bpm:100,verb:.8,wet:.15,kind:'pop'}},
- {id:'desk',name:'ご自宅のデスク',who:'ご自宅・書斎での使い方',img:'../img/home_01.jpg',ar:1400/869,
-  cap:'パソコンの両脇に WAON、手前に真空管ハイブリッドアンプ UA-1。',mood:'夜の書斎・あたたかい鍵盤',
-  hots:[{x:37,y:24,t:'この場所で使われている製品',h:'WAON',p:'パソコンの両脇に。スピーカーとアンプだけで始められます。',l:[['p','WAON','product/waon.html'],['','スピーカー','category/speakers.html']]},
-        {x:84,y:80,t:'この場所で使われている製品',h:'UA-1',p:'真空管アンプの良さを、手のひらに乗る大きさに。',l:[['p','UA-1','product/ua1.html'],['','アンプ','category/amps.html']]}],
+ {name:'ご自宅のデスク',who:'ご自宅・書斎での使い方',where:'置き方の例',img:'../img/home_01.jpg',ar:1400/869,fx:.5,fy:.5,
+  cap:'パソコンの両脇に WAON、手前に真空管ハイブリッドアンプ UA-1。',mood:'夜の書斎',
+  hots:[{x:87,y:33,lb:'WAON',l2:1,t:'この机で鳴っている製品',h:'WAON',p:'パソコンの両脇に。スピーカーとアンプだけで始められます。',l:[['WAON','product/waon.html'],['特集：机の上の、本格オーディオ','feature/desk.html']]},
+        {x:62,y:68,lb:'UA-1',t:'この机で鳴っている製品',h:'UA-1',p:'真空管アンプの良さを、手のひらに乗る大きさに。',l:[['UA-1','product/ua1.html'],['アンプの一覧','category/amps.html']]}],
   snd:{bpm:72,verb:1.2,wet:.25,kind:'keys'}}
 ];
 var $=function(id){return document.getElementById(id)};
-var places=$('places'),photo=$('photo'),ph=$('ph'),cap=$('cap'),pop=$('pop'),bg=$('bg');
-var cur=0;
+var hero=$('enter'),layers=$('layers'),hots=$('hots'),pop=$('pop'),places=$('places'),now=$('now');
+var cur=-1,auto=true,timer2,DUR=9000,top=null;
 S.forEach(function(s,i){
   var li=document.createElement('li');
-  li.innerHTML='<button type="button"><img src="'+s.img+'" alt=""><div><b>'+s.name+'</b><span>'+s.who+'</span></div></button>';
-  li.firstChild.onclick=function(){select(i,true)};
+  li.innerHTML='<button type="button"><span class="no">'+('0'+(i+1))+'</span><b>'+s.name+'</b><span>'+s.where+'</span></button>';
+  li.firstChild.addEventListener('click',function(){stopAuto();select(i,this)});
   places.appendChild(li);
 });
-function fit(){
-  var s=S[cur],w=photo.parentNode.clientWidth,mh=window.innerWidth<=600?9999:window.innerHeight*0.72;
-  var pw=Math.min(w,mh*s.ar);photo.style.width=pw+'px';photo.style.height=(pw/s.ar)+'px';
+function geom(s){ // 写真が画面に「cover」で置かれたときの位置
+  var W=hero.clientWidth,H=hero.clientHeight,iw,ih;
+  if(W/H>s.ar){iw=W;ih=W/s.ar}else{ih=H;iw=H*s.ar}
+  return {W:W,H:H,iw:iw,ih:ih,ox:(W-iw)*s.fx,oy:(H-ih)*s.fy};
 }
-function select(i,user){
-  cur=i;var s=S[i];
-  [].forEach.call(places.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k===i)});
-  photo.classList.remove('open');pop.classList.remove('show');
-  [].forEach.call(photo.querySelectorAll('.hot'),function(h){h.remove()});
+function placeHots(){
+  if(cur<0)return;var s=S[cur],g=geom(s);
+  [].forEach.call(hots.children,function(b,k){var h=s.hots[k];b.style.left=(g.ox+h.x/100*g.iw)+'px';b.style.top=(g.oy+h.y/100*g.ih)+'px'});
+}
+function select(i,btn){
+  if(i===cur)return;cur=i;var s=S[i];
+  [].forEach.call(places.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k===i);b.classList.remove('run')});
+  var ob=places.querySelectorAll('button')[i];
+  if(auto){ob.style.setProperty('--dur',DUR+'ms');void ob.offsetWidth;ob.classList.add('run')}
+  pop.classList.remove('show');hots.classList.remove('show');
+  var L=document.createElement('div');L.className='layer';
+  var im=document.createElement('img');im.src=s.img;im.alt=s.who+'（'+s.name+'）の写真';im.style.objectPosition=(s.fx*100)+'% '+(s.fy*100)+'%';
+  L.appendChild(im);
+  if(btn){
+    var r=btn.getBoundingClientRect(),h=hero.getBoundingClientRect();
+    L.classList.add('clip');
+    L.style.setProperty('--t',(r.top-h.top)+'px');L.style.setProperty('--l',(r.left-h.left)+'px');
+    L.style.setProperty('--r',(h.right-r.right)+'px');L.style.setProperty('--b',(h.bottom-r.bottom)+'px');
+  }else if(top){L.classList.add('fade')}
+  layers.appendChild(L);
+  var go=function(){void L.offsetWidth;L.classList.add('show','in');
+    setTimeout(function(){[].slice.call(layers.children,0,-1).forEach(function(x){x.remove()})},2700)};
+  if(im.complete)go();else{im.onload=go;im.onerror=go}
+  top=L;
+  now.classList.add('out');
   setTimeout(function(){
-    ph.src=s.img;ph.alt=s.name+'の写真';bg.style.backgroundImage='url('+s.img+')';
-    cap.innerHTML='<b>'+s.name+'｜'+s.who+'</b>'+s.cap;
-    fit();
+    $('who').textContent=s.who;$('where').textContent=s.name+'｜'+s.where;$('cap').textContent=s.cap;
+    $('mood').textContent='いまの音：'+s.mood;now.classList.remove('out');
+    hots.innerHTML='';
     s.hots.forEach(function(h){
-      var b=document.createElement('button');b.type='button';b.className='hot';b.style.left=h.x+'%';b.style.top=h.y+'%';
-      b.setAttribute('aria-label',h.h+'を見る');
-      b.onclick=function(e){e.stopPropagation();showPop(h)};
-      photo.appendChild(b);
+      var b=document.createElement('button');b.type='button';b.className='hot'+(h.l2?' l':'');
+      b.setAttribute('aria-label',h.h+'を見る');b.innerHTML='<em>'+h.lb+'</em>';
+      b.addEventListener('click',function(e){e.stopPropagation();stopAuto();showPop(h,b)});
+      hots.appendChild(b);
     });
-    requestAnimationFrame(function(){photo.classList.add('open')});
-  },user?250:0);
-  $('mood').textContent='いまの音：'+s.mood;
-  if(user&&!playing) start(); else if(playing) switchSound();
+    placeHots();hots.classList.add('show');
+  },btn?700:500);
+  if(playing)switchSound();
 }
-function showPop(h){
-  pop.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><div class="t">'+h.t+'</div><h4>'+h.h+'</h4><p>'+h.p+'</p><div class="links">'+h.l.map(function(a){return '<a class="'+a[0]+'" href="'+a[2]+'">'+a[1]+'</a>'}).join('')+'</div>';
+function showPop(h,b){
+  pop.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><div class="t">'+h.t+'</div><h4>'+h.h+'</h4><p>'+h.p+'</p><div class="links">'+h.l.map(function(a){return '<a href="'+a[1]+'">'+a[0]+'</a>'}).join('')+'</div>';
   pop.querySelector('.x').onclick=function(){pop.classList.remove('show')};
-  var left=h.x>55?(h.x-4):(h.x+4),top=Math.min(h.y,60);
-  pop.style.left='';pop.style.right='';pop.style.top=top+'%';
-  if(h.x>55){pop.style.right=(100-left)+'%'}else{pop.style.left=left+'%'}
+  var x=parseFloat(b.style.left),y=parseFloat(b.style.top),W=hero.clientWidth,H=hero.clientHeight;
+  var pw=300,left=x>W*0.55?x-pw-36:x+36,tp=Math.max(90,Math.min(y-40,H-420));
+  pop.style.left=Math.max(16,left)+'px';pop.style.top=tp+'px';
   pop.classList.add('show');
 }
-window.addEventListener('resize',fit);
-
+hero.addEventListener('click',function(e){if(!pop.contains(e.target))pop.classList.remove('show')});
+function stopAuto(){auto=false;clearInterval(timer2);[].forEach.call(places.querySelectorAll('button'),function(b){b.classList.remove('run')})}
+window.addEventListener('resize',placeHots);
 /* ===== 見本の音（Web Audio で合成） ===== */
 var ctx,master,dry,wet,conv,an,timer,step=0,next=0,playing=false;
 function ir(sec){
@@ -209,7 +280,7 @@ function switchSound(){
   master.gain.setTargetAtTime(0,ctx.currentTime,.2);
   setTimeout(function(){if(!playing)return;setVerb();step=0;next=ctx.currentTime+.05;master.gain.setTargetAtTime(.8,ctx.currentTime,.5)},500);
 }
-function ui(){$('play').classList.toggle('on',playing);$('playt').textContent=playing?'音を止める':'この場所の音を流す'}
+function ui(){$('play').classList.toggle('on',playing);$('play').setAttribute('aria-label',playing?'音を止める':'この場所の音を流す');$('playt').textContent=playing?'音を止める':'この場所の音を聴く'}
 $('play').onclick=function(){playing?stop():start()};
 var bars=[].slice.call(document.querySelectorAll('#bars i')),arr=new Uint8Array(32);
 (function loop(){
@@ -217,13 +288,12 @@ var bars=[].slice.call(document.querySelectorAll('#bars i')),arr=new Uint8Array(
   else bars.forEach(function(x){x.style.height='4px'});
   requestAnimationFrame(loop);
 })();
-select(0,false);
+
+
+$('play').addEventListener('click',function(){stopAuto()});
+select(0,null);
+timer2=setInterval(function(){if(auto)select((cur+1)%S.length,null)},DUR);
 })();
-</script>
-<script>
-(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){[].forEach.call(els,function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-[].forEach.call(els,function(e){io.observe(e)});setTimeout(function(){[].forEach.call(els,function(e){e.classList.add('in')})},2500)})();
 </script>
 </body>
 </html>
