@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MH audio レコードに針を落とす</title>
+<title>MH audio｜木に触れると、響く</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="is-top">
 <header class="gn">
   <div class="wrap gn-in">
     <a class="logo" href="index.html">MH audio<small>世界最小の本格オーディオ</small></a>
@@ -18,235 +18,349 @@
       <ul>
         <li><a href="category/index.html">カテゴリ</a>
           <ul><li><a href="category/speakers.html">スピーカー</a></li><li><a href="category/amps.html">アンプ</a></li><li><a href="category/headphone-amps.html">ヘッドホンアンプ</a></li></ul></li>
+        <li><a href="feature/index.html">特集</a></li>
+        <li><a href="cases/index.html">お客様事例</a></li>
         <li><a href="column/index.html">コラム</a></li>
+        <li><a href="furusato/index.html">ふるさと納税</a></li>
       </ul>
     </nav>
-    <a class="cta" href="#contact">お問い合わせ</a>
+    <a class="cta" href="contact.html">お問い合わせ</a>
     <details class="mb"><summary>メニュー</summary>
       <div class="pane">
-        <a href="category/index.html">カテゴリ</a><a class="c" href="category/speakers.html">スピーカー</a><a class="c" href="category/amps.html">アンプ</a><a class="c" href="category/headphone-amps.html">ヘッドホンアンプ</a>
-        <a href="column/index.html">コラム</a>
-        <a href="#contact">お問い合わせ</a>
+        <a href="category/index.html">カテゴリ</a><a class="c" href="category/speakers.html">スピーカー</a><a class="c" href="category/amps.html">アンプ</a><a class="c" href="category/headphone-amps.html">ヘッドホンアンプ</a><a href="feature/index.html">特集</a><a href="cases/index.html">お客様事例</a><a href="column/index.html">コラム</a><a href="furusato/index.html">ふるさと納税</a><a href="contact.html">お問い合わせ</a>
       </div>
     </details>
   </div>
 </header>
 <main>
-<div class="wrap">
-  <div class="stage">
-    <div>
-      <p class="kicker">MH audio ／ 世界最小の本格オーディオ</p>
-      <h1>レコードに<br>針を落とす</h1>
-      <p class="lead">右のレコードを指やマウスで回してみてください。針をつまんで盤の上に落とすと、音が鳴り始めます。</p>
-      <ol class="howto">
-        <li><b>回す</b>盤をドラッグすると、回した分だけ盤が動きます</li>
-        <li><b>落とす</b>針（アーム）をドラッグして盤の上で離すと、鳴り始めます</li>
-        <li><b>速く</b>盤を速く回すと、音が高く・速くなります</li>
-        <li><b>上げる</b>針を盤の外へ戻すと、止まります</li>
-      </ol>
-      <p class="note">見本の音です。この画面の中で作った音で、音源のファイルは使っていません。実際の音は試聴でお確かめください。</p>
+
+<section class="wood" id="woodStage" aria-label="木に触れると、響く">
+  <canvas id="wood" tabindex="0" role="img" aria-label="木の面。どこを押しても、押した所から波紋が広がり、木を叩いたような響きが鳴ります。Enter キーでも鳴らせます"></canvas>
+  <div class="wood-copy">
+    <p class="wk">MH audio <span>—</span> Fujimi, Nagano</p>
+    <h1>木に触れると、響く。</h1>
+  </div>
+  <div class="wood-hint" id="woodHint" aria-hidden="true"><i></i><span>どこでも触れてみてください（音が出ます）</span></div>
+  <div class="wood-foot">
+    <p>大きく複雑なものほど、良い音がする。本当でしょうか。<br class="pc">余計なものを持たない小さな木の箱は、<br class="pc">耳障りな響きが少なく、柔らかく素直に鳴ります。</p>
+    <p class="wn">この画面の中で合成した見本の響きです。実際の音は、試聴でお確かめください。</p>
+  </div>
+</section>
+
+<section class="lx lx-idea rv">
+  <div class="wrap narrow">
+    <p class="lk">Philosophy</p>
+    <h2 class="lh">小さな箱から、<br class="sp">本格の音を。</h2>
+    <hr class="hair">
+    <p class="lt">長野県富士見町の小さな工房で、ほぼ一人で作り、お届けしています。<br class="pc">CDジャケットほどの木の箱。茶色は、柿渋を何度も重ねて出した色です。<br class="pc">大音量でなくても輪郭がはっきり届き、会話を邪魔せず、一日聴いても疲れない音を目指しています。</p>
+  </div>
+</section>
+
+<section class="lx rv">
+  <div class="wrap">
+    <div class="lx-head"><p class="lk">Collection</p><h2 class="lh sm">カテゴリ</h2><a class="ln" href="category/index.html">すべてのカテゴリ</a></div>
+    <div class="trio">
+      <a class="tr" href="category/speakers.html"><div class="im"><img src="../img/waon_09.jpg" alt="木の箱のスピーカー WAON"></div><p class="en">Speakers</p><h3>スピーカー</h3><p>柿渋を重ねた木の箱の WAON、竹の WAON take、ウォールナットの WAON wn、陶器の箱の KION。</p></a>
+      <a class="tr" href="category/amps.html"><div class="im"><img src="../img/ua1_09.jpg" alt="手のひらに乗る真空管ハイブリッドアンプ UA-1"></div><p class="en">Amplifiers</p><h3>アンプ</h3><p>手のひらサイズのデジタルアンプ DA-1 と、小型の真空管ハイブリッドアンプ UA-1。</p></a>
+      <a class="tr" href="category/headphone-amps.html"><div class="im"><img src="../img/ha11_01.jpg" alt="ヘッドホンアンプ HA-11"></div><p class="en">Headphone Amplifiers</p><h3>ヘッドホンアンプ</h3><p>HA-1 と、オーディオ銘機賞2014 を受けた <span class="nw">HA-11</span>。</p></a>
     </div>
-    <div class="tt">
-      <svg id="tt" viewBox="0 0 520 420" role="img" aria-label="レコードプレーヤーの絵。盤を回し、針を落とすと音が鳴ります"></svg>
-      <div class="st"><span>針：<b id="sNeedle">上がっています</b></span><span>速さ：<b id="sRate">—</b></span><button class="btn" id="lift" style="margin-top:0;padding:6px 14px;font-size:13px">針を上げる</button></div>
-    </div>
-  </div>
-</div>
-
-<section style="border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sh"><p class="kicker">つなぎ方</p><h2>レコードやパソコンに、どうつなぐ？</h2><p>WAON・KION はアンプが別に要るスピーカーです。音の出どころ → アンプ → スピーカーの順につなぎます。</p></div>
-    <div class="connect">
-      <div><span class="arr">1 音の出どころ</span><h3>レコード・パソコン</h3>レコードプレーヤーやパソコンの音を、アンプへ送ります。機器によってつなぎ方が違うので、ご相談で確かめます。</div>
-      <div><span class="arr">2 アンプ</span><h3>DA-1 ／ UA-1</h3>手のひらに乗るアンプ。UA-1 は真空管ハイブリッドアンプです。</div>
-      <div><span class="arr">3 スピーカー</span><h3>WAON ／ KION</h3>CDジャケットほどの WAON、手のひらに乗る KION。</div>
-    </div>
-    <div class="more"><span>アンプの選び方は、アンプのページにまとめています。</span><a href="category/amps.html">アンプのカテゴリへ</a></div>
   </div>
 </section>
 
-<section class="big-sec">
-  <div class="wrap"><p class="brand">小さな箱から、本格の音を。<small>長野県諏訪郡富士見町でつくる、世界最小の本格オーディオ。</small></p></div>
-</section>
-
-<section>
+<section class="lx lx-feat rv">
   <div class="wrap">
-    <div class="sh"><p class="kicker">カテゴリ</p><h2>商品を探す</h2></div>
-    <div class="cats">
-  <a class="cat" href="category/speakers.html"><img src="../img/waon_10.jpg" alt="WAON"><div class="b"><p class="t">SPEAKER</p><h3>スピーカー</h3><p>CDジャケットほどの木の箱の WAON と、陶器の箱の KION。</p><div class="prods"><span>WAON</span><span>WAON wn</span><span>WAON take</span><span>KION</span></div></div></a>
-  <a class="cat" href="category/amps.html"><img src="../img/ua1_11.jpg" alt="真空管ハイブリッドアンプ UA-1"><div class="b"><p class="t">AMPLIFIER</p><h3>アンプ</h3><p>手のひらに乗るアンプ。</p><div class="prods"><span>DA-1</span><span>UA-1</span></div></div></a>
-  <a class="cat" href="category/headphone-amps.html"><img src="../img/ha11_01.jpg" alt="ヘッドホンアンプ HA-11"><div class="b"><p class="t">HEADPHONE AMP</p><h3>ヘッドホンアンプ</h3><p>持ち歩ける HA-1。オーディオ銘機賞2014 を受けた HA-11（販売終了）のページも残します。</p><div class="prods"><span>HA-1</span><span>HA-11</span></div></div></a>
-</div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sh"><p class="kicker">お客様事例</p><h2>毎日鳴っている場所</h2></div>
-    <div class="photos">
-      <figure><img src="../img/masumi_05.jpg" alt="セラ真澄の店内"><figcaption>宮坂醸造「セラ真澄」様</figcaption></figure>
-      <figure><img src="../img/tsutaya_07.jpg" alt="六本木蔦屋書店"><figcaption>六本木蔦屋書店 様</figcaption></figure>
-      <figure><img src="../img/katakura_03.jpg" alt="かたくらシルクホテル"><figcaption>かたくらシルクホテル 様</figcaption></figure>
-      <figure><img src="../img/bayfm_02.jpg" alt="ベイエフエムの本社ロビー"><figcaption>ベイエフエム「bayfm78」様</figcaption></figure>
-    </div>
-    <div class="more"><span>試聴できるお店：銀座 山野楽器 本店／代官山 蔦屋書店／二子玉川 蔦屋家電</span><a href="product/waon.html">WAON の事例を見る</a></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sh"><p class="kicker">コラム</p><h2>選び方・つなぎ方の読みもの</h2></div>
-    <div class="cols"><a class="col" href="column/article.html"><h3>店舗のBGMスピーカーの選び方：会話を邪魔しない音とは</h3><span>お店</span><p>→ WAON</p></a><div class="col"><h3>パッシブスピーカーとは？アンプは要る？</h3><span>デスクトップ用のオーディオの話</span><p>→ アンプ</p></div><div class="col"><h3>カフェに合うスピーカー：小さくても店内に届く理由</h3><span>お店</span><p>→ WAON</p></div><div class="col"><h3>デスクトップオーディオの始め方：スピーカーとアンプだけでいい</h3><span>デスクトップ用のオーディオの話</span><p>→ スピーカー</p></div></div>
-    <div class="more"><span></span><a href="column/index.html">コラムの一覧へ</a></div>
-  </div>
-</section>
-<section id="contact" style="border-bottom:0">
-  <div class="wrap">
-    <div class="sh"><p class="kicker">お問い合わせ</p><h2>まずはご相談ください</h2><p>カートはありません。メールで使う場所をうかがってから、ご提案します。</p></div>
-    <div class="contact">
-      <div>
-        <ol>
-          <li><b>ご相談を送る</b>使う場所、今お使いの機器を教えてください。</li>
-          <li><b>作り手からお返事</b>場所に合うスピーカーの数とアンプの組み合わせをご提案します。</li>
-          <li><b>お届け・設置のご相談</b>お店やホテルでは、取り付け方も一緒に考えます。</li>
-        </ol>
-        <p class="ship">送料と納期は、ご相談の返信でお伝えします。</p>
+    <a class="feat" href="feature/small-speakers.html">
+      <div class="im"><img src="../img/waon_04.jpg" alt="明るい部屋のテレビ台に置かれた WAON"></div>
+      <div class="tx">
+        <p class="lk">Feature</p>
+        <h2 class="lh">小さなスピーカーで、<br>空間を満たす。</h2>
+        <hr class="hair l">
+        <p>書店の広い売り場、ラジオ局のロビー、酒蔵のショップ。大きな音を出さずに、場所の隅まで届かせる置き方を、実際に鳴っている場所からたどります。</p>
+        <span class="ln">特集を読む</span>
       </div>
-      <form onsubmit="return false">
-        <label>お名前<input type="text"></label>
-        <label>メールアドレス<input type="email"></label>
-        <label>使う場所<select><option>ご自宅・デスク</option><option>カフェ</option><option>書店</option><option>ホテル</option><option>オフィス</option><option>そのほか</option></select></label>
-        <label>ご相談の内容<textarea>レコードやパソコンとのつなぎ方を相談したいです。</textarea></label>
-        <button class="btn" type="submit">相談を送る</button>
-        <p class="note">いただいたメールには、作り手が順にお返事します。</p>
-      </form>
+    </a>
+  </div>
+</section>
+
+<section class="lx rv">
+  <div class="wrap">
+    <div class="lx-head"><p class="lk">Places</p><h2 class="lh sm">毎日、鳴っている場所</h2><a class="ln" href="cases/index.html">お客様事例の一覧</a></div>
+    <div class="places">
+      <a href="cases/katakura.html"><div class="im"><img src="../img/katakura_03.jpg" alt="かたくらシルクホテルの客室"></div><p class="g">Hotel</p><h3>かたくらシルクホテル 様</h3></a>
+      <a href="cases/index.html#bookstore"><div class="im"><img src="../img/tsutaya_08.jpg" alt="六本木蔦屋書店の売り場"></div><p class="g">Bookstore</p><h3>六本木蔦屋書店 様</h3></a>
+      <a href="cases/index.html#food"><div class="im"><img src="../img/manruyama_04.jpg" alt="和食レストラン 万る山の客席"></div><p class="g">Restaurant</p><h3>和食レストラン「万る山」様</h3></a>
+      <a href="cases/index.html#food"><div class="im"><img src="../img/masumi_05.jpg" alt="セラ真澄の店内"></div><p class="g">Sake Brewery</p><h3>宮坂醸造「セラ真澄」様</h3></a>
     </div>
   </div>
 </section>
+
+<section class="lx lx-ask rv">
+  <div class="wrap narrow">
+    <p class="lk">Consultation</p>
+    <h2 class="lh">まずは、ご相談ください。</h2>
+    <hr class="hair">
+    <p class="lt">カートはありません。使う場所と、いまお使いの機器をメールでうかがってから、<br class="pc">作り手がご提案します。</p>
+    <a class="lbtn" href="contact.html">相談する</a>
+  </div>
+</section>
+
 </main>
 <footer>
   <div class="wrap">
     <div class="fg">
       <div><h4>MH audio</h4><p>長野県諏訪郡富士見町<br>世界最小の本格オーディオ</p></div>
-      <div><h4>カテゴリ</h4><ul><li><a href="category/speakers.html">スピーカー</a></li><li><a href="category/amps.html">アンプ</a></li><li><a href="category/headphone-amps.html">ヘッドホンアンプ</a></li></ul></div>
-      <div><h4>読む</h4><ul><li><a href="column/index.html">コラム</a></li></ul></div>
-      <div><h4>相談</h4><ul><li><a href="#contact">お問い合わせ</a></li></ul></div>
+      <div><h4>カテゴリ</h4><ul><li><a href="category/index.html">カテゴリのトップ</a></li><li><a href="category/speakers.html">スピーカー</a></li><li><a href="category/amps.html">アンプ</a></li><li><a href="category/headphone-amps.html">ヘッドホンアンプ</a></li></ul></div>
+      <div><h4>読む</h4><ul><li><a href="feature/index.html">特集</a></li><li><a href="cases/index.html">お客様事例</a></li><li><a href="column/index.html">コラム</a></li></ul></div>
+      <div><h4>相談</h4><ul><li><a href="furusato/index.html">ふるさと納税</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></div>
     </div>
     <p class="c">© MH audio デザイン提案（株式会社hoshimi）／実際のサイトではありません</p>
   </div>
 </footer>
 <script>
 (function(){
-  var NS="http://www.w3.org/2000/svg", svg=document.getElementById("tt");
-  if(!svg)return;
-  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
-  var CX=210,CY=210,R=160, PX=452,PY=72, L=232, REST=100, INNER=138;
-  // 台
-  el("rect",{x:10,y:14,width:500,height:392,rx:18,fill:"#8A5A3B"});
-  el("rect",{x:20,y:24,width:480,height:372,rx:12,fill:"#9B6847"});
-  el("circle",{cx:CX,cy:CY,r:R+14,fill:"#2B2B2B"});
-  el("circle",{cx:CX,cy:CY,r:R+8,fill:"#5A5550"});
-  // 盤
-  var disc=el("g",{id:"disc",style:"cursor:grab"});
-  el("circle",{cx:CX,cy:CY,r:R,fill:"#1d1b1a"},disc);
-  for(var i=0;i<14;i++){el("circle",{cx:CX,cy:CY,r:R-8-i*7.4,fill:"none",stroke:i%3?"#2a2725":"#34302d","stroke-width":1.4},disc);}
-  el("path",{d:"M"+(CX-R+14)+" "+CY+" A"+(R-14)+" "+(R-14)+" 0 0 1 "+(CX)+" "+(CY-R+14),fill:"none",stroke:"#ffffff","stroke-opacity":.10,"stroke-width":10},disc);
-  el("circle",{cx:CX,cy:CY,r:52,fill:"#F4EFE6"},disc);
-  el("circle",{cx:CX,cy:CY,r:52,fill:"none",stroke:"#8A5A3B","stroke-width":2},disc);
-  var t1=el("text",{x:CX,y:CY-14,"text-anchor":"middle","font-size":15,"font-family":"Shippori Mincho, serif","font-weight":"700",fill:"#2B2B2B"},disc);t1.textContent="MH audio";
-  var t2=el("text",{x:CX,y:CY+22,"text-anchor":"middle","font-size":9,fill:"#8A5A3B","letter-spacing":"2"},disc);t2.textContent="SIDE A";
-  el("circle",{cx:CX,cy:CY,r:4,fill:"#CFC5B4"});
-  // 回転の目印（盤の上の線）
-  el("rect",{x:CX-2,y:CY-R+6,width:4,height:28,fill:"#8A5A3B",rx:2},disc);
-  // アーム
-  el("circle",{cx:PX,cy:PY,r:26,fill:"#2B2B2B"});
-  el("circle",{cx:PX,cy:PY,r:18,fill:"#CFC5B4"});
-  var rest=el("rect",{x:0,y:0,width:16,height:24,rx:4,fill:"#2B2B2B"});
-  var arm=el("g",{id:"arm",style:"cursor:grab"});
-  el("line",{x1:0,y1:0,x2:L-26,y2:0,stroke:"#E2DACB","stroke-width":7,"stroke-linecap":"round"},arm);
-  el("line",{x1:0,y1:0,x2:L-26,y2:0,stroke:"#ffffff","stroke-opacity":.6,"stroke-width":2},arm);
-  el("rect",{x:-34,y:-9,width:26,height:18,rx:3,fill:"#5A5550"},arm);
-  el("rect",{x:L-30,y:-11,width:36,height:22,rx:3,fill:"#2B2B2B"},arm);
-  el("circle",{cx:L,cy:0,r:30,fill:"#fff","fill-opacity":0},arm); // つかみやすく
-  el("circle",{cx:PX,cy:PY,r:7,fill:"#8A5A3B"});
-  var hint=el("text",{x:330,y:390,"text-anchor":"middle","font-size":12,fill:"#F4EFE6"});hint.textContent="針をつまんで、盤の上へ";
-  var restA=REST*Math.PI/180;
-  rest.setAttribute("x",PX+L*Math.cos(restA)-8);rest.setAttribute("y",PY+L*Math.sin(restA)+4);
+  "use strict";
+  var cv = document.getElementById("wood");
+  if (!cv || !cv.getContext) return;
+  var stage = document.getElementById("woodStage");
+  var hint = document.getElementById("woodHint");
+  var ctx = cv.getContext("2d");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 0, H = 0, DPR = 1, tex = null, ripples = [], holds = {};
 
-  var ang=0, armA=REST, down=false, speed=0, userSpd=null, dragDisc=false, dragArm=false, lastA=0, lastT=0;
-  var BASE=200; // 1秒あたりの度（見た目の回転）
-  function pt(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
-  function head(){var a=armA*Math.PI/180;return {x:PX+L*Math.cos(a),y:PY+L*Math.sin(a)};}
-  function onDisc(){var h=head();var d=Math.hypot(h.x-CX,h.y-CY);return d<R-4&&d>56;}
-  function draw(){disc.setAttribute("transform","rotate("+ang+" "+CX+" "+CY+")");
-    arm.setAttribute("transform","translate("+PX+" "+PY+") rotate("+armA+")");}
-  svg.addEventListener("pointerdown",function(e){
-    var p=pt(e);
-    if(e.target.closest&&e.target.closest("#arm")){dragArm=true;}
-    else if(Math.hypot(p.x-CX,p.y-CY)<R){dragDisc=true;lastA=Math.atan2(p.y-CY,p.x-CX);lastT=performance.now();userSpd=0;}
-    else return;
-    svg.setPointerCapture(e.pointerId);e.preventDefault();
-  });
-  svg.addEventListener("pointermove",function(e){
-    var p=pt(e);
-    if(dragArm){var a=Math.atan2(p.y-PY,p.x-PX)*180/Math.PI;if(a<0)a+=360;armA=Math.max(REST,Math.min(INNER,a));if(down&&!onDisc())setDown(false);draw();}
-    else if(dragDisc){var a2=Math.atan2(p.y-CY,p.x-CX),d=a2-lastA;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
-      var now=performance.now(),dt=Math.max(8,now-lastT)/1000;var deg=d*180/Math.PI;ang+=deg;
-      userSpd=userSpd*0.5+(deg/dt)*0.5;lastA=a2;lastT=now;draw();}
-  });
-  function up(){
-    if(dragArm){dragArm=false;if(onDisc())setDown(true);else{armA=REST;setDown(false);draw();}}
-    if(dragDisc){dragDisc=false;speed=userSpd||0;userSpd=null;}
+  /* ---------- 木目を描く（一度だけ作って使い回す） ---------- */
+  function hash(x, y){ var s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+  function noise(x, y){
+    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    var a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
   }
-  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
-  document.getElementById("lift").addEventListener("click",function(){armA=REST;setDown(false);draw();});
+  function fbm(x, y){ var t = 0, a = .5, f = 1; for (var i = 0; i < 4; i++){ t += a * noise(x * f, y * f); f *= 2.03; a *= .5; } return t; }
 
-  // ===== 音（Web Audio で合成） =====
-  var ctx=null, master=null, lp=null, noise=null, nGain=null, timer=null, next=0, step=0, rate=1;
-  var CH=[[57,60,64,67],[53,57,60,64],[50,53,57,60],[52,55,59,64]];
-  function f(n){return 440*Math.pow(2,(n-69)/12);}
-  function note(freq,t,dur,type,vol){
-    var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.015);g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
-    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
-  }
-  function initAudio(){
-    ctx=new (window.AudioContext||window.webkitAudioContext)();
-    lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3400;lp.connect(ctx.destination);
-    master=ctx.createGain();master.gain.value=0;master.connect(lp);
-    var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
-    for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*0.02+(Math.random()<0.0004?(Math.random()*2-1)*0.8:0);}
-    noise=ctx.createBufferSource();noise.buffer=buf;noise.loop=true;nGain=ctx.createGain();nGain.gain.value=0;
-    noise.connect(nGain);nGain.connect(lp);noise.start();
-  }
-  function sched(){
-    var r=Math.max(0.25,Math.min(3,Math.abs(rate)));
-    while(next<ctx.currentTime+0.15){
-      var bar=Math.floor(step/8)%4, s=step%8, ch=CH[bar], t=next;
-      if(s==0){note(f(ch[0]-24)*r,t,1.6/r,"sine",0.22);ch.forEach(function(n){note(f(n)*r,t,1.7/r,"triangle",0.03);});}
-      if(s%2==0||Math.random()<0.4){var n=ch[(s*3+bar)%4]+12;note(f(n)*r,t,0.45/r,"sine",0.06);}
-      next+=0.25/r;step++;
+  function makeTexture(w, h){
+    var s = 0.5;                       /* 半分の細かさで作って、なめらかに広げる */
+    var tw = Math.max(2, Math.round(w * s)), th = Math.max(2, Math.round(h * s));
+    var c = document.createElement("canvas"); c.width = tw; c.height = th;
+    var g = c.getContext("2d"), img = g.createImageData(tw, th), p = img.data;
+    var dark = [192, 162, 122], mid = [221, 199, 164], light = [242, 231, 211];
+    for (var y = 0; y < th; y++){
+      for (var x = 0; x < tw; x++){
+        var X = x / s, Y = y / s;
+        var warp = fbm(X * 0.0011, Y * 0.0042) * 9.0 + fbm(X * 0.004, Y * 0.02) * 1.2;
+        var ring = Math.sin(Y * 0.034 + warp);
+        ring = Math.pow(ring * .5 + .5, 2.2);
+        var late = Math.pow(Math.abs(Math.sin(Y * 0.034 * 3.0 + warp * 3.0)), 18) * .35;   /* 細い年輪の線 */
+        var pore = noise(X * 0.06, Y * 0.9) * .16 + noise(X * 0.2, Y * 2.2) * .07;          /* 導管の細かな筋 */
+        var fig = fbm(X * 0.0025 + 40, Y * 0.0025) * .35;                                     /* 大きな濃淡 */
+        var t = Math.min(1, Math.max(0, 1 - (ring * .5 + fig * .9 + pore + late * 1.4)));
+        var r, gg, b;
+        if (t < .5){ var k = t / .5; r = dark[0] + (mid[0] - dark[0]) * k; gg = dark[1] + (mid[1] - dark[1]) * k; b = dark[2] + (mid[2] - dark[2]) * k; }
+        else { var k2 = (t - .5) / .5; r = mid[0] + (light[0] - mid[0]) * k2; gg = mid[1] + (light[1] - mid[1]) * k2; b = mid[2] + (light[2] - mid[2]) * k2; }
+        var i = (y * tw + x) * 4; p[i] = r; p[i + 1] = gg; p[i + 2] = b; p[i + 3] = 255;
+      }
     }
+    g.putImageData(img, 0, 0);
+    return c;
   }
-  function setDown(v){
-    if(v===down)return;down=v;
-    document.getElementById("sNeedle").textContent=v?"盤の上（鳴っています）":"上がっています";
-    hint.textContent=v?"盤を速く回すと、音が高く・速くなります":"針をつまんで、盤の上へ";
-    if(v){if(!ctx)initAudio();ctx.resume();master.gain.setTargetAtTime(0.7,ctx.currentTime,0.05);nGain.gain.setTargetAtTime(1,ctx.currentTime,0.05);
-      next=ctx.currentTime+0.05;sched();clearInterval(timer);timer=setInterval(sched,40);if(!dragDisc&&Math.abs(speed)<BASE*0.5)speed=BASE*0.6;}
-    else if(ctx){master.gain.setTargetAtTime(0,ctx.currentTime,0.04);nGain.gain.setTargetAtTime(0,ctx.currentTime,0.04);clearInterval(timer);}
+
+  function resize(){
+    var r = stage.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    tex = makeTexture(W, H);
+    draw(performance.now());
   }
-  var prev=performance.now();
-  function loop(now){
-    var dt=Math.min(0.05,(now-prev)/1000);prev=now;
-    if(!dragDisc){var target=down?BASE:0;speed+=(target-speed)*Math.min(1,dt*(down?1.6:0.9));ang+=speed*dt;draw();}
-    var cur=dragDisc?(userSpd||0):speed;
-    rate=down?cur/BASE:0;
-    document.getElementById("sRate").textContent=down?(Math.abs(rate)).toFixed(1)+"倍":"—";
-    if(ctx&&down){master.gain.setTargetAtTime(Math.abs(rate)<0.15?0:0.7,ctx.currentTime,0.05);}
-    requestAnimationFrame(loop);
+
+  /* ---------- 毎フレームの描画：木目・ゆっくり動く光・波紋 ---------- */
+  function draw(now){
+    if (!tex) return;
+    var t = now / 1000;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(tex, 0, 0, W, H);
+
+    /* 塗りの艶：斜めの柔らかい光が、ゆっくり行き来する */
+    var ph = reduce ? .35 : (Math.sin(t * 0.11) * .5 + .5);
+    var cx = W * (-0.1 + ph * 1.2), cy = H * (0.25 + Math.sin(t * 0.07) * .12);
+    var gl = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .65);
+    gl.addColorStop(0, "rgba(255,246,226,0.55)");
+    gl.addColorStop(.45, "rgba(255,240,212,0.18)");
+    gl.addColorStop(1, "rgba(255,214,170,0)");
+    ctx.globalCompositeOperation = "screen";
+    ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+    var band = ctx.createLinearGradient(cx - W * .25, 0, cx + W * .25, H);
+    band.addColorStop(0, "rgba(255,240,220,0)");
+    band.addColorStop(.5, "rgba(255,248,232,0.16)");
+    band.addColorStop(1, "rgba(255,240,220,0)");
+    ctx.fillStyle = band; ctx.fillRect(0, 0, W, H);
+
+    /* 波紋 */
+    for (var i = ripples.length - 1; i >= 0; i--){
+      var rp = ripples[i], age = t - rp.t0, life = rp.life;
+      if (age > life){ ripples.splice(i, 1); continue; }
+      var k = age / life, e = 1 - Math.pow(1 - k, 3);
+      var R = 8 + e * rp.max, a = (1 - k) * rp.a;
+      ctx.globalCompositeOperation = "screen";
+      var gw = ctx.createRadialGradient(rp.x, rp.y, 0, rp.x, rp.y, Math.max(1, R * .9));
+      gw.addColorStop(0, "rgba(255,250,236," + (a * .5).toFixed(3) + ")");
+      gw.addColorStop(1, "rgba(255,225,190,0)");
+      ctx.fillStyle = gw; ctx.beginPath(); ctx.arc(rp.x, rp.y, R, 0, Math.PI * 2); ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+      for (var j = 0; j < 3; j++){
+        var rr = R - j * 18; if (rr <= 2) continue;
+        ctx.strokeStyle = "rgba(150,116,52," + (a * (0.62 - j * .18)).toFixed(3) + ")";
+        ctx.lineWidth = j === 0 ? 1 : .6;
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rr, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+
+    /* 縁を落として、奥行きを出す */
+    ctx.globalCompositeOperation = "source-over";
+    var vg = ctx.createRadialGradient(W / 2, H * .45, Math.min(W, H) * .25, W / 2, H * .5, Math.max(W, H) * .78);
+    vg.addColorStop(0, "rgba(120,86,44,0)"); vg.addColorStop(1, "rgba(120,86,44,0.22)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   }
-  draw();requestAnimationFrame(loop);
+  function loop(now){ draw(now); requestAnimationFrame(loop); }
+
+  /* ---------- 木を叩いた響き（Web Audio で合成・音のファイルは使わない） ---------- */
+  var AC = null, master = null, wet = null, dry = null, revIn = null;
+  function impulse(ac, sec, decay){
+    var len = Math.round(ac.sampleRate * sec), buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (var ch = 0; ch < 2; ch++){
+      var d = buf.getChannelData(ch), last = 0;
+      for (var i = 0; i < len; i++){
+        var n = Math.random() * 2 - 1; last = last * .55 + n * .45;      /* 高い音を少し丸める */
+        d[i] = last * Math.pow(1 - i / len, decay);
+      }
+    }
+    return buf;
+  }
+  function audio(){
+    if (AC) return AC;
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    AC = new C();
+    var comp = AC.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = .004; comp.release.value = .25;
+    master = AC.createGain(); master.gain.value = .9;
+    var warm = AC.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 5200; warm.Q.value = .4;
+    dry = AC.createGain(); dry.gain.value = .85;
+    var conv = AC.createConvolver(); conv.buffer = impulse(AC, 3.2, 3.4);
+    revIn = AC.createDelay(.1); revIn.delayTime.value = .022;
+    wet = AC.createGain(); wet.gain.value = .34;
+    dry.connect(warm); revIn.connect(conv); conv.connect(wet); wet.connect(warm);
+    warm.connect(master); master.connect(comp); comp.connect(AC.destination);
+    return AC;
+  }
+  function busIn(){ var g = AC.createGain(); g.connect(dry); g.connect(revIn); return g; }
+
+  /* 叩いた瞬間の音（打音）と、箱の共鳴の倍音 */
+  var RATIOS = [1, 2.01, 2.76, 3.98, 5.40];
+  var GAINS  = [1, .32, .38, .12, .10];
+  var DECAY  = [1, .55, .42, .28, .2];
+  function strike(x, y, vel){
+    var ac = audio(); if (!ac) return null;
+    if (ac.state === "suspended") ac.resume();
+    var now = ac.currentTime + .005;
+    var nx = Math.min(1, Math.max(0, x / W)), ny = Math.min(1, Math.max(0, y / H));
+    /* 押す場所で高さが変わる：左ほど低く、右ほど高い（約1オクターブ弱）。上下でもわずかに */
+    var f0 = 146.8 * Math.pow(2, nx * 0.92 + (0.5 - ny) * 0.12);
+    var out = AC.createGain(); out.gain.value = .0001;
+    var pan = AC.createStereoPanner ? AC.createStereoPanner() : null;
+    if (pan){ pan.pan.value = (nx - .5) * .7; out.connect(pan); pan.connect(busIn()); } else out.connect(busIn());
+    var amp = .38 * vel;
+    out.gain.setValueAtTime(.0001, now);
+    out.gain.exponentialRampToValueAtTime(amp, now + .004);
+    var oscs = [], gs = [];
+    for (var i = 0; i < RATIOS.length; i++){
+      var o = AC.createOscillator(); o.type = "sine";
+      o.frequency.value = f0 * RATIOS[i] * (1 + (Math.random() - .5) * .004);
+      var g = AC.createGain(); var peak = GAINS[i];
+      g.gain.setValueAtTime(0, now);
+      g.gain.linearRampToValueAtTime(peak, now + .003);
+      /* 押している間は、ゆっくり減っていく（離すまで鳴り続ける） */
+      g.gain.setTargetAtTime(peak * .18, now + .01, .09 * DECAY[i] + .05);
+      g.gain.setTargetAtTime(0.0001, now + .35, 1.8 * DECAY[i]);
+      o.connect(g); g.connect(out); o.start(now);
+      oscs.push(o); gs.push(g);
+    }
+    /* 打音：短いノイズを、木の硬さの帯域だけ通す */
+    var nb = AC.createBuffer(1, Math.round(AC.sampleRate * .05), AC.sampleRate), nd = nb.getChannelData(0);
+    for (var k = 0; k < nd.length; k++) nd[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / nd.length, 6);
+    var ns = AC.createBufferSource(); ns.buffer = nb;
+    var bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = f0 * 6.5; bp.Q.value = 1.4;
+    var ng = AC.createGain(); ng.gain.value = .55 * vel;
+    ns.connect(bp); bp.connect(ng); ng.connect(out); ns.start(now);
+    /* 箱の胴鳴り：一段低い柔らかな響き */
+    var body = AC.createOscillator(); body.type = "triangle"; body.frequency.value = f0 * .5;
+    var bg = AC.createGain(); bg.gain.setValueAtTime(0, now); bg.gain.linearRampToValueAtTime(.12, now + .012); bg.gain.setTargetAtTime(.0001, now + .03, .22);
+    var bl = AC.createBiquadFilter(); bl.type = "lowpass"; bl.frequency.value = 420;
+    body.connect(bl); bl.connect(bg); bg.connect(out); body.start(now);
+    return { oscs: oscs.concat([body]), gs: gs, out: out, t0: now };
+  }
+  function release(v, held){
+    if (!v || !AC) return;
+    var now = AC.currentTime;
+    /* 長く押すほど、余韻が長い（短く押すと約0.4秒、3秒以上押すと約3.5秒） */
+    var tail = 0.4 + Math.min(held, 3) * 1.05;
+    for (var i = 0; i < v.gs.length; i++){
+      var p = v.gs[i].gain;
+      if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(now); else { var cur = p.value; p.cancelScheduledValues(now); p.setValueAtTime(cur, now); }
+      p.setTargetAtTime(0.0001, now, (tail / 5) * DECAY[i] + .02);
+    }
+    var stopAt = now + tail * 1.6 + .3;
+    v.oscs.forEach(function(o){ try { o.stop(stopAt); } catch(e){} });
+    setTimeout(function(){ try { v.out.disconnect(); } catch(e){} }, (stopAt - now) * 1000 + 400);
+  }
+
+  /* ---------- 触れる ---------- */
+  var touched = false;
+  function addRipple(x, y, a, max, life){ ripples.push({ x: x, y: y, t0: performance.now() / 1000, a: a, max: max, life: life }); if (ripples.length > 40) ripples.shift(); }
+  function down(e){
+    var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    var vel = (e.pressure && e.pressure !== .5 && e.pressure > 0) ? Math.min(1, .55 + e.pressure * .6) : .85;
+    if (!touched){ touched = true; if (hint) hint.classList.add("gone"); }
+    var v = strike(x, y, vel);
+    addRipple(x, y, 1, Math.max(W, H) * .32, 2.6);
+    var id = e.pointerId; var start = performance.now();
+    /* 押している間は、静かな波紋が続く */
+    var tick = setInterval(function(){ addRipple(x, y, .55, Math.max(W, H) * .22, 3.2); }, 900);
+    holds[id] = { v: v, start: start, tick: tick };
+    try { cv.setPointerCapture(id); } catch(err){}
+    e.preventDefault();
+  }
+  function up(e){
+    var h = holds[e.pointerId]; if (!h) return;
+    clearInterval(h.tick);
+    release(h.v, (performance.now() - h.start) / 1000);
+    delete holds[e.pointerId];
+  }
+  cv.addEventListener("pointerdown", down);
+  cv.addEventListener("pointerup", up);
+  cv.addEventListener("pointercancel", up);
+  cv.addEventListener("lostpointercapture", up);
+  /* キーボードでも鳴らせる（Enter・Space で中央を叩く） */
+  cv.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return; e.preventDefault();
+    if (!touched){ touched = true; if (hint) hint.classList.add("gone"); }
+    var v = strike(W * .5, H * .5, .85); addRipple(W * .5, H * .5, 1, Math.max(W, H) * .32, 2.6);
+    setTimeout(function(){ release(v, .6); }, 600);
+  });
+
+  var rt = null;
+  window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(resize, 180); });
+  resize();
+  if (!reduce) requestAnimationFrame(loop); else (function slow(){ draw(performance.now()); requestAnimationFrame(slow); })();
+})();
+
+/* 下の節をゆっくり浮かび上がらせる */
+(function(){
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window) || navigator.webdriver){ els.forEach(function(e){ e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function(e){ io.observe(e); });
+  /* 念のため：見えないまま残らないよう、少し待ったら全部出す */
+  setTimeout(function(){ els.forEach(function(e){ e.classList.add("in"); }); }, 2500);
 })();
 
 </script>
