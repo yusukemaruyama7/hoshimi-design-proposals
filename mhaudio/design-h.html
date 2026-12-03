@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="ja">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH audio 作り手の話</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kinari:#F4EFE6; --kinari2:#ECE5D8; --paper:#FBF8F2;
+  --sumi:#2B2B2B; --sumi2:#5A5550; --line:#CFC5B4; --line2:#E2DACB;
+  --kakishibu:#8A5A3B; --kakishibu2:#A9785A;
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --gothic:"Yu Gothic","YuGothic","游ゴシック体","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:72px}
+body{background:var(--kinari);color:var(--sumi);font-family:var(--gothic);font-weight:500;font-size:15px;line-height:1.9;letter-spacing:.02em;word-break:auto-phrase;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--mincho);font-weight:600;letter-spacing:.06em;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+.narrow{max-width:720px;margin:0 auto}
+br.sp{display:none}
+
+/* ===== ヘッダー ===== */
+.hd{position:sticky;top:0;z-index:30;background:rgba(251,248,242,.97);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.hd .logo{font-family:var(--mincho);font-weight:700;font-size:22px;letter-spacing:.08em;line-height:1.1}
+.hd .logo small{display:block;font-family:var(--gothic);font-size:10px;font-weight:500;color:var(--sumi2);letter-spacing:.14em}
+.gnav{display:flex;align-items:center;gap:26px;font-family:var(--mincho);font-weight:600;font-size:14px}
+.gnav > a:hover,.gnav summary:hover{color:var(--kakishibu)}
+.gnav details{position:relative}
+.gnav summary{list-style:none;cursor:pointer}
+.gnav summary::-webkit-details-marker{display:none}
+.gnav summary::after{content:"▾";font-size:11px;margin-left:4px;color:var(--kakishibu)}
+.gnav .drop{position:absolute;top:36px;left:-18px;background:var(--paper);border:1px solid var(--line);padding:10px 0;width:240px;font-family:var(--gothic);font-weight:500;font-size:13.5px}
+.gnav .drop a{display:flex;justify-content:space-between;padding:7px 18px}
+.gnav .drop a span{color:var(--sumi2);font-size:12px}
+.gnav .drop a:hover{background:var(--kinari)}
+.gnav .cta{border:1px solid var(--kakishibu);color:var(--kakishibu);padding:6px 16px}
+.mnav{display:none}
+
+/* ===== 最初の画面（作り手の話の書き出し） ===== */
+.hero{padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hero .eyebrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mincho);font-size:13px;color:var(--sumi2);letter-spacing:.14em;border-bottom:1px solid var(--line2);padding-bottom:12px;margin-bottom:44px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+.hero .kicker{font-family:var(--mincho);font-size:13px;color:var(--kakishibu);letter-spacing:.3em;margin-bottom:14px}
+.hero h1{font-size:40px;line-height:1.55;letter-spacing:.1em}
+.hero h1 em{font-style:normal;color:var(--kakishibu)}
+.hero .lead{margin-top:26px;font-size:15.5px;color:var(--sumi2);line-height:2.05}
+.hero .by{margin-top:22px;font-family:var(--mincho);font-size:14px;display:flex;align-items:center;gap:12px}
+.hero .by::before{content:"";width:36px;border-top:1px solid var(--kakishibu)}
+.hero figure{background:#fff;border:1px solid var(--line);padding:18px 18px 12px}
+.hero figure img{width:100%;aspect-ratio:1400/934;object-fit:cover}
+.hero figcaption{font-size:12.5px;color:var(--sumi2);margin-top:10px;line-height:1.7}
+.hero .chap{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--sumi);border-bottom:1px solid var(--line)}
+.hero .chap a{padding:14px 16px 14px 0;font-size:13px;color:var(--sumi2);line-height:1.6}
+.hero .chap a + a{padding-left:16px;border-left:1px solid var(--line2)}
+.hero .chap b{display:block;font-family:var(--mincho);color:var(--kakishibu);font-size:12px;letter-spacing:.2em;font-weight:600}
+.hero .chap a:hover{color:var(--sumi)}
+
+/* 見出し共通 */
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.sh{margin-bottom:40px;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:end}
+.sh .n{font-family:var(--mincho);color:var(--kakishibu);font-size:13px;letter-spacing:.2em;grid-row:1/3;writing-mode:vertical-rl;border-left:1px solid var(--kakishibu);padding-left:10px;height:80px}
+.sh h2{font-size:30px}
+.sh p{color:var(--sumi2);font-size:14px}
+
+/* ===== 作り手の話（読みもの） ===== */
+.story{background:var(--paper)}
+.story-body{display:grid;grid-template-columns:200px 1fr;gap:0 48px}
+.story-side{position:sticky;top:96px;align-self:start;font-family:var(--mincho);font-size:13px;color:var(--sumi2);border-left:1px solid var(--line);padding-left:16px}
+.story-side li{list-style:none;padding:4px 0}
+.story-side li b{color:var(--kakishibu);margin-right:8px;font-weight:600}
+.story-side a:hover{color:var(--kakishibu)}
+.ep{padding:0 0 48px;margin-bottom:48px;border-bottom:1px dotted var(--line)}
+.ep:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.ep .no{font-family:var(--mincho);color:var(--kakishibu);font-size:13px;letter-spacing:.3em}
+.ep h3{font-size:25px;margin:6px 0 16px}
+.ep p{font-size:15.5px;line-height:2.1;max-width:38em}
+.ep p + p{margin-top:12px}
+.ep figure{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ep figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--line)}
+.ep figcaption{grid-column:1/-1;font-size:12.5px;color:var(--sumi2)}
+.ep blockquote{margin-top:22px;border-left:3px solid var(--kakishibu);padding:6px 0 6px 20px;font-family:var(--mincho);font-size:20px;line-height:1.8}
+.ep .note{font-size:12px;color:var(--sumi2);margin-top:10px}
+
+/* 常識との対比 */
+.contra{width:100%;border-collapse:collapse;border-top:2px solid var(--sumi);border-bottom:1px solid var(--sumi)}
+.contra th,.contra td{padding:18px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14.5px}
+.contra thead th{font-family:var(--mincho);font-size:15px;background:var(--kinari2)}
+.contra thead th.mh{background:var(--kakishibu);color:#fff}
+.contra tbody th{font-family:var(--mincho);width:150px;font-size:15px}
+.contra td.mh{background:#fff;font-weight:600}
+.contra td.gen{color:var(--sumi2)}
+.contra-note{margin-top:16px;font-size:13.5px;color:var(--sumi2)}
+
+/* 入口 */
+.ent{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--paper)}
+.ent > div{padding:30px 32px}
+.ent > div + div{border-left:1px solid var(--line)}
+.ent .tag{font-family:var(--mincho);font-size:12px;letter-spacing:.2em;color:var(--kakishibu)}
+.ent h3{font-size:24px;margin:4px 0 12px}
+.ent img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:16px}
+.ent ul{list-style:none;border-top:1px solid var(--line2)}
+.ent li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.ent li span{color:var(--sumi2);font-size:12.5px;text-align:right}
+.ent .go{display:inline-block;margin-top:16px;font-family:var(--mincho);font-weight:600;color:var(--kakishibu);border-bottom:1px solid var(--kakishibu)}
+.bridge{margin-top:22px;display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);padding:16px 22px;font-size:14px}
+.bridge b{font-family:var(--mincho);color:var(--kakishibu);white-space:nowrap;font-size:15px}
+
+/* 理由 */
+.reasons{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--sumi);border-bottom:1px solid var(--sumi)}
+.reasons > div{padding:24px 20px 24px 0}
+.reasons > div + div{padding-left:20px;border-left:1px solid var(--line)}
+.reasons .k{font-family:var(--mincho);font-size:34px;color:var(--kakishibu);line-height:1}
+.reasons h3{font-size:18px;margin:12px 0 8px}
+.reasons p{font-size:13.5px;color:var(--sumi2)}
+
+/* 製品 */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:var(--paper);margin-bottom:44px}
+.cats a{padding:16px 18px;font-family:var(--mincho);font-weight:600;font-size:16px}
+.cats a + a{border-left:1px solid var(--line)}
+.cats a small{display:block;font-family:var(--gothic);font-weight:500;font-size:12px;color:var(--sumi2)}
+.cats a:hover{background:#fff}
+.ph-h{font-size:21px;margin:0 0 16px;display:flex;align-items:baseline;gap:12px}
+.ph-h small{font-family:var(--gothic);font-size:12px;color:var(--kakishibu);font-weight:500}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+.card{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:44% 1fr}
+.card img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover}
+.card .b{padding:20px 22px}
+.card .t{font-size:12px;color:var(--kakishibu);letter-spacing:.08em}
+.card h4{font-size:24px;margin:2px 0 8px}
+.card h4 small{font-size:13px;margin-left:8px;color:var(--sumi2)}
+.card p{font-size:13.5px;color:var(--sumi2);line-height:1.8}
+.minor{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
+.minor > div{border-top:2px solid var(--sumi);padding-top:14px}
+.minor h3{font-size:19px;margin-bottom:6px}
+.minor ul{list-style:none}
+.minor li{border-bottom:1px solid var(--line2);padding:8px 0;font-size:14px;display:flex;justify-content:space-between;gap:12px}
+.minor li span{color:var(--sumi2);font-size:12.5px;text-align:right}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp{width:100%;min-width:640px;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+.cmp caption{text-align:left;font-family:var(--mincho);font-weight:600;font-size:21px;padding-bottom:12px}
+.cmp th,.cmp td{border:1px solid var(--line2);padding:12px 14px;font-size:13.5px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--kinari2);font-family:var(--mincho);font-size:15px}
+.cmp tbody th{background:var(--paper);font-family:var(--mincho);width:120px;white-space:nowrap}
+.cmp-note{font-size:12.5px;color:var(--sumi2);margin-top:10px}
+
+/* 事例 */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.case img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+.case .ind{font-size:12px;color:var(--kakishibu);margin-top:12px;letter-spacing:.1em}
+.case h3{font-size:18px;margin:2px 0 6px}
+.case p{font-size:13.5px;color:var(--sumi2);line-height:1.8}
+.case .pr{display:inline-block;font-size:11.5px;border:1px solid var(--kakishibu);color:var(--kakishibu);padding:0 6px;margin-right:6px;line-height:1.7}
+.case.wide{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:22px}
+.case.wide h3{font-size:24px}
+.more{margin-top:32px;border-top:1px solid var(--sumi)}
+.more li{list-style:none;display:grid;grid-template-columns:150px 1fr auto;gap:14px;padding:11px 0;border-bottom:1px dotted var(--line);font-size:14px;align-items:baseline}
+.more li span{color:var(--kakishibu);font-size:12.5px}
+.more li em{font-style:normal;color:var(--sumi2);font-size:12.5px;white-space:nowrap}
+.voices{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.voice{background:#fff;border:1px solid var(--line);border-left:3px solid var(--kakishibu);padding:20px 24px}
+.voice .lb{font-size:12px;color:var(--kakishibu);letter-spacing:.1em}
+.voice q{display:block;font-family:var(--mincho);font-size:17px;line-height:1.8;margin:6px 0;quotes:"「" "」"}
+.voice cite{font-style:normal;font-size:12.5px;color:var(--sumi2)}
+.voice.empty q{color:var(--sumi2);font-size:15px}
+
+/* 評価 */
+.ledger{width:100%;border-collapse:collapse;border-top:2px solid var(--sumi);border-bottom:1px solid var(--sumi)}
+.ledger th,.ledger td{text-align:left;vertical-align:top;padding:16px 0;border-bottom:1px solid var(--line)}
+.ledger th{width:170px;font-family:var(--mincho);font-size:16px}
+.ledger td{font-size:14.5px}
+.ledger td ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px}
+.ledger .big{font-family:var(--mincho);font-weight:600;font-size:18px}
+
+/* 読みもの */
+.read{list-style:none;border-top:2px solid var(--sumi);counter-reset:r}
+.read li{counter-increment:r;display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line)}
+.read li::before{content:counter(r,decimal-leading-zero);font-family:var(--mincho);color:var(--kakishibu);font-size:14px}
+.read a{font-family:var(--mincho);font-size:17px;font-weight:600}
+.read a:hover{color:var(--kakishibu)}
+.read span{font-size:12px;color:var(--sumi2);border:1px solid var(--line);padding:0 8px;white-space:nowrap}
+.note-img{font-size:12px;color:var(--sumi2);margin-top:10px}
+
+/* 工房 */
+.maker{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.maker .phs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.maker .phs img{width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line)}
+.maker .phs img:first-child{grid-column:1/-1;aspect-ratio:3/2}
+.maker h3{font-size:24px;margin-bottom:14px}
+.maker p{font-size:14.5px;color:var(--sumi2)}
+.maker p + p{margin-top:10px}
+.maker dl{margin-top:20px;border-top:1px solid var(--line)}
+.maker dl div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.maker dt{font-family:var(--mincho);font-weight:600;color:var(--kakishibu)}
+
+/* 取扱店 */
+.shops{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.shops .box{background:var(--paper);border:1px solid var(--line);padding:24px 26px}
+.shops h3{font-size:19px;margin-bottom:10px}
+.shops ul{list-style:none}
+.shops li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.shops li span{color:var(--sumi2);font-size:12.5px;text-align:right}
+.shops .s{font-size:12.5px;color:var(--sumi2);margin-top:10px}
+
+/* ご相談 */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.steps{list-style:none;counter-reset:s;border-top:2px solid var(--sumi)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--sumi2)}
+.steps li::before{content:counter(s);font-family:var(--mincho);font-size:26px;color:var(--kakishibu);line-height:1.2}
+.steps b{display:block;font-family:var(--mincho);color:var(--sumi);font-size:16px}
+.form{background:#fff;border:1px solid var(--line);padding:26px 28px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-size:13.5px;font-weight:600}
+.form input[type=text],.form input[type=email],.form textarea{width:100%;border:1px solid var(--line);background:var(--paper);padding:10px 12px;font:inherit;font-weight:500}
+.form textarea{min-height:110px}
+.form .radio{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:500}
+.form button{background:var(--kakishibu);color:#fff;border:0;padding:13px;font-family:var(--mincho);font-weight:600;font-size:16px;letter-spacing:.14em;cursor:pointer}
+.form .s{font-size:12px;color:var(--sumi2)}
+
+/* フッター */
+footer{padding:56px 0 90px;background:var(--sumi);color:#E9E3D8}
+footer .fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+footer .lg{font-family:var(--mincho);font-size:24px;font-weight:700;letter-spacing:.08em}
+footer p,footer li{font-size:13px;color:#BDB5A8}
+footer h4{font-size:14px;margin-bottom:8px;color:#fff}
+footer ul{list-style:none}
+footer .cp{margin-top:32px;font-size:12px;color:#8F887C}
+
+.badge{position:fixed;right:12px;bottom:12px;z-index:50;background:rgba(43,43,43,.88);color:#fff;font-size:11.5px;padding:6px 12px;line-height:1.5}
+
+@media (max-width:900px){
+  .gnav{display:none}
+  .mnav{display:block;position:relative}
+  .mnav summary{list-style:none;cursor:pointer;font-family:var(--mincho);font-weight:600;border:1px solid var(--sumi);padding:4px 14px;font-size:14px}
+  .mnav summary::-webkit-details-marker{display:none}
+  .mnav .panel{position:absolute;right:0;top:40px;background:var(--paper);border:1px solid var(--line);width:260px;max-width:calc(100vw - 32px);padding:8px 0}
+  .mnav .panel a{display:block;padding:8px 18px;font-size:14px}
+  .mnav .panel a.sub{padding-left:34px;font-size:13px;color:var(--sumi2)}
+  .hero-grid,.story-body,.maker,.contact,.shops,.voices,.minor,.prods{grid-template-columns:1fr}
+  .story-side{display:none}
+  .reasons{grid-template-columns:1fr 1fr}
+  .reasons > div:nth-child(3){padding-left:0;border-left:0}
+  .reasons > div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .cases{grid-template-columns:1fr 1fr}
+  .case.wide{grid-template-columns:1fr}
+  .cats{grid-template-columns:1fr 1fr}
+  .cats a:nth-child(3){border-left:0}
+  .cats a:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  footer .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  br.sp{display:inline}
+  .hd .wrap{height:58px}
+  .hero{padding:36px 0 48px}
+  .hero .eyebrow{gap:0 16px;margin-bottom:28px}
+  .hero h1{font-size:27px}
+  .hero .lead{font-size:14.5px}
+  .hero .chap{grid-template-columns:1fr 1fr}
+  .hero .chap a:nth-child(3){padding-left:0;border-left:0}
+  .hero .chap a:nth-child(-n+2){border-bottom:1px solid var(--line2)}
+  section{padding:60px 0}
+  .sh h2{font-size:23px}
+  .sh .n{height:64px}
+  .ep h3{font-size:21px}
+  .ep p{font-size:14.5px}
+  .ep blockquote{font-size:17px}
+  .ep figure{grid-template-columns:1fr}
+  .contra th,.contra td{padding:12px 8px;font-size:13px}
+  .contra tbody th{width:84px;font-size:13.5px}
+  .ent{grid-template-columns:1fr}
+  .ent > div{padding:22px 18px}
+  .ent > div + div{border-left:0;border-top:1px solid var(--line)}
+  .ent li{flex-direction:column;gap:0}
+  .ent li span{text-align:left}
+  .bridge{flex-direction:column;align-items:flex-start;gap:6px}
+  .reasons{grid-template-columns:1fr}
+  .reasons > div,.reasons > div + div{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .reasons > div:last-child{border-bottom:0}
+  .card{grid-template-columns:1fr}
+  .card img{aspect-ratio:4/3;height:auto}
+  .cases{grid-template-columns:1fr}
+  .case.wide{padding:16px}
+  .case.wide h3{font-size:20px}
+  .more li{grid-template-columns:1fr;gap:0}
+  .ledger th{display:block;width:auto;padding-bottom:0;border-bottom:0}
+  .ledger td{display:block;padding-top:4px}
+  .read li{grid-template-columns:36px 1fr}
+  .read li span{grid-column:2;justify-self:start}
+  .read a{font-size:15.5px}
+  .form{padding:20px 16px}
+  .shops li,.minor li{flex-direction:column;gap:0}
+  .shops li span,.minor li span{text-align:left}
+  footer .fg{grid-template-columns:1fr}
+  .badge{left:8px;right:8px;bottom:8px;text-align:center;font-size:10.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="hd" data-sec="header">
+<div class="wrap">
+<a class="logo" href="#top">MH audio<small>エムエイチオーディオ</small></a>
+<nav class="gnav" aria-label="メニュー">
+<a href="#story">作り手の話</a>
+<a href="#entrances">使う場所</a>
+<details>
+<summary>プロダクツ</summary>
+<div class="drop">
+<a href="#p-sp">スピーカー<span>WAON・KION</span></a>
+<a href="#p-amp">アンプ<span>UA-1・DA-1・HA-1</span></a>
+<a href="#p-cable">ケーブル<span>つなぐ線</span></a>
+<a href="#p-acc">その他アクセサリー<span>スタンド・ケース</span></a>
+<a href="#compare">製品の比べ方<span>比較表</span></a>
+</div>
+</details>
+<a href="#cases">事例</a>
+<a href="#reading">読みもの</a>
+<a class="cta" href="#contact">ご相談</a>
+</nav>
+<details class="mnav">
+<summary>メニュー</summary>
+<div class="panel">
+<a href="#story">作り手の話</a>
+<a href="#entrances">使う場所から選ぶ</a>
+<a href="#products">プロダクツ</a>
+<a class="sub" href="#p-sp">スピーカー</a>
+<a class="sub" href="#p-amp">アンプ</a>
+<a class="sub" href="#p-cable">ケーブル</a>
+<a class="sub" href="#p-acc">その他アクセサリー</a>
+<a class="sub" href="#compare">比較表</a>
+<a href="#cases">事例とお客様の声</a>
+<a href="#reading">読みもの</a>
+<a href="#contact">ご相談</a>
+</div>
+</details>
+</div>
+</header>
+
+<main>
+
+<!-- 最初の画面：作り手の話の書き出し -->
+<div class="hero" id="top" data-sec="hero">
+<div class="wrap">
+<p class="eyebrow"><span>世界最小の本格オーディオ</span><span>長野県富士見町の小さな工房から</span></p>
+<div class="hero-grid">
+<div>
+<p class="kicker">作り手の話　はじめに</p>
+<h1>大きいほど、<br>良い音がする。<br>そう信じて、<br class="sp">遠回りをしました。</h1>
+<p class="lead">オーディオ雑誌で評価の高い機器を買っても、<br>自分で大きなスピーカーを作っても、満足できなかった。<br>約20年前、越してきた家で、<br>シンプルで小さなものを作ってみたのが、<br>いまの MH audio の始まりです。</p>
+<p class="by">MH audio 代表　星野</p>
+</div>
+<figure>
+<img src="img/about_02.jpg" alt="大きな真空管アンプの横に並んだ、手のひらほどのアンプUA-1とスピーカーWAON">
+<figcaption>大きな真空管アンプの前に置いた、小さな UA-1 と WAON。<br>大きさではなく、音の素直さで選んでいただいています。</figcaption>
+</figure>
+</div>
+<nav class="chap" aria-label="作り手の話の目次">
+<a href="#ep1"><b>其の一</b>評価の高い物を<br>買っても</a>
+<a href="#ep2"><b>其の二</b>大きな物を<br>自分で作っても</a>
+<a href="#ep3"><b>其の三</b>母屋の隣で、<br>小さく作った</a>
+<a href="#ep4"><b>其の四</b>常識と、<br>反対の考え方</a>
+</nav>
+</div>
+</div>
+
+<!-- 作り手の話（読みもの） -->
+<section class="story" id="story" data-sec="story">
+<div class="wrap">
+<div class="sh"><span class="n">作り手の話</span><h2>なぜ、小さいのに良い音がするのか</h2><p>答えは、作り手が遠回りしてきた道のりの中にあります。</p></div>
+<div class="story-body">
+<ol class="story-side">
+<li><b>一</b><a href="#ep1">評価の高い物を買っても</a></li>
+<li><b>二</b><a href="#ep2">大きな物を作っても</a></li>
+<li><b>三</b><a href="#ep3">母屋の隣で、小さく</a></li>
+<li><b>四</b><a href="#ep4">常識と反対の考え方</a></li>
+</ol>
+<div>
+<article class="ep" id="ep1">
+<p class="no">其の一</p>
+<h3>雑誌で評価の高い物を買っても、<br>満足できなかった</h3>
+<p>好きな音楽を、ただ気持ちよく聴きたい。始まりはそれだけでした。オーディオ雑誌で評判の良い機器を選び、買ってみる。けれど、どれも心から満足できる音ではありませんでした。</p>
+</article>
+<article class="ep" id="ep2">
+<p class="no">其の二</p>
+<h3>自分で大きなスピーカーを作っても、<br>まだ足りなかった</h3>
+<p>それならと、自分で作りはじめました。大きなスピーカーも作りました。オーディオの世界で「良い」とされる、大きく、重く、複雑な方向です。それでも、聴きたい音にはたどり着けませんでした。</p>
+<figure>
+<img src="img/about_03.jpg" alt="WAONと小さな真空管アンプをケーブルでつないだ様子">
+<img src="img/waon_09.jpg" alt="WAONの木の箱の部品">
+<figcaption>遠回りの末に残ったのは、音のことだけを考えた小さな箱と回路でした。</figcaption>
+</figure>
+</article>
+<article class="ep" id="ep3">
+<p class="no">其の三</p>
+<h3>約20年前、築130年の母屋の隣で、<br>小さなものを作ってみた</h3>
+<p>約20年前に越してきた家の隣には、築130年の母屋が建っています。その暮らしの中で、シンプルで小さいものを作ってみました。それが、いまの WAON や UA-1 につながる最初の一台です。</p>
+<blockquote>小さい方が、反応が良く、素直な音がした。</blockquote>
+</article>
+<article class="ep" id="ep4">
+<p class="no">其の四</p>
+<h3>大きいほど良い、高いほど良い。<br>その反対を選びました</h3>
+<p>小さな箱は、音の立ち上がりと収まりが速く、素直に鳴ります。さらに MH audio では、スピーカーのボディそのものも鳴らし、箱の中だけでなく、空間に音を出すように設計しています。</p>
+<p>海外製、業務用、有名なブランドを良しとする考え方とも反対です。日本の家や店になじむ形と質感で、日本的な考え方のオーディオを作っています。</p>
+</article>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 常識との対比 -->
+<section id="contrast" data-sec="contrast">
+<div class="wrap">
+<div class="sh"><span class="n">考え方</span><h2>オーディオの常識と、MH audio</h2><p>プロ用の機材とも、飾るためのクラフトとも違う、第三の道です。</p></div>
+<table class="contra">
+<thead><tr><th></th><th>よくある考え方</th><th class="mh">MH audio の考え方</th></tr></thead>
+<tbody>
+<tr><th>大きさ</th><td class="gen">大きいほど良い音</td><td class="mh">小さい方が反応が良く、素直な音</td></tr>
+<tr><th>値段</th><td class="gen">高いほど良い音</td><td class="mh">音に関係のない豪華さは足さない</td></tr>
+<tr><th>鳴らし方</th><td class="gen">箱は鳴らさず、硬く重く</td><td class="mh">ボディも鳴らして、空間に音を出す</td></tr>
+<tr><th>選ぶ基準</th><td class="gen">海外製・業務用・有名ブランド</td><td class="mh">日本の暮らしになじむ、日本的な考え方とデザイン</td></tr>
+</tbody>
+</table>
+<p class="contra-note">小さいのに素直で良い音。そして空間になじむこと。この二つだけを大事にしています。</p>
+</div>
+</section>
+
+<!-- 入口 -->
+<section id="entrances" data-sec="entrances">
+<div class="wrap">
+<div class="sh"><span class="n">使う場所</span><h2>使う場所から選ぶ</h2><p>製品は同じです。入口だけ、使う場所に合わせて二つに分けました。</p></div>
+<div class="ent">
+<div id="ent-home">
+<p class="tag">個人のお客様</p>
+<h3>ご自宅で使う</h3>
+<img src="img/about_04.jpg" alt="ノートパソコンの両脇にWAONを置き、手前にUA-1を置いた机">
+<ul>
+<li>パソコンの両脇に<span>スピーカーとアンプだけで始まる</span></li>
+<li>真空管の音を気軽に<span>手のひらに乗る UA-1</span></li>
+<li>贈りもの・返礼品に<span>岡谷市・富士見町のふるさと納税</span></li>
+</ul>
+<a class="go" href="#products">ご自宅向けの製品を見る</a>
+</div>
+<div id="ent-biz">
+<p class="tag">お店・施設のお客様</p>
+<h3>お店・施設で使う</h3>
+<img src="img/katakura_06.jpg" alt="かたくらシルクホテルでの設置の様子">
+<ul>
+<li>ホテルの客室に<span>テレビの横に置ける大きさ</span></li>
+<li>店内のBGMに<span>小さな音でも奥まで届く</span></li>
+<li>ロビー・受付に<span>壁や天井の金具に付けられる</span></li>
+</ul>
+<a class="go" href="#cases">導入の事例を見る</a>
+</div>
+</div>
+<p class="bridge"><b>二つは、つながっています。</b><span>ホテルの全客室や放送局のロビーで毎日鳴っている同じ WAON を、ご自宅の机にも置けます。お店やプロの現場で選ばれていることが、確かさの目安になります。</span></p>
+</div>
+</section>
+
+<!-- 理由 -->
+<section id="reasons" data-sec="reasons">
+<div class="wrap">
+<div class="sh"><span class="n">選ばれる理由</span><h2>小さいのに、選ばれる理由</h2><p>作り手の考え方は、使う場所でこう効いています。</p></div>
+<div class="reasons">
+<div><span class="k">壱</span><h3>大音量でなくても、<br>よく聴こえる</h3><p>音の立ち上がりと収まりが良く、小さな音でも輪郭がはっきり届きます。</p></div>
+<div><span class="k">弐</span><h3>会話を<br>邪魔しない</h3><p>耳障りな響きが少なく、お店の会話やおもてなしの声の後ろで静かに鳴ります。</p></div>
+<div><span class="k">参</span><h3>一日聴いても<br>疲れない</h3><p>木の箱が生む柔らかく自然な響き。朝から晩まで流すお店でも聴き疲れしません。</p></div>
+<div><span class="k">肆</span><h3>小さくて、<br>場所を取らない</h3><p>CDジャケットほどの大きさ。棚の上、カウンター、照明のレールにも置けます。</p></div>
+</div>
+</div>
+</section>
+
+<!-- 製品 -->
+<section id="products" data-sec="products">
+<div class="wrap">
+<div class="sh"><span class="n">プロダクツ</span><h2>製品</h2><p>四つの種類に分けています。組み合わせは、使う場所をうかがってからご提案します。</p></div>
+<nav class="cats" aria-label="製品の種類">
+<a href="#p-sp">スピーカー<small>WAON・KION</small></a>
+<a href="#p-amp">アンプ<small>UA-1・DA-1・HA-1</small></a>
+<a href="#p-cable">ケーブル<small>機器をつなぐ線</small></a>
+<a href="#p-acc">その他アクセサリー<small>スタンド・モバイルケース</small></a>
+</nav>
+
+<h3 class="ph-h" id="p-sp">スピーカー</h3>
+<div class="prods">
+<div class="card"><img src="img/waon_01.jpg" alt="スピーカーWAONを2台並べた写真"><div class="b"><p class="t">アコースティックスピーカー</p><h4>WAON<small>和音</small></h4><p>CDジャケットほどの木の箱。茶色の部分は柿渋を重ねて仕上げています。竹の WAON-take、ウォールナットの WAON-wn もあります。</p></div></div>
+<div class="card"><img src="img/kion_04.jpg" alt="スピーカーKION"><div class="b"><p class="t">マイクロモニタースピーカー</p><h4>KION<small>輝音</small></h4><p>手のひらに乗る超小型。机の上やカウンターに。</p></div></div>
+</div>
+
+<h3 class="ph-h" id="p-amp">アンプ</h3>
+<div class="prods">
+<div class="card"><img src="img/ua1_11.jpg" alt="真空管ハイブリッドアンプUA-1"><div class="b"><p class="t">小型 真空管ハイブリッドアンプ</p><h4>UA-1</h4><p>大きく重く扱いの難しい真空管アンプの良さを、手のひらに乗る大きさに。</p></div></div>
+<div class="card"><img src="img/da1_02.jpg" alt="デジタルアンプDA-1"><div class="b"><p class="t">超小型デジタルアンプ</p><h4>DA-1</h4><p>手のひらサイズのデジタルアンプ。WAON をしっかり鳴らします。</p></div></div>
+</div>
+
+<p class="cmp-note" style="margin:-20px 0 36px">ヘッドホンアンプ HA-1：持ち歩けるポータブル型。DA-1 とほぼ同じ大きさです。</p>
+<div class="minor">
+<div id="p-cable">
+<h3>ケーブル</h3>
+<ul>
+<li>スピーカーとアンプをつなぐ線<span>組み合わせに合わせてご案内</span></li>
+</ul>
+</div>
+<div id="p-acc">
+<h3>その他アクセサリー</h3>
+<ul>
+<li>スタンド<span>机や棚に置くときに</span></li>
+<li>モバイルケース<span>持ち歩くときに</span></li>
+</ul>
+</div>
+</div>
+
+<div class="cmp-wrap" id="compare">
+<table class="cmp">
+<caption>似た製品の違い</caption>
+<thead><tr><th></th><th>WAON</th><th>KION</th><th>UA-1</th><th>DA-1</th></tr></thead>
+<tbody>
+<tr><th>種類</th><td>スピーカー</td><td>スピーカー</td><td>アンプ</td><td>アンプ</td></tr>
+<tr><th>大きさ</th><td>CDジャケットほど</td><td>手のひらに乗る</td><td>手のひらに乗る</td><td>手のひらサイズ</td></tr>
+<tr><th>音のしくみ</th><td>柿渋を重ねた木の箱</td><td>超小型の箱</td><td>小型の真空管ハイブリッド</td><td>デジタルアンプ</td></tr>
+<tr><th>向いている場所</th><td>客室・店内・ロビー・ご自宅</td><td>机の上・カウンター</td><td>ご自宅で真空管の音を楽しむ</td><td>WAON を手軽に鳴らす</td></tr>
+<tr><th>使われている例</th><td>かたくらシルクホテル様・bayfm78様</td><td>―</td><td>東京タロット美術館様</td><td>和食レストラン「万る山」様</td></tr>
+</tbody>
+</table>
+</div>
+<p class="cmp-note">※比較の項目は掲載内容イメージです。迷ったときは、使う場所を書いてご相談ください。</p>
+</div>
+</section>
+
+<!-- 事例 -->
+<section id="cases" data-sec="cases">
+<div class="wrap">
+<div class="sh"><span class="n">使われている場所</span><h2>事例とお客様の声</h2><p>作り手の考え方に共感して選んでくださった場所です。ホテルから順に並べました。</p></div>
+<div class="cases">
+<article class="case wide">
+<img src="img/katakura_05.jpg" alt="かたくらシルクホテルの客室">
+<div><p class="ind">ホテル</p><h3>かたくらシルクホテル 様</h3><p><span class="pr">全室に導入</span><span class="pr">WAON</span>リニューアルの計画段階からご相談をいただき、全ての客室に WAON のオーディオセットを置いていただきました。</p></div>
+</article>
+<article class="case"><img src="img/tsutaya_07.jpg" alt="六本木蔦屋書店の店内"><p class="ind">書店</p><h3>六本木蔦屋書店 様</h3><p><span class="pr">WAON</span>広い店内のBGMに WAON を使っていただいています。</p></article>
+<article class="case"><img src="img/masumi_06.jpg" alt="セラ真澄の店内"><p class="ind">酒蔵</p><h3>宮坂醸造「セラ真澄」様</h3><p><span class="pr">WAON</span>小さな音でも聴こえ、会話の邪魔にならないことでお選びいただきました。</p></article>
+<article class="case"><img src="img/bayfm_02.jpg" alt="ベイエフエムのロビーの壁に付けたWAON"><p class="ind">放送局</p><h3>ベイエフエム「bayfm78」様</h3><p><span class="pr">WAON</span>本社ロビーでオンエアの音声を流しています。</p></article>
+</div>
+<ul class="more">
+<li><span>ホテル・宿</span>SUNPIKA TOKYO 様<em>東京都</em></li>
+<li><span>美術館・カフェ</span>東京タロット美術館 様／CAFÉ Tarot（カフェタロー）様<em>東京都台東区</em></li>
+<li><span>飲食店</span>和食レストラン「万る山」様／イル・ポルトローネ 様<em>長野県・東京都</em></li>
+<li><span>パン・菓子</span>太養パン 様／菓子工房 キャトル・セゾン 様<em>長野県</em></li>
+</ul>
+<div class="voices">
+<div class="voice">
+<p class="lb">お店・施設の声</p>
+<q>楽曲や音声が明瞭に聴こえ、かつ、耳障りで無く会話の邪魔にもならない。小型なのに低域もちゃんと出ている</q>
+<cite>ベイエフエム「bayfm78」様 エンジニアの方の感想</cite>
+</div>
+<div class="voice empty">
+<p class="lb">ご自宅で使っている方の声</p>
+<q>個人のお客様からいただいた感想を、ここに掲載します</q>
+<cite>※掲載内容イメージ（いただいた感想から選んで載せます）</cite>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 評価 -->
+<section id="awards" data-sec="awards">
+<div class="wrap">
+<div class="sh"><span class="n">評価と実績</span><h2>評価と実績</h2><p>賞、雑誌、ご愛用の方を一つの表にまとめました。</p></div>
+<table class="ledger">
+<tr><th>受賞</th><td><span class="big">オーディオ銘機賞 2014</span>　ヘッドホンアンプ HA-11</td></tr>
+<tr><th>雑誌への掲載</th><td><ul><li>レコード芸術</li><li>Mac Fan</li><li>Pen＋（ペン・プラス）</li><li>ステレオ時代</li></ul></td></tr>
+<tr><th>ご愛用の方</th><td>指揮者　<span class="big">小林研一郎</span> 様</td></tr>
+<tr><th>取扱店</th><td><ul><li>銀座 山野楽器 本店</li><li>代官山 蔦屋書店</li><li>二子玉川 蔦屋家電</li></ul></td></tr>
+</table>
+</div>
+</section>
+
+<!-- 読みもの -->
+<section id="reading" data-sec="reading">
+<div class="wrap">
+<div class="sh"><span class="n">読みもの</span><h2>読みもの</h2><p>作り手の話の続きとして、よくいただくご質問に答えます。</p></div>
+<ol class="read">
+<li><a href="#reading">木製スピーカーの音はなぜ柔らかいのか</a><span>音の話</span></li>
+<li><a href="#reading">小型の真空管アンプは寿命が短い？よくある心配に答えます</a><span>音の話</span></li>
+<li><a href="#reading">ホテルの客室に置くオーディオ：テレビの横に置ける本物の音</a><span>ホテル</span></li>
+<li><a href="#reading">店舗のBGMスピーカーの選び方：会話を邪魔しない音とは</a><span>お店</span></li>
+<li><a href="#reading">カフェに合うスピーカー：小さくても店内に届く理由</a><span>お店</span></li>
+<li><a href="#reading">デスクトップオーディオの始め方：スピーカーとアンプだけでいい</a><span>ご自宅</span></li>
+</ol>
+<p class="note-img">※記事の題名は掲載内容イメージです</p>
+</div>
+</section>
+
+<!-- 工房 -->
+<section id="maker" data-sec="maker">
+<div class="wrap">
+<div class="sh"><span class="n">工房</span><h2>作り手と工房</h2><p>長野県富士見町。ほぼ一人で作り、一人でお届けしています。</p></div>
+<div class="maker">
+<div class="phs">
+<img src="img/about_05.jpg" alt="WAONを積み重ねた様子">
+<img src="img/ua1_12.jpg" alt="UA-1の部品">
+<img src="img/waon_05.jpg" alt="WAONの前と後ろ">
+</div>
+<div>
+<h3>無意味な豪華さ、大きさ、<br>機能は要らない。</h3>
+<p>見かけの数値ではなく、心に届く音を。和にも洋にも、家庭にも仕事場にもなじむ形と質感を。</p>
+<p>プロ用の機材のように場所を選ばず、飾るためだけの工芸品でもない。毎日の暮らしと仕事の場で、音楽を聴く道具として使い続けられることを大切にしています。</p>
+<dl>
+<div><dt>手作り</dt><dd>一台ずつ手で作り、仕上げています。</dd></div>
+<div><dt>仕上げ</dt><dd>スピーカーの茶色は、柿渋を何度も重ねて出した色です。</dd></div>
+<div><dt>相談から</dt><dd>メールで使う場所をうかがい、作り手が組み合わせを考えます。</dd></div>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 取扱店 -->
+<section id="shops" data-sec="shops">
+<div class="wrap">
+<div class="sh"><span class="n">取扱店</span><h2>取扱店・ふるさと納税</h2><p>実際の音は、お店で聴いていただけます。</p></div>
+<div class="shops">
+<div class="box">
+<h3>試聴・購入できるお店</h3>
+<ul>
+<li><b>銀座 山野楽器 本店</b><span>東京都中央区 銀座</span></li>
+<li><b>代官山 蔦屋書店</b><span>東京都渋谷区 代官山</span></li>
+<li><b>二子玉川 蔦屋家電</b><span>東京都世田谷区 二子玉川</span></li>
+</ul>
+<p class="s">展示の内容はお店によって異なります。お出かけ前にお問い合わせください。</p>
+</div>
+<div class="box">
+<h3>ふるさと納税の返礼品</h3>
+<ul>
+<li><b>長野県 岡谷市</b><span>返礼品の一覧へ</span></li>
+<li><b>長野県 富士見町</b><span>返礼品の一覧へ</span></li>
+</ul>
+<p class="s">返礼品の内容は各自治体のページでご確認ください。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ご相談 -->
+<section id="contact" data-sec="contact">
+<div class="wrap">
+<div class="sh"><span class="n">ご相談</span><h2>まずは、作り手にご相談ください</h2><p>カートはありません。メールで使う場所をうかがってから、ご提案します。試聴のご相談もこちらから。</p></div>
+<div class="contact">
+<ol class="steps">
+<li><div><b>ご相談を送る</b>置きたい場所、広さ、今お使いの機器を教えてください。</div></li>
+<li><div><b>作り手からお返事</b>場所に合うスピーカーとアンプの組み合わせをご提案します。</div></li>
+<li><div><b>試聴・お届けのご相談</b>取扱店での試聴や、お店での取り付け方法も一緒に考えます。</div></li>
+</ol>
+<form class="form" onsubmit="return false">
+<label>お名前<input type="text" placeholder="山田 花子"></label>
+<label>メールアドレス<input type="email" placeholder="example@mail.jp"></label>
+<label>ご相談の種類
+<span class="radio"><span><input type="radio" name="u" checked> 購入の相談</span><span><input type="radio" name="u"> 試聴の相談</span><span><input type="radio" name="u"> お店・施設への導入</span></span>
+</label>
+<label>ご相談の内容<textarea placeholder="例）書斎の机でパソコンの音楽を聴きたいです。どの組み合わせがよいですか。"></textarea></label>
+<button type="button">相談を送る</button>
+<p class="s">いただいたメールには、作り手が順にお返事します。</p>
+</form>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer data-sec="footer">
+<div class="wrap">
+<div class="fg">
+<div><p class="lg">MH audio</p><p>エムエイチオーディオ<br>長野県諏訪郡富士見町<br>世界最小の本格オーディオ</p></div>
+<div><h4>作り手の話</h4><ul><li><a href="#story">なぜ小さいのに良い音か</a></li><li><a href="#contrast">オーディオの常識と</a></li><li><a href="#maker">作り手と工房</a></li></ul></div>
+<div><h4>プロダクツ</h4><ul><li><a href="#p-sp">スピーカー</a></li><li><a href="#p-amp">アンプ</a></li><li><a href="#p-cable">ケーブル</a></li><li><a href="#p-acc">その他アクセサリー</a></li></ul></div>
+<div><h4>使う場所から</h4><ul><li><a href="#ent-home">ご自宅で使う</a></li><li><a href="#ent-biz">お店・施設で使う</a></li><li><a href="#cases">事例とお客様の声</a></li><li><a href="#contact">ご相談</a></li></ul></div>
+</div>
+<p class="cp">© MH audio</p>
+</div>
+</footer>
+
+<div class="badge">デザイン提案（株式会社hoshimi）／実際のサイトではありません</div>
+
+<script>
+/* 動きは付けない（星野様の好み）。メニューを押したら閉じるだけ */
+(function(){
+document.querySelectorAll('.mnav a,.gnav .drop a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details'); if(d) d.removeAttribute('open');})});
+})();
+</script>
+</body>
+</html>
