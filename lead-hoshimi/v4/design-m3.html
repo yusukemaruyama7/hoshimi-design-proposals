@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>アポ獲得隊 案M3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 配色＝第4弾ブリーフ M3 の表だけ（白地×濃紺×夕日）。線と半透明は白黒の透明度違いのみ */
+:root{
+  --bg:#FFFFFF;      /* 地 */
+  --surf:#F2F5FA;    /* 面 */
+  --pri:#0F3D8C;     /* 主色 */
+  --navy:#0A1A33;    /* もう1色（帯の地）・文字 */
+  --acc:#F26A1B;     /* 差し色（ボタンと大きな文字だけ） */
+  --sub:#4A5A75;     /* 薄い文字 */
+  --rule:rgba(0,0,0,.1);
+  --rule2:rgba(0,0,0,.16);
+  --wl:rgba(255,255,255,.14);
+  --wt:rgba(255,255,255,.74);
+  --wt2:rgba(255,255,255,.56);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans JP","Yu Gothic",system-ui,sans-serif;color:var(--navy);background:var(--bg);font-size:16px;line-height:1.85;font-weight:500;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+h1,h2,h3,h4,p,summary span{text-wrap:pretty}
+.en{font-family:"Jost","Noto Sans JP",sans-serif}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* ボタン：高さを抑えた角4pxの四角。主＝夕日（文字は濃紺）、副＝線だけ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:4px;font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.btn-a{background:var(--acc);color:var(--navy)}
+.btn-a:hover{background:var(--navy);color:#fff}
+.btn-l{border:1.5px solid var(--navy);color:var(--navy)}
+.btn-l:hover{background:var(--navy);color:#fff}
+.on-dark .btn-l{border-color:rgba(255,255,255,.5);color:#fff}
+.on-dark .btn-l:hover{background:#fff;color:var(--navy);border-color:#fff}
+.on-dark .btn-a:hover{background:#fff;color:var(--navy)}
+.arw{font-family:"Jost";font-weight:600}
+
+/* 節の見出し：英字の小見出し＋番号で区切る */
+.sec{padding:88px 0}
+.sec-top{display:flex;align-items:center;gap:14px;margin-bottom:20px;font-family:"Jost";font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--pri)}
+.sec-top b{font-weight:600;color:var(--sub)}
+.sec-top::after{content:"";flex:1;height:1px;background:var(--rule)}
+.dark .sec-top{color:#fff}.dark .sec-top b{color:var(--wt2)}.dark .sec-top::after{background:var(--wl)}
+.sec-h{font-size:32px;line-height:1.3;font-weight:900;letter-spacing:-.02em}
+.sec-lead{margin-top:16px;color:var(--sub);font-size:16px;line-height:1.9}
+.dark{background:var(--navy);color:#fff}
+.dark .sec-lead{color:var(--wt)}
+.surf{background:var(--surf)}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule);backdrop-filter:saturate(1.4) blur(8px)}
+.hd .in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.hd .logo img{height:24px;width:auto}
+.hd nav{display:none}
+.hd .r{display:flex;align-items:center;gap:16px}
+.hd .r .btn{height:40px;padding:0 16px;font-size:13px}
+.burger{width:24px;height:14px;position:relative}
+.burger::before,.burger::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--navy)}
+.burger::before{top:0}.burger::after{bottom:0}
+
+/* hero */
+.hero{position:relative;padding:48px 0 0;overflow:hidden}
+.hero .grid{display:grid;gap:44px}
+.hero .eyebrow{font-family:"Jost";font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--pri);display:flex;align-items:center;gap:10px}
+.hero .eyebrow::before{content:"";width:22px;height:2px;background:var(--pri)}
+.hero h1{margin-top:20px;font-size:min(34px,8.6vw);line-height:1.22;font-weight:900;letter-spacing:-.035em;white-space:nowrap}
+.hero h1 span{display:block}
+.hero h1 .c{color:var(--pri)}
+.hero h1 .pcbr{display:none}
+.hero .sub{margin-top:18px;font-size:17px;font-weight:700;letter-spacing:.02em}
+.hero .desc{margin-top:12px;font-size:16px;line-height:1.95;color:var(--sub)}
+.hero .cta2{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.hero .start{margin-top:18px;font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:10px;line-height:1.5}
+.hero .start::before{content:"";flex:none;width:8px;height:8px;background:var(--acc)}
+.hero .start b{font-family:"Jost";font-weight:700;color:var(--pri);font-size:16px}
+
+/* 製品画面：濃紺の箱 */
+.stage{position:relative}
+.box{position:relative;background:var(--navy);border-radius:6px;padding:16px 16px 56px;overflow:hidden;color:#fff}
+.box::before{content:"";position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(#F26A1B33,#F26A1B00 68%);pointer-events:none}
+.box::after{content:"";position:absolute;left:-120px;bottom:-140px;width:380px;height:380px;border-radius:50%;background:radial-gradient(#0F3D8CAA,#0F3D8C00 70%);pointer-events:none}
+.box>*{position:relative;z-index:1}
+.bar{display:flex;align-items:center;gap:7px;padding:0 2px 14px;border-bottom:1px solid var(--wl)}
+.bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22)}
+.bar span{margin-left:8px;font-size:12px;color:var(--wt2);letter-spacing:.04em}
+.bar em{margin-left:auto;font-style:normal;font-family:"Jost";font-size:11px;letter-spacing:.14em;color:var(--wt2)}
+.dm{margin-top:16px;background:#fff;color:var(--navy);border-radius:4px;padding:16px}
+.dm h4,.pl h4{font-family:"Jost";font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--sub)}
+.prof{margin-top:12px;display:flex;gap:12px;align-items:center}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#0F3D8C,#0A1A33);display:grid;place-items:center;font-family:"Jost";font-weight:600;color:#fff;font-size:16px}
+.prof b{display:block;font-size:16px;line-height:1.4;font-weight:900}
+.prof em{display:block;font-style:normal;font-size:12px;color:var(--sub);line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:11px;font-weight:700;color:var(--pri);background:var(--surf);padding:2px 8px;border-radius:3px;line-height:1.7}
+.row2{display:grid;gap:10px;margin-top:10px}
+.pl{background:rgba(255,255,255,.06);border:1px solid var(--wl);border-radius:4px;padding:14px}
+.pl h4{color:var(--wt2)}
+.funnel{margin-top:10px;display:grid;gap:7px}
+.funnel div{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:center;font-size:11px;color:var(--wt)}
+.funnel i{display:block;height:8px;background:rgba(255,255,255,.16);border-radius:2px;position:relative}
+.funnel i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#fff;border-radius:2px}
+.funnel b{font-family:"Jost";font-weight:600;text-align:right;color:#fff}
+.msg{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.msg .ic{flex:none;width:28px;height:28px;border-radius:4px;background:var(--pri);display:grid;place-items:center;font-family:"Jost";font-size:11px;font-weight:600;color:#fff}
+.msg p{font-size:13px;font-weight:700;line-height:1.5}
+.msg p span{display:block;font-size:11px;font-weight:500;color:var(--wt2);margin-top:2px}
+.toast{position:relative;z-index:2;margin:-34px 14px 0;background:#fff;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;border-left:4px solid var(--acc);opacity:0;transform:translateY(12px);animation:pop .6s .5s ease forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.toast .ck{width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-family:"Jost";font-weight:700;font-size:15px}
+.toast b{display:block;font-size:14px;font-weight:900;line-height:1.45}
+.toast span{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+.stage .note{margin-top:10px;text-align:right;font-size:11px;color:var(--sub)}
+
+/* 最初の画面の数字 */
+.kpis{margin-top:56px;border-top:1px solid var(--navy);display:grid}
+.kpi{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
+.kpi .n{font-family:"Jost";font-weight:500;font-size:46px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.kpi .n small{font-family:"Noto Sans JP";font-size:15px;font-weight:700;margin-left:3px;color:var(--sub)}
+.kpi .n.hl{color:var(--acc)}
+.kpi .t{font-size:14px;font-weight:700;line-height:1.5}
+.kpi .s{margin-top:3px;font-size:11px;color:var(--sub);line-height:1.6}
+
+/* worries */
+.worries .list{margin-top:36px;display:grid;border-top:1px solid var(--navy)}
+.worry{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.worry .no{font-family:"Jost";font-weight:500;font-size:24px;line-height:1.2;color:var(--pri)}
+.worry p{font-size:17px;font-weight:700;line-height:1.6}
+.worries .ans{margin-top:32px;background:var(--surf);padding:26px 22px;border-left:4px solid var(--pri)}
+.worries .ans p{font-size:19px;font-weight:900;line-height:1.6;letter-spacing:-.01em}
+.worries .ans span{color:var(--pri)}
+
+/* pillars */
+.pill-grid{margin-top:40px;display:grid;gap:16px}
+.pill{background:#fff;border:1px solid var(--rule);padding:30px 24px}
+.pill .k{font-family:"Jost";font-weight:500;font-size:14px;letter-spacing:.2em;color:var(--pri)}
+.pill h3{margin-top:8px;font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.35}
+.pill p{margin-top:10px;color:var(--sub);font-size:15px}
+.pill ul{list-style:none;margin-top:20px;border-top:1px solid var(--navy)}
+.pill li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.pill li.main{color:var(--pri)}
+.pill li .arw{color:var(--pri)}
+.pillars .entry{margin-top:20px;font-size:14px;color:var(--sub)}
+
+/* services */
+.svc-main{margin-top:40px;background:var(--pri);color:#fff;padding:32px 22px;border-radius:4px;position:relative;overflow:hidden}
+.svc-main::before{content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(#F26A1B2E,#F26A1B00 70%)}
+.svc-main>*{position:relative}
+.svc-main .badge{display:inline-block;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.6);padding:2px 10px;border-radius:3px}
+.svc-main h3{margin-top:16px;font-size:30px;line-height:1.3;font-weight:900;letter-spacing:-.02em}
+.svc-main h3 small{display:block;font-size:15px;color:var(--wt);font-weight:700;letter-spacing:.02em}
+.svc-main p{margin-top:14px;color:rgba(255,255,255,.86);font-size:15px}
+.svc-main .pr{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.24)}
+.svc-main .pr b{font-family:"Jost";font-size:56px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.svc-main .pr b small{font-family:"Noto Sans JP";font-size:18px;font-weight:700;margin-left:4px}
+.svc-main .pr span{display:block;margin-top:8px;font-size:13px;color:var(--wt)}
+.svc-main .btn{margin-top:24px}
+.svc-list{margin-top:12px;display:grid;border-top:1px solid var(--navy)}
+.svc{padding:22px 0;border-bottom:1px solid var(--rule);display:grid;gap:4px}
+.svc .tag{font-family:"Jost";font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--pri)}
+.svc h4{font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.5}
+.svc p{font-size:14px;color:var(--sub);line-height:1.75}
+.svc .pz{margin-top:4px;font-size:13px;font-weight:700}
+
+/* results（濃紺の帯 1） */
+.results{position:relative;overflow:hidden}
+.results::before{content:"";position:absolute;right:-200px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(#0F3D8CCC,#0F3D8C00 70%);pointer-events:none}
+.results .wrap{position:relative}
+.res-grid{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.5)}
+.res{padding:26px 0 24px;border-bottom:1px solid var(--wl)}
+.res:nth-child(odd){padding-right:14px;border-right:1px solid var(--wl)}
+.res:nth-child(even){padding-left:16px}
+.res .n{font-family:"Jost";font-weight:500;font-size:46px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res .n small{font-size:16px;margin-left:3px;color:var(--wt);font-family:"Noto Sans JP";font-weight:700}
+.res .n.hl{color:var(--acc)}
+.res .t{margin-top:12px;font-size:14px;font-weight:700;line-height:1.5}
+.res .s{margin-top:6px;font-size:11px;color:var(--wt2);line-height:1.65}
+
+/* cases */
+.cases .head{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.cases .head>div{flex:1}
+.case-row{margin:40px -20px 0;padding:0 20px 8px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.case{flex:none;width:84%;scroll-snap-align:start;background:#fff;border:1px solid var(--rule);padding:26px 22px;display:flex;flex-direction:column}
+.case .no{font-family:"Jost";font-weight:600;font-size:11px;letter-spacing:.2em;color:var(--pri)}
+.case .ind{margin-top:12px;font-size:13px;font-weight:700;color:var(--sub);padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.case .big{margin-top:16px;font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.case .big em{font-style:normal;font-family:"Jost";font-weight:500;font-size:44px;color:var(--pri);margin:0 2px;letter-spacing:-.02em}
+.case p:not(.big):not(.no):not(.ind){margin-top:14px;font-size:14px;color:var(--sub);line-height:1.8}
+.cases .note{margin-top:16px;font-size:12px;color:var(--sub)}
+.swipe{font-family:"Jost";font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--pri);white-space:nowrap}
+
+/* flow */
+.steps{margin-top:40px;display:grid;border-top:1px solid var(--navy)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.step .no{font-family:"Jost";font-weight:500;font-size:40px;line-height:1;color:var(--pri);letter-spacing:-.02em}
+.step .no small{display:block;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--sub);margin-bottom:6px}
+.step h3{font-size:19px;font-weight:900;line-height:1.45}
+.step p{margin-top:6px;font-size:14px;color:var(--sub);line-height:1.8}
+.step .em{color:var(--pri);font-weight:900}
+
+/* price（濃紺の帯 2） */
+.price{position:relative;overflow:hidden}
+.price::before{content:"";position:absolute;left:-160px;bottom:-220px;width:560px;height:560px;border-radius:50%;background:radial-gradient(#0F3D8CB3,#0F3D8C00 70%);pointer-events:none}
+.price .wrap{position:relative}
+.p-box{margin-top:40px;border-top:1px solid rgba(255,255,255,.5)}
+.p-top{padding:28px 0;border-bottom:1px solid var(--wl)}
+.p-top .nm{font-size:14px;font-weight:700;color:var(--wt)}
+.p-top .amt{margin-top:12px;font-family:"Jost";font-weight:500;font-size:84px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.p-top .amt small{font-family:"Noto Sans JP";letter-spacing:0;font-size:20px;font-weight:700;margin-left:4px}
+.p-top .amt span{font-family:"Noto Sans JP";letter-spacing:0;font-size:15px;font-weight:500;color:var(--wt);margin-left:6px}
+.p-rows{display:grid}
+.p-row{display:flex;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--wl);font-size:15px}
+.p-row span{color:var(--wt)}
+.p-row b{text-align:right}
+.p-guar{padding:26px 0;display:grid;gap:20px;border-bottom:1px solid var(--wl)}
+.p-guar .g b{display:block;font-size:28px;font-weight:900;letter-spacing:-.02em;color:var(--acc);line-height:1.35}
+.p-guar .g small,.p-guar .g2 small{font-size:12px;color:var(--wt2)}
+.p-guar .g2 b{display:block;font-size:20px;font-weight:900;line-height:1.4}
+.price .btn{margin-top:30px;width:100%}
+
+/* faq */
+.faq-list{margin-top:40px;border-top:1px solid var(--navy)}
+.faq-list details{border-bottom:1px solid var(--rule)}
+.faq-list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:32px 1fr 28px;gap:8px;padding:22px 0;font-size:17px;font-weight:900;line-height:1.55;align-items:start}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary .q{font-family:"Jost";font-weight:600;color:var(--pri);font-size:19px;line-height:1.35}
+.faq-list summary .pm{font-family:"Jost";font-size:22px;color:var(--pri);line-height:1.2;text-align:center;width:28px}
+.faq-list .pm::before{content:"+"}.faq-list details[open] .pm::before{content:"−"}
+.faq-list .a{padding:0 0 22px 40px;font-size:15px;color:var(--sub);line-height:1.9}
+
+/* column */
+.col-grid{margin-top:40px;display:grid;border-top:1px solid var(--navy)}
+.col{display:grid;grid-template-columns:40px 1fr 20px;gap:6px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:start}
+.col .no{font-family:"Jost";font-weight:500;font-size:16px;color:var(--pri);line-height:1.7}
+.col h3{font-size:16px;font-weight:700;line-height:1.7;text-wrap:balance}
+.col .arw{color:var(--pri);line-height:1.7}
+.col:hover h3{color:var(--pri)}
+.column .more{margin-top:28px;display:inline-flex;gap:10px;font-weight:700;color:var(--pri);border-bottom:2px solid var(--pri);padding-bottom:4px}
+
+/* cta（濃紺の帯 3） */
+.cta{position:relative;overflow:hidden;padding:100px 0}
+.cta::before{content:"";position:absolute;right:-180px;top:-240px;width:640px;height:640px;border-radius:50%;background:radial-gradient(#0F3D8CCC,#0F3D8C00 70%);pointer-events:none}
+.cta::after{content:"";position:absolute;left:50%;bottom:-260px;width:520px;height:420px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(#F26A1B1F,#F26A1B00 70%);pointer-events:none}
+.cta .wrap{position:relative;z-index:1}
+.cta h2{font-size:36px;line-height:1.25;font-weight:900;letter-spacing:-.03em}
+.cta h2 span{display:block;color:var(--acc)}
+.cta p{margin-top:20px;max-width:600px;color:var(--wt);font-size:16px;line-height:1.9}
+.cta .cta2{margin-top:32px;display:flex;flex-direction:column;gap:10px}
+
+/* footer */
+.ft{background:var(--bg);color:var(--sub);padding:56px 0 30px;font-size:14px;border-top:1px solid var(--rule)}
+.ft .logo img{height:24px;width:auto}
+.ft .cols{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.ft .cols>div:first-child{grid-column:1/-1}
+.ft h5{font-family:"Jost";font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--pri);margin-bottom:10px}
+.ft ul{list-style:none}
+.ft li{padding:4px 0;font-size:13px;color:var(--navy)}
+.ft .copy{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);font-size:12px}
+.demo{background:var(--navy);color:var(--wt);font-size:11px;text-align:center;padding:10px 16px;line-height:1.6}
+
+/* PC */
+@media(min-width:900px){
+  .wrap{padding:0 40px}
+  .sec{padding:128px 0}
+  .sec-h{font-size:48px;line-height:1.25}
+  .sec-lead{font-size:17px;max-width:720px}
+  .hd .in{height:72px}
+  .hd nav{display:flex;gap:36px;font-size:14px;font-weight:700}
+  .hd nav a:hover{color:var(--pri)}
+  .hd .r .btn{height:42px;padding:0 20px}
+  .burger{display:none}
+  .hero{padding:88px 0 0}
+  .hero .grid{grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+  .hero h1{font-size:62px;line-height:1.14;margin-top:24px}
+  .hero h1 .pcbr{display:block}
+  .hero .sub{font-size:20px;margin-top:26px}
+  .hero .desc{font-size:17px;max-width:520px}
+  .hero .cta2{flex-direction:row;gap:12px;margin-top:34px}
+  .box{padding:20px 20px 64px}
+  .row2{grid-template-columns:.82fr 1.18fr}
+  .msg p{font-size:12.5px}
+  .col h3{font-size:15px}
+  .kpis{margin-top:88px;grid-template-columns:repeat(3,1fr)}
+  .kpi{display:block;padding:30px 32px 30px 0;border-bottom:none;border-right:1px solid var(--rule)}
+  .kpi+.kpi{padding-left:32px}
+  .kpi:last-child{border-right:none}
+  .kpi .n{font-size:68px}
+  .kpi .n small{font-size:18px}
+  .kpi .t{margin-top:14px;font-size:15px}
+  .worries .list{grid-template-columns:1fr 1fr;column-gap:56px}
+  .worry p{font-size:20px;word-break:keep-all;overflow-wrap:anywhere}
+  .worries .ans{padding:34px 40px}.worries .ans p{font-size:24px}
+  .pill-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .pill{padding:44px 40px}.pill h3{font-size:32px}
+  .svc-main{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;padding:52px 48px;align-items:end}
+  .svc-main h3{font-size:44px}
+  .svc-main .pr{margin-top:0;border-top:none;padding-top:0}
+  .svc-main .pr b{font-size:80px}
+  .svc-list{grid-template-columns:repeat(3,1fr);column-gap:40px}
+  .res-grid{grid-template-columns:repeat(4,1fr)}
+  .res,.res:nth-child(odd),.res:nth-child(even){padding:34px 24px;border-right:1px solid var(--wl)}
+  .res:first-child{padding-left:0}
+  .res:nth-child(4){border-right:none}
+  .res .n{font-size:72px}
+  .case-row{margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+  .case{width:auto}
+  .swipe{display:none}
+  .steps{grid-template-columns:repeat(3,1fr);column-gap:48px}
+  .step{grid-template-columns:1fr;padding:34px 0}
+  .step .no{font-size:64px}
+  .p-box{display:grid;grid-template-columns:1.1fr 1fr;column-gap:64px}
+  .p-top{grid-column:1;padding:44px 0}
+  .p-top .amt{font-size:120px}
+  .p-rows{grid-column:1}
+  .p-row{padding:18px 0}
+  .p-guar{grid-column:2;grid-row:1/3;padding:44px 0 44px 56px;border-left:1px solid var(--wl);border-bottom:none;align-content:center;gap:28px}
+  .p-guar .g b{font-size:44px}.p-guar .g2 b{font-size:28px}
+  .price .btn{width:auto}
+  .faq-list summary{font-size:20px;padding:28px 0}
+  .col-grid{grid-template-columns:1fr 1fr;column-gap:56px}
+  .cta{padding:160px 0}
+  .cta h2{font-size:76px;line-height:1.15}
+  .cta p{font-size:17px}
+  .cta .cta2{flex-direction:row}
+  .ft .cols{grid-template-columns:2fr 1fr 1fr}
+  .ft .cols>div:first-child{grid-column:auto}
+  .sp{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hd" data-sec="header">
+  <div class="wrap in">
+    <a href="#" class="logo"><img src="logo.png" alt="hoshimi"></a>
+    <nav><a href="#services">サービス</a><a href="#column">ブログ</a><a href="#">会社概要</a><a href="#contact">お問い合わせ</a></nav>
+    <div class="r"><a href="#contact" class="btn btn-a">お問い合わせ</a><span class="burger" aria-label="メニュー"></span></div>
+  </div>
+</header>
+
+<section class="hero" data-sec="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="eyebrow">B2B Lead Generation Agency</p>
+        <h1><span>見込み客探しから、</span><span class="c">商談確定まで<span class="pcbr"></span>任せる。</span></h1>
+        <p class="sub">BtoBのリード獲得代行</p>
+        <p class="desc">hoshimiは、決裁者へのアポを取る「アポ獲得代行」と、広告・SEO・SNSで問い合わせを増やす「Webリード獲得代行」の2本立てで、BtoBの見込み客と商談の入り口を増やします。</p>
+        <div class="cta2">
+          <a href="#contact" class="btn btn-a">お問い合わせ <span class="arw">→</span></a>
+          <a href="#services" class="btn btn-l">サービスを見る</a>
+        </div>
+        <p class="start"><span>LinkedIn営業代行「アポ取り隊」は最短<b>8</b>営業日で開始</span></p>
+      </div>
+
+      <div class="stage">
+        <div class="box">
+          <div class="bar"><i></i><i></i><i></i><span>アポ取り隊｜運用ボード</span><em>TODAY</em></div>
+          <div class="dm">
+            <h4>Decision maker</h4>
+            <div class="prof"><span class="av">KS</span><div><b>代表取締役 K.S.様</b><em>SaaS企業｜LinkedInでつながり済み</em></div></div>
+            <div class="tags"><span>決裁者</span><span>ターゲット内</span><span>プロフィール共有済み</span></div>
+          </div>
+          <div class="row2">
+            <div class="pl">
+              <h4>Pipeline</h4>
+              <div class="funnel">
+                <div>申請<i style="--w:100%"></i></div>
+                <div>承認<i style="--w:62%"></i></div>
+                <div>返信<i style="--w:38%"></i></div>
+                <div>アポ<i style="--w:20%"></i></div>
+              </div>
+            </div>
+            <div class="pl">
+              <h4>Activity</h4>
+              <div class="msg"><span class="ic">✓</span><p>つながり申請が承認されました<span>代表取締役 K.S.様｜SaaS企業</span></p></div>
+              <div class="msg"><span class="ic">Msg</span><p>「ぜひ一度お話を伺えれば」<span>取締役 T.M.様｜製造業 から返信</span></p></div>
+            </div>
+          </div>
+        </div>
+        <div class="toast"><span class="ck">✓</span><div><b>商談の日程が確定しました</b><span>12月10日（水）14:00〜 オンライン</span></div></div>
+        <p class="note">画面はイメージです</p>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><p class="n hl"><span class="cu" data-to="380">380</span><small>件</small></p><div><p class="t">アポを獲得した件数</p><p class="s">2026年5月29日〜11月6日の合計</p></div></div>
+      <div class="kpi"><p class="n"><span class="cu" data-to="52.6" data-d="1">52.6</span><small>%</small></p><div><p class="t">アポ相手のうち代表・社長</p><p class="s">380件中200件・役職名から分類した目安</p></div></div>
+      <div class="kpi"><p class="n"><span class="cu" data-to="15.3" data-d="1">15.3</span><small>%</small></p><div><p class="t">つながり申請の承認率</p><p class="s">2026年6月29日〜7月29日・申請2,941件中451件</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec worries" data-sec="worries">
+  <div class="wrap">
+    <p class="sec-top"><b>01</b>Problem</p>
+    <h2 class="sec-h">こんなお悩みは<br>ありませんか。</h2>
+    <div class="list">
+      <div class="worry"><span class="no">01</span><p>テレアポ・フォーム営業・メールの一斉送信で、反応が取れなくなった</p></div>
+      <div class="worry"><span class="no">02</span><p>電話をかけても受付で止まり、決裁者まで届かない</p></div>
+      <div class="worry"><span class="no">03</span><p>営業を採用・育成する余力がない</p></div>
+      <div class="worry"><span class="no">04</span><p>広告などのWebからも、問い合わせや申し込みを増やしたい</p></div>
+    </div>
+    <div class="ans"><p>決裁者に直接届く手法と、<br class="sp">Webの集客。<br><span>2つの入り口</span>で、<br class="sp">商談を増やします。</p></div>
+  </div>
+</section>
+
+<section class="sec surf pillars" data-sec="pillars">
+  <div class="wrap">
+    <p class="sec-top"><b>02</b>Two Pillars</p>
+    <h2 class="sec-h">「アポ獲得」と<br>「Webリード獲得」の<br class="sp">2本立て。</h2>
+    <div class="pill-grid">
+      <div class="pill">
+        <p class="k">01</p>
+        <h3>アポ獲得代行</h3>
+        <p>決裁者に直接届く手法で、商談のアポをつくります。</p>
+        <ul>
+          <li class="main">LinkedIn営業代行「アポ取り隊」<span class="arw">→</span></li>
+          <li>フォーム営業代行<span class="arw">→</span></li>
+          <li>テレアポ営業代行<span class="arw">→</span></li>
+          <li>手紙営業代行<span class="arw">→</span></li>
+        </ul>
+      </div>
+      <div class="pill">
+        <p class="k">02</p>
+        <h3>Webリード獲得代行</h3>
+        <p>広告・SEO・SNSで、見込み客からの問い合わせ・相談を増やします。</p>
+        <ul>
+          <li>広告運用代行<span class="arw">→</span></li>
+          <li>SEO対策代行<span class="arw">→</span></li>
+          <li>SNS営業代行（X）<span class="arw">→</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="entry">入り口はLinkedIn営業代行。商材とターゲットに合わせて、手法を組み合わせます。</p>
+  </div>
+</section>
+
+<section class="sec services" id="services" data-sec="services">
+  <div class="wrap">
+    <p class="sec-top"><b>03</b>Services</p>
+    <h2 class="sec-h">サービス一覧</h2>
+    <p class="sec-lead">主力はLinkedIn営業代行「アポ取り隊」。ほか6つの手法をご用意しています。</p>
+    <div class="svc-main">
+      <div>
+        <span class="badge">いちばんの主力</span>
+        <h3><small>LinkedIn営業代行</small>アポ取り隊</h3>
+        <p>LinkedInで、貴社が会いたい決裁者（社長・役員・部長）にだけアプローチし、商談の日程確定まで代行します。</p>
+      </div>
+      <div>
+        <div class="pr"><b>15<small>万円</small></b><span>月額（税抜）・6ヶ月契約・初期費用10万円（税抜）</span></div>
+        <a href="#contact" class="btn btn-a">アポ取り隊について相談する <span class="arw">→</span></a>
+      </div>
+    </div>
+    <div class="svc-list">
+      <div class="svc"><span class="tag">APPOINTMENT</span><h4>フォーム営業代行</h4><p>相手企業のホームページの「お問い合わせフォーム」から、営業の文面を送るサービス。</p><span class="pz">個別にお見積もり</span></div>
+      <div class="svc"><span class="tag">APPOINTMENT</span><h4>テレアポ営業代行</h4><p>電話で商談のアポを取るサービス。</p><span class="pz">個別にお見積もり</span></div>
+      <div class="svc"><span class="tag">APPOINTMENT</span><h4>手紙営業代行</h4><p>決裁者あてに手紙を送り、商談につなげるサービス。</p><span class="pz">個別にお見積もり</span></div>
+      <div class="svc"><span class="tag">WEB LEAD</span><h4>広告運用代行</h4><p>Meta広告（Facebook・Instagram）などのWeb広告を運用し、問い合わせ・相談を増やします。</p><span class="pz">個別にお見積もり</span></div>
+      <div class="svc"><span class="tag">WEB LEAD</span><h4>SEO対策代行</h4><p>検索エンジンからの集客（SEO）で問い合わせを増やしたい会社のご相談に対応します。</p><span class="pz">お問い合わせください</span></div>
+      <div class="svc"><span class="tag">WEB LEAD</span><h4>SNS営業代行（X）</h4><p>X（旧Twitter）での発信を通じて、相談・商談につなげます。</p><span class="pz">個別にお見積もり</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark results" data-sec="results">
+  <div class="wrap">
+    <p class="sec-top"><b>04</b>Results</p>
+    <h2 class="sec-h">アポ取り隊の実績</h2>
+    <p class="sec-lead">お客様の代わりに運用して取れた数字です。</p>
+    <div class="res-grid">
+      <div class="res"><p class="n hl">380<small>件</small></p><p class="t">アポを獲得した件数</p><p class="s">2026年5月29日〜11月6日の合計（支援先と当社のアカウント合計）</p></div>
+      <div class="res"><p class="n">115<small>件</small></p><p class="t">いちばん多かった月</p><p class="s">2026年10月</p></div>
+      <div class="res"><p class="n">52.6<small>%</small></p><p class="t">アポ相手のうち<br class="sp">代表・社長</p><p class="s">380件中200件。役員は38件・10.0%（役職名から機械で分類した目安）</p></div>
+      <div class="res"><p class="n">15.3<small>%</small></p><p class="t">つながり申請の承認率</p><p class="s">2026年6月29日〜7月29日・申請2,941件のうち承認451件</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cases" data-sec="cases">
+  <div class="wrap">
+    <div class="head"><div><p class="sec-top"><b>05</b>Case Study</p><h2 class="sec-h">事例</h2></div><span class="swipe">SWIPE →</span></div>
+    <div class="case-row">
+      <article class="case"><p class="no">CASE 01</p><p class="ind">SEO・AI検索対策の会社</p><p class="big">週<em>3</em>件ペース<br>のアポ</p><p>支援開始3週間で週3件ペースのアポ。開始1ヶ月で200万円の受注につながりました。</p></article>
+      <article class="case"><p class="no">CASE 02</p><p class="ind">インサイドセールス代行の会社</p><p class="big">1ヶ月で<em>5</em>件<br>のアポ</p><p>自社のフォーム営業では600〜700件送ってアポ0件。LinkedInに切り替えて1ヶ月で5件のアポ。うち1件は外資系SaaS大手の日本法人トップとの商談に進み、成約しました。</p></article>
+      <article class="case"><p class="no">CASE 03</p><p class="ind">税理士・公認会計士事務所</p><p class="big">最大月<em>16</em>件<br>のアポ</p><p>1アカウントが1か月に取れたアポの最大は16件（2026年6月）。契約は継続中です。</p></article>
+      <article class="case"><p class="no">CASE 04</p><p class="ind">動画制作会社</p><p class="big">週<em>4〜5</em>件<br>ペースのアポ</p><p>1週間で承認80件・週4〜5件のアポペース。成果が出たため、2アカウント目を追加でご発注いただきました。</p></article>
+    </div>
+    <p class="note">※ 社名は伏せています。数字は各社の支援期間中の実績です。</p>
+  </div>
+</section>
+
+<section class="sec surf flow" data-sec="flow">
+  <div class="wrap">
+    <p class="sec-top"><b>06</b>How it works</p>
+    <h2 class="sec-h">進め方</h2>
+    <div class="steps">
+      <div class="step"><p class="no"><small>STEP</small>01</p><div><h3>お問い合わせ・ご相談</h3><p>商材とターゲットをうかがいます。相性が良くないと判断した場合は、正直にお伝えすることがあります。</p></div></div>
+      <div class="step"><p class="no"><small>STEP</small>02</p><div><h3>手法とお見積もりのご案内</h3><p>アポ取り隊以外は個別にお見積もりします。</p></div></div>
+      <div class="step"><p class="no"><small>STEP</small>03</p><div><h3>運用開始</h3><p>アポ取り隊は<span class="em">最短8営業日</span>で開始します。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark price on-dark" data-sec="price">
+  <div class="wrap">
+    <p class="sec-top"><b>07</b>Pricing</p>
+    <h2 class="sec-h">料金</h2>
+    <p class="sec-lead">LinkedIn営業代行「アポ取り隊」の料金です。</p>
+    <div class="p-box">
+      <div class="p-top"><p class="nm">アポ取り隊｜月額</p><p class="amt">15<small>万円</small><span>（税抜）</span></p></div>
+      <div class="p-guar">
+        <div class="g"><b>3ヶ月で20アポ保証</b><small>※審査によります</small></div>
+        <div class="g2"><b>1アポ最安1.5万円</b><small>月10件のペースの場合</small></div>
+      </div>
+      <div class="p-rows">
+        <div class="p-row"><span>契約期間</span><b>6ヶ月</b></div>
+        <div class="p-row"><span>初期費用</span><b>10万円（税抜）</b></div>
+        <div class="p-row"><span>別途必要</span><b>Sales Navigator Core<br>（月約1万円）</b></div>
+      </div>
+    </div>
+    <a href="#contact" class="btn btn-a">料金について相談する <span class="arw">→</span></a>
+  </div>
+</section>
+
+<section class="sec faq" data-sec="faq">
+  <div class="wrap">
+    <p class="sec-top"><b>08</b>FAQ</p>
+    <h2 class="sec-h">よくある質問</h2>
+    <div class="faq-list">
+      <details open><summary><span class="q">Q</span><span>料金はいくらですか？</span><span class="pm"></span></summary><p class="a">アポ取り隊は月額15万円（税抜）・6ヶ月契約・初期費用10万円（税抜）です。ほかのサービスは個別にお見積もりします。</p></details>
+      <details><summary><span class="q">Q</span><span>契約期間の縛りはありますか？</span><span class="pm"></span></summary><p class="a">6ヶ月です。はじめの1ヶ月は、アカウントの信頼度を上げる立ち上がりの期間になるためです。</p></details>
+      <details><summary><span class="q">Q</span><span>何を準備すればいいですか？</span><span class="pm"></span></summary><p class="a">LinkedInのアカウントと、Sales Navigatorの契約だけです。設定はキックオフで代行します。</p></details>
+      <details><summary><span class="q">Q</span><span>ターゲット外のアポが<br class="sp">増えませんか？</span><span class="pm"></span></summary><p class="a">日程調整の前に相手のプロフィールを共有し、確認していただいてから確定します。ターゲット外は全体の1割程度です。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec surf column" id="column" data-sec="column">
+  <div class="wrap">
+    <p class="sec-top"><b>09</b>Column</p>
+    <h2 class="sec-h">コラム</h2>
+    <div class="col-grid">
+      <a href="#" class="col"><span class="no">01</span><h3>【2026年11月】メール営業代行おすすめ5社｜料金と選び方を比較</h3><span class="arw">→</span></a>
+      <a href="#" class="col"><span class="no">02</span><h3>LinkedInのメッセージ例文｜つながり申請・1通目・追いメッセージ・日程調整</h3><span class="arw">→</span></a>
+      <a href="#" class="col"><span class="no">03</span><h3>社長のアポの取り方｜受付を通さず会う5つの方法と文面のコツ</h3><span class="arw">→</span></a>
+      <a href="#" class="col"><span class="no">04</span><h3>LinkedInのアカウント制限とは？公式が示す理由・対処法・営業での避け方</h3><span class="arw">→</span></a>
+      <a href="#" class="col"><span class="no">05</span><h3>営業メールの一斉送信｜法律の注意点・書き方・代わりの手段</h3><span class="arw">→</span></a>
+      <a href="#" class="col"><span class="no">06</span><h3>LinkedIn営業の自動化は規約違反？リスクと人が行うべき作業</h3><span class="arw">→</span></a>
+    </div>
+    <a href="#" class="more">コラムをもっと見る <span class="arw">→</span></a>
+  </div>
+</section>
+
+<section class="dark cta on-dark" id="contact" data-sec="cta">
+  <div class="wrap">
+    <p class="sec-top"><b>10</b>Contact</p>
+    <h2>決裁者との商談を、<span>ここから増やす。</span></h2>
+    <p>商材とターゲットをうかがい、合う手法をご案内します。LinkedIn営業代行「アポ取り隊」は最短8営業日で開始できます。</p>
+    <div class="cta2">
+      <a href="#" class="btn btn-a">お問い合わせ <span class="arw">→</span></a>
+      <a href="#services" class="btn btn-l">サービスを見る</a>
+    </div>
+  </div>
+</section>
+
+<footer class="ft" data-sec="footer">
+  <div class="wrap">
+    <a href="#" class="logo"><img src="logo.png" alt="hoshimi"></a>
+    <div class="cols">
+      <div><h5>SERVICE</h5><ul><li>LinkedIn営業代行「アポ取り隊」</li><li>フォーム営業代行</li><li>テレアポ営業代行</li><li>手紙営業代行</li><li>広告運用代行</li><li>SEO対策代行</li><li>SNS営業代行（X）</li></ul></div>
+      <div><h5>COMPANY</h5><ul><li>会社概要</li><li>ブログ</li><li>お問い合わせ</li><li>プライバシーポリシー</li></ul></div>
+      <div><h5>運営</h5><ul><li>株式会社hoshimi</li><li>代表 丸山 祐介</li></ul></div>
+    </div>
+    <p class="copy">© 2026 株式会社hoshimi</p>
+  </div>
+</footer>
+<div class="demo">デザイン提案（株式会社hoshimi）／実際のサイトではありません</div>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.cu');
+  els.forEach(function(el){
+    var to=parseFloat(el.dataset.to),d=+(el.dataset.d||0),t0=null,dur=1100;
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(d);if(p<1)requestAnimationFrame(step);else el.textContent=to.toFixed(d);}
+    requestAnimationFrame(step);
+  });
+})();
+</script>
+</body>
+</html>
