@@ -219,7 +219,7 @@ footer a:hover{opacity:1;color:#F0B89C}
   .nvb i{display:block;width:24px;height:1.6px;background:var(--ink);margin:0 auto;transition:transform .25s}
   .nvt:checked+.nvb i:first-child{transform:translateY(4px) rotate(45deg)}
   .nvt:checked+.nvb i:last-child{transform:translateY(-4px) rotate(-45deg)}
-  .gnav{position:fixed;top:68px;left:0;right:0;bottom:0;background:var(--paper) var(--grain);flex-direction:column;align-items:stretch;gap:0;padding:12px 22px 40px;overflow-y:auto;display:none;font-size:1rem}
+  .gnav{position:fixed;top:68px;left:0;right:0;bottom:auto;height:calc(100vh - 68px);height:calc(100dvh - 68px);background:var(--paper) var(--grain);flex-direction:column;align-items:stretch;gap:0;padding:12px 22px 40px;overflow-y:auto;display:none;font-size:1rem}
   .nvt:checked~.gnav{display:flex}
   .gnav>a,.gnav .ddt{padding:15px 4px;border-bottom:1px dashed var(--rule)}
   .gnav [aria-current="page"]{background:none}

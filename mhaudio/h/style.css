@@ -267,7 +267,7 @@ a.card:hover .ci img{transform:scale(1.03)}
   .mnav>summary i{width:16px;height:9px;border-top:1px solid var(--sumi);border-bottom:1px solid var(--sumi);position:relative}
   .mnav[open]>summary{background:var(--sumi);color:#fff}
   .mnav[open]>summary i{border-color:#fff}
-  .mlist{position:fixed;left:0;right:0;top:68px;bottom:0;overflow-y:auto;background:var(--paper);border-top:1px solid var(--line);padding:8px 20px 40px;z-index:60}
+  .mlist{position:fixed;left:0;right:0;top:68px;bottom:auto;height:calc(100vh - 68px);height:calc(100dvh - 68px);overflow-y:auto;background:var(--paper);border-top:1px solid var(--line);padding:8px 20px 40px;z-index:60}
   .mlist>a,.msub>summary{display:block;padding:15px 4px;border-bottom:1px solid var(--line);font-family:var(--mincho);font-weight:600;font-size:16px}
   .msub>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
   .msub>summary::-webkit-details-marker{display:none}

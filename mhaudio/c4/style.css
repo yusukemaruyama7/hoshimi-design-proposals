@@ -319,19 +319,19 @@ br.sp{display:none}
   .gnav .in{padding:0 20px}
   .gnav .menu{display:none}
   .mnav{display:block}
-  .mnav summary{list-style:none;cursor:pointer;font-family:var(--en);font-size:11px;letter-spacing:.3em;text-transform:uppercase;padding:8px 0;display:flex;align-items:center;gap:10px}
-  .mnav summary::-webkit-details-marker{display:none}
-  .mnav summary span{width:22px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+  .mnav>summary{list-style:none;cursor:pointer;font-family:var(--en);font-size:11px;letter-spacing:.3em;text-transform:uppercase;padding:8px 0;display:flex;align-items:center;gap:10px}
+  .mnav>summary::-webkit-details-marker{display:none}
+  .mnav>summary span{width:22px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
   .mnav[open] .mlist{display:flex}
   .mlist{position:fixed;inset:64px 0 0 0;background:var(--bg);color:var(--ink);flex-direction:column;padding:10px 20px 40px;overflow-y:auto;z-index:40}
   .mlist>a,.mlist summary{display:block;font-size:15px;padding:15px 0;border-bottom:1px solid var(--line);letter-spacing:.1em}
-  .mlist summary{font-family:var(--go);text-transform:none;font-size:15px;letter-spacing:.1em}
+  .mlist summary{font-family:var(--go);text-transform:none;font-size:15px;letter-spacing:.1em;display:flex;align-items:center}
   .mlist summary:after{content:"+";margin-left:auto;color:var(--sub)}
   .msub[open] summary:after{content:"−"}
   .msub div{display:flex;flex-direction:column;padding:6px 0 10px 14px}
   .msub div a{font-size:13.5px;padding:9px 0}
   .msub small{display:block;font-size:10.5px;color:var(--sub)}
-  .gnav.over .mnav[open] summary{color:#fff}
+  .gnav.over .mnav[open]>summary{color:#fff}
   .pagehead{padding:64px 0 60px}
   .pagehead .en{font-size:20px}
   .pagehead h1{font-size:21px}
