@@ -306,3 +306,10 @@ footer a:hover{opacity:1;color:#F0B89C}
   .stage-in{position:relative;top:0;height:86vh}
 }
 .spec dd a{display:inline-block;line-height:1.7}
+
+/* スマホで短い言葉が細かく割れないように（2026-12-08） */
+@media (max-width:620px){
+  .cmp th,.cmp td{white-space:nowrap}
+  :where(p,td,th,li,dd,figcaption) > a{word-break:keep-all;overflow-wrap:anywhere}
+  :where(h1,h2,h3,h4,p,dd,li,figcaption){text-wrap:pretty}
+}

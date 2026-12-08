@@ -411,3 +411,12 @@ body.top .ddm a:hover{color:var(--kakishibu)}
  .gnav{bottom:auto;height:calc(100vh - 78px);height:calc(100dvh - 78px)}
 }
 @media (max-width:640px){.gnav{height:calc(100vh - 66px);height:calc(100dvh - 66px)}}
+
+/* スマホで短い言葉が細かく割れないように（2026-12-08） */
+@media (max-width:640px){
+ .feat{grid-template-columns:minmax(0,1fr)}
+ .cmp tbody th{white-space:nowrap}
+ .lk{white-space:nowrap}
+ :where(p,td,th,li,dd,figcaption) > a{word-break:keep-all;overflow-wrap:anywhere}
+ :where(h1,h2,h3,h4,p,dd,li,figcaption){text-wrap:pretty}
+}

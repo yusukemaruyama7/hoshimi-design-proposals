@@ -452,3 +452,13 @@ form.f p{font-size:11.5px;color:var(--sumi3);margin-top:10px}
   .ft .grid{grid-template-columns:1fr 1fr}
 }
 .mnav:not([open]) .mlist,.msub:not([open])>div{display:none}
+
+/* スマホで短い言葉が2〜3文字ずつ割れないように（2026-12-08）
+   表＝見出しは折り返さず、セルは最低12文字幅。はみ出す分は枠の中で横に動かす */
+.nw{white-space:nowrap}
+@media (max-width:720px){
+  .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tblw th{white-space:nowrap}
+  .tblw td{min-width:12em}
+  .note a,dl.spec dd a{white-space:nowrap}
+}

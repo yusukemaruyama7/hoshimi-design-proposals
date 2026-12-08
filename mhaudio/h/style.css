@@ -316,3 +316,16 @@ a.card:hover .ci img{transform:scale(1.03)}
   .h-hint .d{display:none}.h-hint .m{display:block}
   .ft-grid{grid-template-columns:1fr}
 }
+
+/* スマホで短い言葉が細かく割れないように（2026-12-08） */
+@media (max-width:600px){
+  .spec th{white-space:nowrap}
+  .cmp th,.cmp td{white-space:nowrap}
+  .grid4 .card .cb{padding:14px 14px 18px}
+  .grid4>*{min-width:0}
+  .grid4 .card h3{font-size:16px;letter-spacing:.02em}
+  .grid4 .card .tag{font-size:10.5px;letter-spacing:0}
+  .grid4 .noimg b{font-size:24px}
+  :where(p,td,th,li,dd,figcaption) > a{word-break:keep-all;overflow-wrap:anywhere}
+  :where(h1,h2,h3,h4,p,dd,li,figcaption){text-wrap:pretty}
+}

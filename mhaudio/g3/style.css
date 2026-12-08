@@ -492,3 +492,15 @@ figcaption.info>a{display:inline-block;margin-top:4px}
 .slide .cap p [data-f="note"]{display:block}
 .card .bd .k{display:block;letter-spacing:.06em;overflow-wrap:anywhere}
 h1,h2,h3,.card b,.slide .cap b,.flist b,.clist b,.objrow b,.idx li b{word-break:auto-phrase}
+
+/* スマホで短い言葉が2〜3文字ずつ割れないように（2026-12-08）
+   表＝見出しは折り返さず、セルは最低12文字幅。はみ出す分は枠の中で横に動かす */
+.nw{white-space:nowrap}
+@media (max-width:720px){
+  .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tblw th{white-space:nowrap}
+  .tblw td{min-width:12em}
+  dl.spec dt{white-space:nowrap;letter-spacing:.04em}
+  dl.spec>div{grid-template-columns:104px minmax(0,1fr)}
+  .note a,dl.spec dd a{white-space:nowrap}
+}
