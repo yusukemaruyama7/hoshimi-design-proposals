@@ -436,22 +436,31 @@ h1,h2,h3,.intro,.state,.lhead p,.closing p,.pagehead .lead,.cp span,.say cite,.s
    ===================================================================== */
 
 /* ---------- 最初の画面：場所の写真が右から入れ替わる・押すと近づく ---------- */
+/* トップだけ：上の帯は明るい地のまま細く（ほかのページは変えない） */
+body.home{--hh:60px}
+body.home .gnav .logo img{height:24px}
+body.home .menu li>a{font-size:12px}
+
 .hs{position:relative;margin-top:var(--hh);overflow:hidden;background:#1d1b18;color:#fff}
-.hs-stage{position:relative;height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));min-height:540px;max-height:980px;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
-.hs-slide{position:absolute;inset:0;z-index:0;opacity:0;visibility:hidden;transform:translate3d(9%,0,0);transition:transform 1.4s var(--ease),opacity 1.4s var(--ease)}
+.hs-stage{position:relative;height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));min-height:480px;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.hs-slide{position:absolute;inset:0;z-index:0;opacity:0;visibility:hidden;transform:translate3d(9%,0,0);transition:transform 1.6s var(--ease),opacity 1.6s var(--ease)}
 .hs-slide.on{opacity:1;visibility:visible;transform:translate3d(0,0,0)}
+/* ゆっくり大きくなる動き：写真と印をいっしょに包んで動かす（印がずれない） */
+.hs-kb{position:absolute;inset:0;transform-origin:50% 50%;backface-visibility:hidden}
 .hs-img{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.2s var(--zease)}
 .hs-img img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
 .hs.moving .hs-img{will-change:transform}
-.hs-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(18,16,13,.18) 0%,rgba(18,16,13,0) 22%,rgba(18,16,13,0) 50%,rgba(18,16,13,.58) 100%);transition:opacity .7s}
+/* 下へ向かって少し暗くなる膜と、文字の後ろだけのうすい陰 */
+.hs-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 46% 30% at 50% 50%,rgba(14,12,10,.30) 0%,rgba(14,12,10,0) 100%),linear-gradient(180deg,rgba(14,12,10,.16) 0%,rgba(14,12,10,.06) 30%,rgba(14,12,10,.10) 60%,rgba(14,12,10,.55) 100%);transition:opacity .7s}
 .hs-cover{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .6s}
-.hs-copy{position:absolute;left:64px;bottom:72px;max-width:560px}
-.hs-copy .no{font-family:var(--en);font-size:11.5px;letter-spacing:.42em}
-.hs-copy h1{font-family:var(--mi);font-weight:400;font-size:clamp(26px,2.8vw,38px);letter-spacing:.2em;line-height:1.65;margin-top:14px;text-shadow:0 0 24px rgba(0,0,0,.25)}
-.hs-copy .jp{font-family:var(--mi);font-size:14px;letter-spacing:.18em;margin-top:14px}
-.hs-copy .hint{display:flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.14em;margin-top:22px;opacity:.88}
-.hs-copy .hint::before{content:"";flex:none;width:14px;height:14px;border:1px solid #fff;border-radius:50%}
-/* 印 */
+/* 文字は真ん中に小さく */
+.hs-copy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 48px);text-align:center;text-shadow:0 0 18px rgba(0,0,0,.35)}
+.hs-copy .no{font-family:var(--en);font-weight:400;font-size:12px;letter-spacing:.46em;margin-right:-.46em;line-height:1}
+.hs-copy h1{font-family:var(--mi);font-weight:400;font-size:30px;letter-spacing:.32em;margin-right:-.32em;line-height:1.4;margin-top:30px;white-space:nowrap}
+.hs-copy .jp{font-family:var(--mi);font-size:13px;letter-spacing:.32em;margin-right:-.32em;line-height:1.6;margin-top:26px}
+.hs-cover .hint{position:absolute;left:64px;bottom:44px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;line-height:1.6;opacity:.85;text-shadow:0 0 10px rgba(0,0,0,.45)}
+.hs-cover .hint::before{content:"";flex:none;width:11px;height:11px;border:1px solid #fff;border-radius:50%}
+
 .hs-pin{position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;color:#fff;cursor:pointer;opacity:0;transition:opacity .6s .5s;z-index:2}
 .hs-slide.on .hs-pin{opacity:1}
 .hs-pin::before{content:"";position:absolute;inset:11px;border:1px solid rgba(255,255,255,.95);border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
@@ -459,29 +468,34 @@ h1,h2,h3,.intro,.state,.lhead p,.closing p,.pagehead .lead,.cp span,.say cite,.s
 .hs-pin .ring{position:absolute;inset:11px;border:1px solid rgba(255,255,255,.7);border-radius:50%;animation:hsbreathe 3.2s ease-out infinite}
 .hs-pin em{position:absolute;left:44px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--en);font-size:10.5px;letter-spacing:.24em;white-space:nowrap;text-shadow:0 0 10px rgba(0,0,0,.5);opacity:.9;transition:letter-spacing .4s}
 .hs-pin.lft em{left:auto;right:44px}
+.hs-pin.nolab em{display:none}
 .hs-pin:hover em,.hs-pin:focus-visible em{letter-spacing:.3em}
 .hs-pin:focus-visible{outline:1px solid #fff;outline-offset:2px}
 .hs-pin.loading .ring{animation:hsload .9s linear infinite;border-color:transparent;border-top-color:#fff;inset:7px}
 @keyframes hsbreathe{0%{transform:scale(1);opacity:.75}70%{transform:scale(2.1);opacity:0}100%{opacity:0}}
 @keyframes hsload{to{transform:rotate(360deg)}}
-/* 下の段：場所・前後・何枚目 */
-.hs-ctrl{position:absolute;right:64px;bottom:64px;display:flex;flex-direction:column;align-items:flex-end;gap:14px;z-index:4;transition:opacity .5s}
-.hs-place{font-size:12px;letter-spacing:.12em;text-shadow:0 0 12px rgba(0,0,0,.45);text-align:right;max-width:340px}
+
+/* 右下：場所の名前と、細い線の小さな矢印・何枚目か（進み具合の線は置かない） */
+.hs-ctrl{position:absolute;right:56px;bottom:38px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:4;transition:opacity .5s}
+.hs-place{font-size:11px;letter-spacing:.14em;line-height:1.6;text-shadow:0 0 10px rgba(0,0,0,.5);text-align:right;max-width:320px;opacity:.85}
 .hs-place span{display:inline-block;transition:opacity .5s}
-.hs-nav{display:flex;align-items:center;gap:18px}
-.hs-nav button{position:relative;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(20,18,15,.12);color:#fff;cursor:pointer;transition:background .3s,border-color .3s}
-.hs-nav button:hover{background:rgba(255,255,255,.14);border-color:#fff}
-.hs-nav button i{position:absolute;left:50%;top:50%;width:9px;height:9px;border-top:1px solid #fff;border-right:1px solid #fff;margin:-5px 0 0 -6px;transform:rotate(45deg)}
-.hs-nav .hs-prev i{transform:rotate(-135deg);margin-left:-3px}
-.hs-count{font-family:var(--en);font-size:12px;letter-spacing:.2em;min-width:72px;text-align:center}
+.hs-nav{display:flex;align-items:center;gap:2px}
+.hs-nav button{position:relative;width:32px;height:32px;padding:0;border:0;background:none;color:#fff;cursor:pointer;opacity:.6;transition:opacity .3s}
+.hs-nav button:hover,.hs-nav button:focus-visible{opacity:1}
+.hs-nav button:focus-visible{outline:1px solid rgba(255,255,255,.6);outline-offset:-4px}
+.hs-nav button i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-top:1px solid #fff;border-right:1px solid #fff;margin:-3.5px 0 0 -5px;transform:rotate(45deg)}
+.hs-nav .hs-prev i{transform:rotate(-135deg);margin-left:-2px}
+.hs-count{font-family:var(--en);font-size:10.5px;letter-spacing:.22em;min-width:58px;text-align:center;opacity:.8;line-height:1}
 .hs-count b{font-weight:400}
-.hs-count span{margin:0 8px;opacity:.6}
-.hs-bar{width:180px;height:1px;background:rgba(255,255,255,.3);overflow:hidden}
-.hs-bar i{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
-.hs-bar i.run{animation:hsbar linear forwards}
-@keyframes hsbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-/* 近づいている間 */
-.hs.is-zoom .hs-pin,.hs.is-zoom .hs-cover,.hs.is-zoom .hs-ctrl,.hs.is-zoom .hs-shade{opacity:0;pointer-events:none}
+.hs-count span{margin:0 6px;opacity:.6}
+
+/* 下へ流す合図：細い矢印を1本 */
+.hs-down{position:absolute;left:50%;bottom:20px;z-index:4;width:30px;height:48px;margin-left:-15px;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.75;transition:opacity .4s}
+.hs-down:hover{opacity:1}
+.hs-down svg{width:14px;height:42px;fill:none;stroke:currentColor;stroke-width:1;overflow:visible;animation:hsdown 2.8s var(--ease) infinite}
+@keyframes hsdown{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+
+.hs.is-zoom .hs-pin,.hs.is-zoom .hs-cover,.hs.is-zoom .hs-ctrl,.hs.is-zoom .hs-shade,.hs.is-zoom .hs-down{opacity:0;pointer-events:none}
 .hs.is-zoom .hs-pin{transition-delay:0s}
 .hs.is-zoom .hs-stage{cursor:zoom-out}
 .hs-panel{position:absolute;right:0;top:0;bottom:0;width:min(380px,38%);background:var(--bg);color:var(--ink);padding:48px 44px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translate3d(36px,0,0);visibility:hidden;transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s .7s;z-index:5}
@@ -499,30 +513,32 @@ h1,h2,h3,.intro,.state,.lhead p,.closing p,.pagehead .lead,.cp span,.say cite,.s
 .hs-back::before{content:"";display:inline-block;width:18px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}
 @media (prefers-reduced-motion:reduce){
   .hs-slide,.hs-img,.hs-panel{transition-duration:.01s !important}
-  .hs-pin .ring{animation:none}
+  .hs-pin .ring,.hs-down svg{animation:none}
 }
 @media (max-width:980px){
-  .hs-copy{left:40px}
-  .hs-ctrl{right:40px}
+  .hs-cover .hint{left:40px}
+  .hs-ctrl{right:32px}
 }
 @media (max-width:720px){
-  .hs-stage{height:calc(88svh - var(--hh));min-height:500px;max-height:none}
-  .hs-copy{left:22px;right:22px;top:26px;bottom:auto}
-  .hs-copy .no{font-size:10.5px;letter-spacing:.36em}
-  .hs-copy h1{font-size:24px;letter-spacing:.16em;margin-top:10px}
-  .hs-copy .jp{font-size:13px;margin-top:8px}
-  .hs-copy .hint{font-size:11px;margin-top:14px;letter-spacing:.08em}
-  .hs-shade{background:linear-gradient(180deg,rgba(18,16,13,.6) 0%,rgba(18,16,13,.42) 30%,rgba(18,16,13,0) 50%,rgba(18,16,13,0) 74%,rgba(18,16,13,.6) 100%)}
-  .hs.copy-swap .hs-cover{opacity:0;transition-duration:.35s}
-  .hs.copy-low .hs-copy{top:auto;bottom:112px}
-  .hs.copy-low .hs-shade{background:linear-gradient(180deg,rgba(18,16,13,.2) 0%,rgba(18,16,13,0) 22%,rgba(18,16,13,0) 40%,rgba(18,16,13,.5) 62%,rgba(18,16,13,.72) 100%)}
-  .hs-ctrl{left:22px;right:22px;bottom:24px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 14px}
-  .hs-place{order:1;flex:1 1 0;min-width:0;text-align:left;font-size:11.5px;letter-spacing:.08em;max-width:none}
-  .hs-nav{order:2;gap:10px}
-  .hs-nav button{width:40px;height:40px}
-  .hs-count{min-width:62px;font-size:11px;letter-spacing:.14em}
-  .hs-count span{margin:0 5px}
-  .hs-bar{order:3;width:100%}
+  body.home{--hh:52px}
+  body.home .gnav .logo img{height:22px}
+  .hs-stage{min-height:460px}
+  .hs-copy{top:40%;max-width:calc(100% - 32px)}
+  .hs-shade{background:radial-gradient(ellipse 62% 17% at 50% 42%,rgba(14,12,10,.40) 0%,rgba(14,12,10,0) 100%),linear-gradient(180deg,rgba(14,12,10,.14) 0%,rgba(14,12,10,.06) 30%,rgba(14,12,10,.08) 62%,rgba(14,12,10,.55) 100%)}
+  .hs-copy .no{font-size:9.5px;letter-spacing:.42em;margin-right:-.42em}
+  .hs-copy h1{font-size:15.5px;letter-spacing:.24em;margin-right:-.24em;margin-top:20px}
+  .hs-copy .jp{font-size:10.5px;letter-spacing:.22em;margin-right:-.22em;margin-top:16px}
+  .hs-cover .hint{left:50%;right:auto;bottom:auto;top:calc(40% + 60px);transform:translateX(-50%);white-space:nowrap;font-size:9.5px;letter-spacing:.1em;gap:8px;opacity:.8}
+  .hs-cover .hint::before{width:9px;height:9px}
+  .hs-ctrl{left:18px;right:10px;bottom:14px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .hs-place{flex:1 1 0;min-width:0;text-align:left;font-size:10px;letter-spacing:.08em;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hs-nav{flex:none}
+  .hs-nav button{width:26px;height:30px}
+  .hs-nav button i{width:6px;height:6px;margin-top:-3px}
+  .hs-count{min-width:46px;font-size:9.5px;letter-spacing:.16em}
+  .hs-count span{margin:0 4px}
+  .hs-down{bottom:44px;height:40px}
+  .hs-down svg{height:34px}
   .hs-pin em{font-size:10px}
   .hs-panel{left:0;right:0;top:auto;width:auto;padding:24px 22px 26px;transform:translate3d(0,40px,0);justify-content:flex-start}
   .hs-info h3{font-size:22px;margin-top:6px}

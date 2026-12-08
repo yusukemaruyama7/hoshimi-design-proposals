@@ -1,0 +1,131 @@
+/* MH audio デザイン案 C-1（ご意見を反映）：カテゴリ「その他」と、その中の8つの商品のページだけで使う見た目
+   style.css の作り（生成りの地・明朝の見出し・細い線）にそろえ、足りない部品だけをここに置く */
+
+/* 商品名：日本語の長い名前でも、右の欄に収まる大きさ */
+.oth .info h1{font-family:var(--mi);font-weight:400;font-size:30px;letter-spacing:.12em;line-height:1.5;text-transform:none}
+.oth .info h1.lat{font-family:var(--en);font-size:40px;letter-spacing:.2em;text-transform:uppercase;line-height:1.3}
+.oth .info .yomi{font-family:var(--en);letter-spacing:.16em}
+.oth .info .yomi.jp{font-family:var(--mi);letter-spacing:.14em}
+.oth .badge+.badge{margin-left:14px}
+
+/* 価格：税別を大きく、税込を添える */
+.price{margin-top:34px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0 20px}
+.price>.k{font-family:var(--go);letter-spacing:.2em}
+.price .row{margin-top:12px}
+.price .row+.row{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.price .what{display:block;font-size:12.5px;letter-spacing:.06em;line-height:1.8;color:var(--sub)}
+.price .yen{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-top:2px}
+.price .yen b{font-family:var(--en);font-weight:400;font-size:22px;letter-spacing:.06em;line-height:1.5}
+.price .yen b{word-break:normal;overflow-wrap:anywhere}
+.price .yen b.many{font-size:17px}
+.price .yen b small{font-family:var(--go);font-size:11.5px;letter-spacing:.06em;margin-left:2px}
+.price .yen span{font-size:12.5px;color:var(--sub);letter-spacing:.04em}
+.price .yen.ask b{font-family:var(--mi);font-size:17px;letter-spacing:.1em}
+.price .nt{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.8}
+.price.inbox{margin-top:28px}
+
+/* 特徴：番号つきの一覧（お問い合わせの手順と同じ作り） */
+.feats{max-width:760px;margin:0 auto}
+.feats li{font-size:14.5px;line-height:2}
+
+/* 種類ごとの商品（スピーカーケーブル2種類・カスタム品など） */
+.oitems{max-width:1105px;margin:0 auto;border-top:1px solid var(--line)}
+.oitem{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;padding:80px 0;border-bottom:1px solid var(--line)}
+.oitem.rev .oph{order:2}
+.oitem .oph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.oitem .oph .sub2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.oitem .oph .sub2 img{aspect-ratio:4/3}
+.oitem .oph figcaption{font-size:11px;color:var(--sub);margin-top:10px}
+.oitem .obd>.k{font-family:var(--en);letter-spacing:.2em}
+.oitem .obd h3{font-family:var(--mi);font-weight:400;font-size:clamp(19px,1.8vw,23px);letter-spacing:.1em;line-height:1.7;margin-top:10px}
+.oitem .obd .sb{font-size:12.5px;letter-spacing:.08em;color:var(--sub);margin-top:6px;line-height:1.8}
+.oitem .obd p{font-size:14.5px;line-height:2;margin-top:14px}
+.oitem .obd dl.spec{margin-top:28px}
+.oitem .obd .btns{justify-content:flex-start;margin-top:28px}
+.oitem .obd .mk{font-size:13px;line-height:1.9;margin-top:14px}
+
+/* 色の見本（写真と色名） */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.chips figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.chips figcaption{font-size:12px;letter-spacing:.08em;margin-top:8px;line-height:1.7}
+.chips figcaption small{display:block;font-size:11px;color:var(--sub)}
+.dots{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:22px;justify-content:center}
+.dots span{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em}
+.dots i{display:block;width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+
+/* 写真の並び（使っている様子） */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1105px;margin:0 auto}
+.pgrid img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pgrid.c2{grid-template-columns:repeat(2,1fr);max-width:960px}
+
+/* 箇条書き（収納例・使用用途例） */
+.olist{border-top:1px solid var(--line)}
+.olist li{font-size:14px;line-height:1.9;padding:11px 0;border-bottom:1px solid var(--line)}
+.olist+.tnote{text-align:left;margin-top:14px}
+.ogrp h3{font-family:var(--mi);font-weight:400;font-size:18px;letter-spacing:.1em;line-height:1.7;margin-bottom:18px}
+.ogrp h3 small{display:block;font-family:var(--go);font-size:11.5px;color:var(--sub);letter-spacing:.1em}
+.ogrp dl.spec{margin-top:0}
+.ogrp dl.spec dd{word-break:normal;overflow-wrap:anywhere}
+.ogrp .tnote{text-align:left}
+
+/* ツマミの例（小さな写真と名前） */
+.exg{max-width:1105px;margin:0 auto}
+.exg+.exg{margin-top:110px}
+.exg .eh{display:grid;grid-template-columns:1fr auto;gap:10px 30px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:16px}
+.exg .eh h3{font-family:var(--mi);font-weight:400;font-size:19px;letter-spacing:.1em;line-height:1.7}
+.exg .eh p{font-size:13px;line-height:1.9;color:var(--sub)}
+.exg .eh .pr{font-family:var(--en);font-size:18px;letter-spacing:.06em;white-space:nowrap}
+.exg .eh .pr small{font-family:var(--go);font-size:11.5px;margin-left:2px}
+.egrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:26px}
+.egrid.c3{grid-template-columns:repeat(3,1fr);max-width:66%}
+.egrid figure img{width:100%;aspect-ratio:274/298;object-fit:cover;background:var(--band)}
+.egrid figcaption{font-family:var(--en);font-size:12px;letter-spacing:.16em;text-align:center;margin-top:10px}
+.egrid figcaption.jp{font-family:var(--go);letter-spacing:.12em}
+.exg2{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1105px;margin:110px auto 0}
+.exg2 .exg+.exg{margin-top:0}
+.exg2 .one{margin-top:26px}
+.exg2 .one img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+/* ヘッドホンスタンドの3つの見どころ */
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:29px;max-width:1105px;margin:0 auto}
+.pts figure img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pts figcaption{font-family:var(--mi);font-size:15.5px;letter-spacing:.08em;line-height:1.9;text-align:center;margin-top:20px}
+
+/* 価格の一覧の表：数字は右に寄せず、読みやすく */
+.ptbl td.y{font-family:var(--en);letter-spacing:.04em;white-space:nowrap}
+.ptbl td.y.ask{font-family:var(--go);letter-spacing:.08em}
+.ptbl td.y small{font-family:var(--go);font-size:11px;color:var(--sub);margin-left:2px}
+.ptbl tbody th a{color:var(--ink);font-size:13px;letter-spacing:.06em;white-space:normal}
+
+/* ======== 中くらいの幅 ======== */
+@media (max-width:980px){
+  .oitem{gap:40px}
+  .egrid{grid-template-columns:repeat(5,1fr);gap:12px}
+  .egrid.c3{max-width:none}
+}
+/* ======== スマホ ======== */
+@media (max-width:720px){
+  .oth .info h1{font-size:24px}
+  .oth .info h1.lat{font-size:30px}
+  .oitem,.oitem.rev{grid-template-columns:1fr;gap:28px;padding:56px 0}
+  .oitem.rev .oph{order:0}
+  .pgrid,.pgrid.c2{grid-template-columns:1fr 1fr;gap:8px}
+  .egrid{grid-template-columns:repeat(3,1fr);gap:14px 10px}
+  .egrid.c3{grid-template-columns:repeat(3,1fr)}
+  .exg .eh{grid-template-columns:1fr}
+  .exg2{grid-template-columns:1fr;gap:90px;margin-top:90px}
+  .pts{grid-template-columns:1fr;gap:56px}
+  .pts figure img{aspect-ratio:4/3}
+  .price .yen b{font-size:20px}
+  /* 価格の一覧：スマホでは1商品を1かたまりに（商品名の下に税別・税込） */
+  .tblw .ptbl,.tblw .ptbl tbody,.tblw .ptbl tr{display:block;width:100%}
+  .tblw .ptbl thead{display:none}
+  .tblw .ptbl tr{border-bottom:1px solid var(--line);padding:14px 0 12px}
+  .tblw .ptbl tbody tr:first-child{border-top:1px solid var(--ink)}
+  .tblw .ptbl tbody th,.tblw .ptbl td{display:block;border:0;padding:0;min-width:0;white-space:normal}
+  .tblw .ptbl tbody th a{font-size:13px}
+  .tblw .ptbl td.y{display:inline-block;vertical-align:top;margin:8px 22px 0 0;font-size:14px;white-space:nowrap}
+  .tblw .ptbl td.y::before{content:attr(data-l);display:block;font-family:var(--go);font-size:10.5px;letter-spacing:.14em;color:var(--sub);line-height:1.6}
+  .tblw .ptbl td.y.many{display:block;white-space:normal;word-break:normal;overflow-wrap:anywhere;margin-right:0}
+  .tblw .ptbl td.y.dash{display:none}
+}
