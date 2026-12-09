@@ -1051,3 +1051,52 @@ body.gy-ch .gy-it figcaption{margin-top:9px}
   body.gy-ch .gy-flow{--gx:8px;row-gap:21px}
   body.gy-ch .gy-it figcaption{margin-top:6px}
 }
+
+/* 声の書体をサイト全体に合わせる（12/9 丸山さん「手書き風がすぎる。全体のフォントに近づけて、スタイリッシュにかっこよく」）
+   ＝手書き風（Klee One・赤茶・太字）をやめ、明朝・墨色・細い字で。名前は小さなゴシックと細い線。写真は傾けず、白いふちを外す */
+.vn,.vq p{font-family:var(--mi);font-weight:400;color:var(--ink);font-feature-settings:"palt";letter-spacing:.08em}
+.vn{font-size:16.5px;line-height:2;padding:0}
+.vn.big{font-size:21px;line-height:1.8;letter-spacing:.1em}
+.vn p,.vq p{text-indent:-.5em;padding-left:.5em}
+.vn cite{display:flex;align-items:center;gap:10px;margin-top:14px;padding:0 0 0 .5em;background:none;
+  font-family:var(--go);font-weight:300;font-size:11px;letter-spacing:.14em;line-height:1.6;color:var(--sub)}
+.vn cite::before{content:"";flex:none;width:18px;height:1px;background:var(--kaki);opacity:.7}
+.vc .vp{padding:0;background:none;transform:none;box-shadow:none}
+.vc .vp img{box-shadow:0 14px 30px -12px rgba(40,26,14,.28)}
+.vc-g{gap:24px}
+.vc .vp figcaption{font-family:var(--go);font-size:10.5px;letter-spacing:.12em;color:var(--sub);margin-top:10px}
+.g1 .vp,.g3 .vp,.g6 .vp{margin-left:0;margin-right:0}
+/* 一覧ページ（voices.html）のカードも同じ調子に */
+.vcard,.vcard.r-l,.vcard.r-r{transform:none;border-radius:0;padding:34px 30px 26px;box-shadow:0 14px 30px -16px rgba(40,26,14,.22)}
+.vq p{font-size:16px;line-height:2}
+.vq p+p{margin-top:14px}
+.vby{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.vby b{font-family:var(--mi);font-size:13.5px;letter-spacing:.1em}
+.vby span{font-size:11px;letter-spacing:.08em}
+@media (max-width:720px){
+  .voices .wrap{padding-left:22px;padding-right:22px}
+  .vn{font-size:15px;line-height:1.95;letter-spacing:.05em}
+  .vn.big{font-size:18px;line-height:1.75;letter-spacing:.08em}
+  .vn cite{margin-top:8px;font-size:10.5px}
+  .vc-g.g1 .vp,.vc-g.g3 .vp,.vc-g.g5 .vp{width:33%;margin:6px 14px 6px 0!important}
+  .vc-g.g6 .vp{width:33%;margin:6px 0 6px 14px!important}
+  .vc-g.g2 .vp,.vc-g.g4 .vp{width:66%!important;margin:22px auto!important}
+  .vc-g .vn + .vn{margin-top:22px}
+  .vq p{font-size:15.5px;letter-spacing:.06em}
+  .vcard,.vcard.r-l,.vcard.r-r{padding:28px 24px 22px}
+}
+/* 事例（トップ）：スマホは写真を左・文を右に並べて縦を詰める／パソコンも段の間を詰める（12/9 丸山さん「スクロール数を少なく」） */
+[data-sec=places] .cgrid{row-gap:64px}
+@media (max-width:720px){
+  [data-sec=places] .cgrid{gap:22px}
+  [data-sec=places] .cc{display:grid;grid-template-columns:42% minmax(0,1fr);gap:0 14px;align-items:start;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  [data-sec=places] .cc:last-child{border-bottom:0;padding-bottom:0}
+  [data-sec=places] .cc .ph{grid-row:1 / span 4}
+  [data-sec=places] .cc .ph img{aspect-ratio:1/1}
+  [data-sec=places] .cc .no{margin-top:0;font-size:10.5px}
+  [data-sec=places] .cc .nm{font-size:11px;letter-spacing:.14em}
+  [data-sec=places] .cc .jp{font-size:11px;margin-top:4px;line-height:1.6}
+  [data-sec=places] .cc .ds{font-size:12px;line-height:1.7;margin-top:6px}
+  [data-sec=places] .mt{margin-top:34px}
+}
+@media (max-width:720px){[data-sec=places] .cc{grid-template-rows:repeat(3,min-content) 1fr}}
