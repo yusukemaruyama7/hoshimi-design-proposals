@@ -1041,3 +1041,13 @@ br.sp{display:none}
 .closing .maker img{width:170px!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:contain;mix-blend-mode:multiply}
 .closing .maker{width:170px}
 @media (max-width:720px){.closing .maker,.closing .maker img{width:140px!important}}
+/* ギャラリーの章ページ：間を詰める・写真を増やす（12/9 丸山さん「間隔をちょっと狭めたい」＝写真の間と説明の下を今の約7割に） */
+body.gy-ch .gy-flow{--gx:20px;row-gap:38px}
+body.gy-ch .gy-it figcaption{margin-top:9px}
+@media (max-width:980px){
+  body.gy-ch .gy-flow{--gx:14px;row-gap:30px}
+}
+@media (max-width:720px){
+  body.gy-ch .gy-flow{--gx:8px;row-gap:21px}
+  body.gy-ch .gy-it figcaption{margin-top:6px}
+}
