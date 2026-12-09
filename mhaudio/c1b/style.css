@@ -1037,3 +1037,7 @@ br.sp{display:none}
 @keyframes mkfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.closing .maker img{animation:none}}
 @media (max-width:720px){.closing .maker{width:124px}.closing .maker img{width:124px;height:124px}}
+/* 似顔絵は枠で囲わず、生成りの紙に鉛筆で描いたように（12/9 丸山さん） */
+.closing .maker img{width:170px!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:contain;mix-blend-mode:multiply}
+.closing .maker{width:170px}
+@media (max-width:720px){.closing .maker,.closing .maker img{width:140px!important}}
