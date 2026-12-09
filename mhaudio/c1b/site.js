@@ -298,6 +298,9 @@
         var on=g.getAttribute('data-c')===st.c;
         if(on&&!g.classList.contains('on')){g.classList.remove('on');void g.getBoundingClientRect();}
         g.classList.toggle('on',on);
+        // 描き終えたら点線の指定を外す（パソコン幅で線が途中で切れて見えるのを防ぐ）
+        clearTimeout(g._dn);g.classList.remove('dn');
+        if(on)g._dn=setTimeout(function(){g.classList.add('dn')},1100);
       });
       [].forEach.call(sz.querySelectorAll('button[data-c]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-c')===st.c)});
       [].forEach.call(sz.querySelectorAll('button[data-p]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===st.p)});
