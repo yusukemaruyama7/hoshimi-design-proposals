@@ -977,3 +977,6 @@ br.sp{display:none}
   .wv-card:nth-child(2) .wv-txt{padding-top:140px}
   .wv-moji.m-wo{left:auto;right:-26px;top:-14px;font-size:165px}
 }
+/* 最初の画面と動画の間を詰める（12/9 丸山さん） */
+.mv{padding-top:56px!important}
+@media (max-width:720px){.mv{padding-top:28px!important}}
