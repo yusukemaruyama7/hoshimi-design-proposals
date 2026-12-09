@@ -1100,3 +1100,17 @@ body.gy-ch .gy-it figcaption{margin-top:9px}
   [data-sec=places] .mt{margin-top:34px}
 }
 @media (max-width:720px){[data-sec=places] .cc{grid-template-rows:repeat(3,min-content) 1fr}}
+/* ギャラリーの扉：章の見出しを押すとその章のページへ（12/9 丸山さん） */
+.gy-steps a{display:inline-flex;align-items:baseline;gap:inherit;color:inherit;border-bottom:1px solid transparent;transition:border-color .3s}
+.gy-steps a:hover{border-bottom-color:currentColor}
+.gy-steps small{margin-right:.9em}
+
+/* お客様事例を増やす（12/9・CASE 07〜11を足して全11件。一覧の写真は3列、最後の段の2件は真ん中にそろえる） */
+.cgrid.all{grid-template-columns:repeat(6,1fr)}
+.cgrid.all .cc{grid-column:span 2}
+.cgrid.all .cc:nth-child(3n+1):nth-last-child(2){grid-column:2 / span 2}
+.kv .body p a{border-bottom:1px solid currentColor}
+@media (max-width:720px){
+  .cgrid.all{grid-template-columns:1fr}
+  .cgrid.all .cc,.cgrid.all .cc:nth-child(3n+1):nth-last-child(2){grid-column:auto}
+}
