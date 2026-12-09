@@ -1117,3 +1117,10 @@ body.gy-ch .gy-it figcaption{margin-top:9px}
 /* コラムの写真：横長にして縦を詰める（12/9 丸山さん「ダサい・でかい・縦長い」） */
 [data-sec=column] .colfig img{aspect-ratio:3/2!important;height:auto!important;object-fit:cover;object-position:50% 55%}
 [data-sec=column] .colfig{align-self:center}
+/* パソコン：わ・を・んの大きな文字を少し右下へ・見出しの上の空きを詰める（12/9 丸山さん） */
+@media (min-width:721px){
+  .wv-txt{padding-top:96px!important}
+  .wv-moji{left:-78px!important;top:-205px!important;font-size:300px!important}
+  .wv-card{padding-top:56px}
+}
+@media (min-width:721px){.wv-txt{padding-top:150px!important}.wv-moji{top:-160px!important;left:-70px!important}}
