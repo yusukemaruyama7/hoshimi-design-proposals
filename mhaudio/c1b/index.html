@@ -6,7 +6,7 @@
 <meta name="description" content="MH audio は長野県富士見町の小さな工房です。CDジャケットほどのスピーカーと、手のひらに乗るアンプを一台ずつ作っています。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12091151">
+<link rel="stylesheet" href="style.css?v=12091156">
 </head>
 <body class="home">
 <header class="gnav over" id="gnav">
@@ -185,9 +185,39 @@
 
 <section class="list gx reveal" data-sec="gallery"><div class="wrap">
   <div class="lhead"><p class="en">GALLERY</p><h2>鳴っている場所から、少しずつ近づいて。</h2><p>使っていただいている空間から、製品とつくりの細部まで。</p></div>
-  <nav class="gx-nav" aria-label="ギャラリーの章"><a href="gallery/places.html"><i>01</i>PLACES</a><a href="gallery/home.html"><i>02</i>HOME</a><a href="gallery/outdoor.html"><i>03</i>OUTDOOR</a><a href="gallery/products.html"><i>04</i>PRODUCTS</a><a href="gallery/details.html"><i>05</i>DETAILS</a><a href="gallery/movie.html"><i>06</i>MOVIE</a></nav>
+  <nav class="gx-nav" aria-label="ギャラリーの章" role="tablist"><a href="gallery/index.html" data-ch="all" class="on" role="tab" aria-selected="true"><i>00</i>ALL</a><a href="gallery/places.html" data-ch="places" role="tab"><i>01</i>PLACES</a><a href="gallery/home.html" data-ch="home" role="tab"><i>02</i>HOME</a><a href="gallery/outdoor.html" data-ch="outdoor" role="tab"><i>03</i>OUTDOOR</a><a href="gallery/products.html" data-ch="products" role="tab"><i>04</i>PRODUCTS</a><a href="gallery/details.html" data-ch="details" role="tab"><i>05</i>DETAILS</a><a href="gallery/movie.html" data-ch="movie" role="tab"><i>06</i>MOVIE</a></nav>
   <div class="gx-grid"><a class="b1" href="gallery/places.html"><img src="../img/gal/gv_120.jpg" alt="障子の灯りがある窓辺のカウンター" loading="lazy"><span>PLACES</span></a><a href="gallery/places.html"><img src="../img/gal/gv_19.jpg" alt="植物が並ぶお店" loading="lazy"><span>PLACES</span></a><a href="gallery/places.html"><img src="../img/gal/gv_105.jpg" alt="建築中の木の家／WAON" loading="lazy" style="object-position:30% 50%"><span>PLACES</span></a><a class="t1" href="gallery/places.html"><img src="../img/gal/gv_78.jpg" alt="録音スタジオ／WAON" loading="lazy" style="object-position:58% 50%"><span>PLACES</span></a><a href="gallery/home.html"><img src="../img/gal/gv_117.jpg" alt="棚の上のWAON" loading="lazy" style="object-position:8% 50%"><span>HOME</span></a><a href="gallery/home.html"><img src="../img/gal/gv_102.jpg" alt="台所の窓辺のWAON" loading="lazy" style="object-position:72% 50%"><span>HOME</span></a><a href="gallery/home.html"><img src="../img/gal/gv_113.jpg" alt="机の上のWAON・UA-1" loading="lazy" style="object-position:96% 50%"><span>HOME</span></a><a href="gallery/products.html"><img src="../img/gal/gv_55.jpg" alt="WAON・UA-1" loading="lazy"><span>PRODUCTS</span></a><a class="t2" href="gallery/outdoor.html"><img src="../img/gal/gv_42.jpg" alt="車の横の三脚／WAON" loading="lazy" style="object-position:14% 50%"><span>OUTDOOR</span></a><a href="gallery/outdoor.html"><img src="../img/gal/gv_9.jpg" alt="山の見える草原" loading="lazy" style="object-position:45% 50%"><span>OUTDOOR</span></a><a href="gallery/outdoor.html"><img src="../img/gal/gv_44.jpg" alt="岩の上のWAON・UA-1" loading="lazy" style="object-position:45% 50%"><span>OUTDOOR</span></a><a href="gallery/outdoor.html"><img src="../img/gal/gv_112.jpg" alt="車の荷室のWAON・UA-1" loading="lazy" style="object-position:35% 50%"><span>OUTDOOR</span></a><a href="gallery/products.html"><img src="../img/gal/gv_100.jpg" alt="HA-1・HA-11" loading="lazy"><span>PRODUCTS</span></a><a href="gallery/details.html"><img src="../img/gal/gv_116.jpg" alt="つまみとHA-1" loading="lazy"><span>DETAILS</span></a><a class="b2" href="gallery/outdoor.html"><img src="../img/gal/gv_71.jpg" alt="キャンプ場の焚き火とWAON" loading="lazy"><span>OUTDOOR</span></a><a href="gallery/details.html"><img src="../img/gal/gv_126.jpg" alt="真空管とUA-1" loading="lazy"><span>DETAILS</span></a><a class="pc" href="gallery/details.html"><img src="../img/gal/gv_74.jpg" alt="WAONの木の面" loading="lazy"><span>DETAILS</span></a></div>
   <p class="mt c"><a class="arrow" href="gallery/index.html">ギャラリーを見る</a></p>
+  <script>
+  (function(){
+    var G='../img/gal/gv_',D={
+      places:{n:'PLACES',j:'使われている場所',p:[19,120,99,54,105,61,78,23,29]},
+      home:{n:'HOME',j:'暮らしの中で',p:[117,113,6,82,39,40,119,4,102]},
+      outdoor:{n:'OUTDOOR',j:'外で',p:[9,122,110,42,71,24,48,3,44,16,97,112]},
+      products:{n:'PRODUCTS',j:'製品',p:[80,88,13,14,64,124,68,91,73,114,84,93]},
+      details:{n:'DETAILS',j:'つくりと細部',p:[74,116,107,22,115,70,67,72,79,121,104,51]},
+      movie:{n:'MOVIE',j:'動画',y:['g-LNlxwdQWY','wv1I39gVn5A','1fO_n_VQQDE']}
+    };
+    var sec=document.currentScript.closest('section'),grid=sec.querySelector('.gx-grid'),nav=sec.querySelector('.gx-nav'),first=grid.innerHTML,busy=false;
+    function fit(N,m){for(var n=N;n>0;n--){if((3+n)%m===0)return n}return N}
+    function build(ch){
+      if(ch==='all')return first;
+      var d=D[ch],h='gallery/'+ch+'.html',out='';
+      if(d.y){d.y.forEach(function(id){out+='<a class="mvt" href="'+h+'"><img src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" alt="'+d.j+'" loading="lazy"><span>'+d.n+'</span></a>'});return out}
+      var nm=fit(d.p.length,3),nd=fit(d.p.length,5),n=Math.max(nm,nd);
+      d.p.slice(0,n).forEach(function(no,i){
+        var c=i===0?'b1':'';if(i>=nd)c+=' sponly';if(i>=nm)c+=' pconly';
+        out+='<a class="'+c+'" href="'+h+'"><img src="'+G+no+'.jpg" alt="'+d.j+'の写真" loading="lazy"><span>'+d.n+'</span></a>'});
+      return out}
+    [].forEach.call(nav.querySelectorAll('a'),function(a){a.addEventListener('click',function(e){
+      e.preventDefault();if(busy||a.classList.contains('on'))return;busy=true;
+      [].forEach.call(nav.querySelectorAll('a'),function(x){x.classList.toggle('on',x===a);x.setAttribute('aria-selected',x===a)});
+      grid.classList.add('fade');
+      setTimeout(function(){grid.innerHTML=build(a.dataset.ch);grid.classList.toggle('chap',a.dataset.ch!=='all');grid.classList.toggle('mv3',a.dataset.ch==='movie');
+        requestAnimationFrame(function(){grid.classList.remove('fade');busy=false})},380);
+    })});
+  })();
+  </script>
 </div></section>
 
 <section class="kv reveal" data-sec="column"><div class="wrap two rev">
@@ -220,6 +250,6 @@
     <div class="cp"><span>© MH AUDIO</span><span>デザイン提案（株式会社hoshimi）／実際のサイトではありません</span></div>
   </div>
 </footer>
-<script src="site.js?v=12091151"></script>
+<script src="site.js?v=12091156"></script>
 </body>
 </html>

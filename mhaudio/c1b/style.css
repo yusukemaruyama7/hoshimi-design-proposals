@@ -988,3 +988,44 @@ br.sp{display:none}
   .wv-moji.m-wo{left:auto;right:-20px;top:-150px;font-size:170px}
 }
 @media (max-width:720px){.wv-card:nth-child(2) .wv-txt{padding-top:78px}}
+/* 動画の節：文字を真ん中そろえ・動画との間を少し開ける・ワオンの写真を小さくさりげなく（12/9 丸山さん） */
+.mv .mvtx{margin:56px auto 0;text-align:center}
+.thisis{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.ti-fig{max-width:420px;justify-self:center}
+@media (max-width:720px){
+  .mv .mvtx{margin-top:40px}
+  .mv .mvtx p.note{margin-top:14px}
+  .thisis{margin-top:52px;padding-top:48px;gap:26px}
+  .ti-fig{width:62%;max-width:250px;margin:0 auto!important}
+  .ti-tx p:not(.en){text-align:center}
+}
+/* ギャラリー：章の名前を押すと、下の写真がその章にふわっと切り替わる（写真を押すとその章のページへ）（12/9 丸山さん） */
+.gx-grid{transition:opacity .38s ease}
+.gx-grid.fade{opacity:0}
+.gx-nav a.on{border-color:var(--ink)}
+.gx-nav a{cursor:pointer}
+.gx-grid.chap .b1{grid-column:1/3;grid-row:1/3}
+.gx-grid.chap .t1,.gx-grid.chap .t2,.gx-grid.chap .b2{grid-column:auto;grid-row:auto}
+.gx-grid .sponly{display:none}
+.gx-grid.chap a span{opacity:0}
+.gx-grid.chap .b1 span{opacity:1}
+.gx-grid .mvt img{object-fit:cover}
+.gx-grid.chap .mvt{grid-column:span 1}
+.gx-grid.chap .mvt.b1{grid-column:1/3;grid-row:1/3}
+@media (max-width:720px){
+  .gx-grid .sponly{display:block}
+  .gx-grid .pconly{display:none}
+}
+@media (max-width:720px){.wv-card:nth-child(1) .wv-txt{padding-top:34px}}
+.gx-grid.mv3{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto}
+.gx-grid.mv3 a{aspect-ratio:16/9}
+.gx-grid.mv3 a span{opacity:1}
+@media (max-width:720px){.gx-grid.mv3{grid-template-columns:1fr}}
+/* お客様の声（スマホ）：声が2つのまとまりは写真を2つの声の真ん中に・まとまりの間を少し開ける（12/9 丸山さん） */
+@media (max-width:720px){
+  .vc,.vc-col{gap:64px!important}
+  .vc-g.g2 .vp,.vc-g.g4 .vp{float:none!important;display:block;width:62%!important;margin:22px auto 22px!important}
+  .vc-g.g2 .vn + .vn,.vc-g.g4 .vn + .vn{margin-top:0}
+  .vc-g .vn + .vp + .vn{margin-top:0}
+}
+@media (max-width:720px){.thisis{grid-template-columns:1fr!important}.ti-fig{justify-self:center}}
