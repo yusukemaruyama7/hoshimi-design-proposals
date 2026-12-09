@@ -31,93 +31,68 @@
   [data-sec=places] .c3232 .cc .ds{font-size:13px;line-height:1.8;margin-top:6px}
 }
 
-/* ===== 最初の画面のすぐ下：3つの場面（12/9 夕方の作り直し・手本＝Vipp Salaca River のページ）
-   暗い地は場面の部分（.scn）だけ。下の「これが、WAON です。」（.thisis）は今までどおり明るい地のまま。 */
+/* ===== 最初の画面のすぐ下：場面「夜も、朝も、昼も。」（12/9 夜・設計書 DESIGN_場面_1209夜.md のとおり）
+   暗いのは夜の映像の帯だけ。上と下は .thisis と同じ明るい地。 */
 [data-sec=movie]{padding-top:0!important}
-.scn{--sd:#1B1C1D;--st:#EDE8DE;--ss:#A8A298;position:relative;width:100vw;margin-left:calc(50% - 50vw);background:var(--sd);color:var(--st);padding:0 0 96px}
-.scn .nw{display:inline-block}
-.scn figure{margin:0}
-.scn img,.scn video{display:block;width:100%;height:100%;object-fit:cover}
-.scn .en{font-family:var(--en);font-size:11px;letter-spacing:.32em;color:var(--ss)}
-.scn .en i{font-style:normal;margin:0 .6em;opacity:.55}
-.scn .ph{overflow:hidden;width:100%;height:100%}
-.scn figcaption:not(.scn-cap){font-size:11px;letter-spacing:.1em;color:#9A948A;margin-top:12px;line-height:1.6}
-.scn figcaption a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(154,148,138,.4);padding-bottom:1px}
-/* 導入 */
-.scn-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:40px;max-width:1312px;margin:0 auto;padding:128px 64px 56px}
-.scn-intro h2{font-family:var(--mi);font-weight:400;font-size:40px;line-height:1.55;letter-spacing:.1em;margin-top:22px;color:#F4EFE6}
-.scn-intro .si-r{font-family:var(--mi);font-size:15px;line-height:2.1;letter-spacing:.12em;color:var(--ss);justify-self:end;padding-bottom:10px}
-/* 1段目：端から端までの映像 */
-.scn-film{position:relative;height:90vh;min-height:560px;max-height:1000px;overflow:hidden;background:#111}
-.scn-film::after,.sl-full::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(10,9,8,.74),rgba(10,9,8,0));pointer-events:none}
-/* 写真の上と横の文字 */
-.scn-cap h3{font-family:var(--mi);font-weight:400;font-size:34px;line-height:1.55;letter-spacing:.1em;margin-top:12px;color:#F6F1E8}
-.scn-cap p:not(.en){font-size:14px;line-height:2;letter-spacing:.06em;margin-top:12px;color:#D9D3C8}
-.scn-cap.on{position:absolute;z-index:2;left:64px;bottom:56px;max-width:560px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
-.scn-cap.on .en{color:#CFC8BC}
-/* 2段目：大きな写真（左の端まで）と、白黒の小さな写真（右の端まで）を高さをずらして */
-.scn-duo{display:grid;grid-template-columns:57fr 7fr 36fr;align-items:center;margin-top:120px}
-.sd-big{grid-column:1;aspect-ratio:6/5;overflow:hidden}
-.sd-big img{object-position:46% 50%}
-.sd-side{grid-column:3;display:flex;flex-direction:column;align-items:flex-end}
-.sd-side .scn-cap{align-self:stretch;padding:6px 64px 0 0;max-width:460px}
-.scn .sd-small{margin-top:96px;width:min(36vw,560px)}
-.sd-small .ph{aspect-ratio:4/5}
-.sd-small img{object-position:88% 50%}
-.sd-small figcaption{padding-left:2px}
-/* 文字だけの段 */
-.scn-say{font-family:var(--mi);font-weight:400;font-size:clamp(24px,3vw,40px);line-height:1.8;letter-spacing:.14em;text-align:center;color:#F1ECE2;padding:160px 20px}
-/* 3段目：左右に2枚ずらし → 全幅の1枚に言葉 */
-.sl-pair{display:grid;grid-template-columns:44fr 16fr 40fr;align-items:start}
-.sl-a{grid-column:1}
-.sl-a .ph{aspect-ratio:4/5}
-.sl-a img{object-position:62% 55%}
-.scn .sl-b{grid-column:3;margin-top:18vh}
-.sl-b .ph{aspect-ratio:4/5}
-.sl-b img{object-position:78% 40%}
-.sl-b figcaption{padding-right:64px;text-align:right}
-.sl-a figcaption{padding-left:64px}
-.scn .sl-full{position:relative;height:88vh;min-height:540px;max-height:1000px;overflow:hidden;margin-top:120px}
-.sl-full img{object-position:50% 58%}
-.scn-note{max-width:1312px;margin:40px auto 0;padding:0 64px;font-size:11px;letter-spacing:.08em;color:#8F897F}
-/* 階調の帯は外した（12/9 2回目の点検）＝暗い地から明るい地へまっすぐ切り替える */
-.scn-fade{display:none;height:0}
-/* 落ち着いた動き：写真が見えてきたら、ゆっくり寄りが戻る（隠しはしない） */
-.scn .scn-img{transform:scale(1.07);transition:transform 2.8s cubic-bezier(.2,.6,.2,1)}
-.scn .scn-img.is-in{transform:none}
-/* 暗い場面の節が画面にある間は、右下のお問い合わせの札を隠す（このページだけ） */
+.day{--paper:#F7F4ED;width:100vw;margin-left:calc(50% - 50vw);background:var(--paper);color:#26221E;padding-bottom:40px}
+.day .nw{display:inline-block}
+.day figure{margin:0}
+.day img,.day video{display:block;width:100%;height:100%;object-fit:cover}
+.day .en{font-family:var(--en);font-size:11px;letter-spacing:.32em;color:#7A7268}
+.day h2,.day h3{font-family:var(--mi);font-weight:400;letter-spacing:.12em;line-height:1.6}
+
+.day-intro{text-align:center;padding:112px 24px 56px}
+.day-intro h2{font-size:34px;letter-spacing:.14em;margin-top:20px}
+
+.day-night{position:relative;height:82vh;min-height:560px;max-height:900px;overflow:hidden;background:#141313}
+.day-night::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(to top,rgba(12,11,10,.78),rgba(12,11,10,0));pointer-events:none}
+.day-night .cap{position:absolute;z-index:2;left:64px;bottom:56px;max-width:520px;color:#F3EEE5}
+.day-night .cap .en{color:#BDB5A8}
+.day-night .cap h3{font-size:36px;margin-top:12px}
+.day-night .cap p:not(.en){font-size:14px;line-height:2;margin-top:12px;color:#D9D2C6}
+
+.day-row{display:grid;margin-top:120px;align-items:stretch}
+.day-row.is-left{grid-template-columns:58vw 1fr}
+.day-row.is-right{grid-template-columns:1fr 60vw}
+.day-row.is-left .big{aspect-ratio:16/9}
+.day-row.is-right .big{aspect-ratio:3/2}
+.day-row .big{align-self:start;width:100%;min-width:0}
+.day-row .side{display:flex;flex-direction:column}
+.day-row.is-left .side{justify-content:space-between;padding:42px 64px 0 6vw}
+.day .day-row.is-left .small{width:17vw;aspect-ratio:4/5}
+.day-row.is-right .side{padding:72px 6vw 0 64px}
+.day .day-row.is-right .small{width:20vw;aspect-ratio:4/5;margin-bottom:32px}
+.day-row .cap h3{font-size:30px;margin-top:12px}
+.day-row .cap p:not(.en){font-size:14px;line-height:2;margin-top:10px;color:#7A7268}
+.day-note{margin:32px 0 0 64px;font-size:11px;letter-spacing:.08em;color:#9A9288}
+
+/* 夜の暗い帯が画面にある間は、右下のお問い合わせの札を隠す（このページだけ） */
 body.scn-in .fab{opacity:0!important;visibility:hidden!important;pointer-events:none!important;animation:none!important}
-@media (prefers-reduced-motion:reduce){.scn .scn-img{transform:none;transition:none}}
+
 @media (max-width:980px){
-  .scn-intro{padding:104px 40px 56px}
-  .scn-cap.on{left:40px;bottom:40px}
-  .sd-side .scn-cap{padding-right:40px}
-  .sl-b figcaption{padding-right:40px}
-  .sl-a figcaption{padding-left:40px}
-  .scn-note{padding:0 40px}
+  .day-night .cap{left:40px}
+  .day-row.is-left .side{padding-right:40px}
+  .day-row.is-right .side{padding-left:40px}
+  .day-row .cap h3{font-size:28px}
+  .day-note{margin-left:40px}
 }
 @media (max-width:720px){
-  .scn-intro{grid-template-columns:1fr;gap:18px;padding:72px 20px 56px}
-  .scn-intro h2{font-size:27px;margin-top:16px}
-  .scn-intro .si-r{justify-self:start;font-size:14px;padding-bottom:0}
-  .scn-film{height:auto;min-height:0;max-height:none;aspect-ratio:4/5}
-  .scn-film::after,.sl-full::after{height:60%}
-  .scn-cap h3{font-size:23px}
-  .scn-cap p:not(.en){font-size:13.5px;line-height:1.95}
-  .scn-cap.on{left:20px;right:20px;bottom:26px;max-width:none}
-  .scn-duo{display:block;margin-top:64px}
-  .sd-big{aspect-ratio:4/3;width:100%}
-  .sd-side{display:block}
-  .sd-side .scn-cap{padding:26px 20px 0;max-width:none}
-  .scn .sd-small{width:min(64vw,560px);margin:36px 0 0 auto}
-  .sd-small figcaption{padding-left:0}
-  .scn-say{padding:120px 20px}
-  .sl-pair{grid-template-columns:52fr 8fr 40fr}
-  .scn .sl-b{margin-top:96px}
-  .scn .sl-b{position:relative}
-  .sl-b figcaption{position:absolute;right:20px;top:100%;white-space:nowrap;padding-right:0}
-  .sl-pair{padding-bottom:28px}
-  .sl-a figcaption{padding-left:20px;white-space:nowrap}
-  .scn .sl-full{height:auto;min-height:0;max-height:none;aspect-ratio:4/5;margin-top:64px}
-  .scn-note{padding:0 20px;margin-top:28px}
+  .day{padding-bottom:24px}
+  .day-intro{padding:72px 20px 36px}
+  .day-intro h2{font-size:25px}
+  .day-night{height:auto;min-height:0;max-height:none;aspect-ratio:4/5}
+  .day-night::after{height:60%}
+  .day-night .cap{left:20px;right:20px;bottom:24px;max-width:none}
+  .day-night .cap h3{font-size:24px}
+  .day-night .cap p:not(.en){font-size:13.5px}
+  .day-row,.day-row.is-left,.day-row.is-right{display:block;margin-top:48px}
+  .day-row .big{width:100vw;aspect-ratio:4/3!important}
+  .day-row.is-right .big img{object-position:42% 55%}
+  .day .day-row .small{display:none}
+  .day-row .side,.day-row.is-left .side,.day-row.is-right .side{padding:24px 20px 0}
+  .day-row.is-right{display:flex;flex-direction:column-reverse}
+  .day-row .cap h3{font-size:22px}
+  .day-row .cap p:not(.en){font-size:13.5px}
+  .day-note{margin:24px 20px 0}
 }
+@media (prefers-reduced-motion:reduce){.day-night video{display:none}.day-night{background:#141313 url(../img/scn2/night_pc.jpg) center/cover}}
