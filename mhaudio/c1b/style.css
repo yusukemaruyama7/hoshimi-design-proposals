@@ -980,3 +980,11 @@ br.sp{display:none}
 /* 最初の画面と動画の間を詰める（12/9 丸山さん） */
 .mv{padding-top:56px!important}
 @media (max-width:720px){.mv{padding-top:28px!important}}
+/* 「を」の枠を「わ」の枠と同じ詰まり方に（12/9 丸山さん） */
+@media (max-width:720px){
+  .wv-fig.two-ph{margin-bottom:0!important}
+  .wv-fig.two-ph figcaption{position:absolute;left:0;top:calc(100% + 36px);margin:0!important;padding:0!important;width:36%;text-align:left!important;line-height:1.5}
+  .wv-card:nth-child(2) .wv-txt{padding-top:120px}
+  .wv-moji.m-wo{left:auto;right:-20px;top:-150px;font-size:170px}
+}
+@media (max-width:720px){.wv-card:nth-child(2) .wv-txt{padding-top:78px}}
