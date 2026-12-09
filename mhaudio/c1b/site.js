@@ -396,3 +396,15 @@
   [].forEach.call(els,function(e){io.observe(e)});
   setTimeout(function(){[].forEach.call(els,function(e){e.classList.add('in')})},2500);
 })();
+
+// わ・を・ん の大きな文字を、下へ進むほど少しずつ動かす（文字ごとに速さを変える）
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var ms=[].slice.call(document.querySelectorAll('.wv-moji'));if(!ms.length)return;
+  var sp=[0.22,-0.16,0.26],tk=false;
+  function run(){tk=false;var vh=innerHeight;ms.forEach(function(m,i){var r=m.parentNode.getBoundingClientRect();
+    var d=(r.top+r.height/2)-vh/2;var k=sp[i%3];var lim=innerWidth<=720?28:44;var y=Math.max(-lim,Math.min(lim,d*k*0.35));
+    m.style.setProperty('--py',y.toFixed(1)+'px');m.style.setProperty('--pr',(y*0.12).toFixed(2)+'deg')})}
+  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});
+  addEventListener('resize',run);run();
+})();

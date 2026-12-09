@@ -798,3 +798,80 @@ br.sp{display:none}
   .mv .mvtx{margin-top:28px}
 }
 .mv .mvtx p{border:0!important;padding-bottom:0!important}
+
+/* ---------- わ・を・ん の大きな文字：枠からはみ出して浮かぶ（12/9 丸山さん「もうちょっと大きく、はみ出てかぶってもいい」「ふわふわ浮いている／ふわーっと浮かび上がる／下にスライドすると動きがある」） ---------- */
+.wv-txt{padding-top:130px}
+.wv-moji{position:absolute;z-index:4;left:-150px;top:-300px;margin:0!important;font-size:340px;line-height:1;pointer-events:none;
+  transform:translate3d(0,var(--py,0px),0) rotate(var(--pr,0deg));will-change:transform}
+.wv-mj{display:inline-block;filter:drop-shadow(0 20px 26px rgba(55,28,10,.30));
+  opacity:0;transform:translateY(90px) scale(.6) rotate(-10deg);transition:opacity 1s ease,transform 1.5s cubic-bezier(.18,1.35,.4,1)}
+.m-wa .wv-mj{color:#F2B46B}
+.m-wo .wv-mj{color:#EE9C7E}
+.m-n  .wv-mj{color:#F5CF6E}
+.wv-card.in .wv-mj{opacity:1;transform:none;animation:wvfloat 6.5s ease-in-out 1.6s infinite}
+.m-wo .wv-mj{animation-duration:7.3s!important}
+.m-n .wv-mj{animation-duration:5.8s!important}
+@keyframes wvfloat{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(4px,-18px) rotate(3deg)}65%{transform:translate(-3px,-8px) rotate(-2deg)}}
+@media (max-width:720px){
+  .wv-txt{padding-top:70px}
+  .wv-moji{font-size:200px;left:-34px;top:-190px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wv-mj{opacity:1;transform:none;transition:none}
+  .wv-card.in .wv-mj{animation:none}
+  .wv-moji{transform:none}
+}
+
+/* ---------- お客様の声を縦に詰める（12/9 丸山さん「赤箱を参考に、スクロール数少なく、縦にギュッと」） ---------- */
+.voices{margin-top:150px;padding:100px 0 110px}
+.vc-col{gap:56px}
+.vc-col.c2{padding-top:60px}
+.vc-g{gap:18px}
+.vmore{margin-top:64px}
+@media (max-width:720px){
+  .voices{margin-top:90px;padding:64px 0 72px}
+  .voices .lhead{margin-bottom:34px}
+  .voices .lhead .en.big{font-size:26px}
+  .voices .lhead h2{font-size:20px;margin-top:10px}
+  .voices .lhead p:not(.en){font-size:12.5px;line-height:1.8;margin-top:10px}
+  .vc{gap:30px}
+  .vc-col{gap:30px}
+  /* 写真と声を左右に組む（写真は左右交互・少し傾けて、声に少しかかる） */
+  .vc-g{display:grid;grid-template-columns:44% minmax(0,1fr);gap:10px 14px;align-items:center}
+  .vc-g .vp{grid-column:1;grid-row:1 / span 3;width:auto;margin:0!important;padding:6px 6px 7px;z-index:1}
+  .vc-g .vp figcaption{display:none}
+  .vc-g .vn{grid-column:2;padding:0}
+  .vc-g.g2 .vp,.vc-g.g4 .vp,.vc-g.g6 .vp{grid-column:2}
+  .vc-g.g2,.vc-g.g4,.vc-g.g6{grid-template-columns:minmax(0,1fr) 44%}
+  .vc-g.g2 .vn,.vc-g.g4 .vn,.vc-g.g6 .vn{grid-column:1}
+  .vc-g.g1 .vp{margin-right:-8px!important}
+  .vc-g.g2 .vp,.vc-g.g6 .vp{margin-left:-8px!important}
+  .vn{font-size:16px;line-height:1.7}
+  .vn.big{font-size:18px;line-height:1.6}
+  .vn cite{font-size:11px;margin-top:6px}
+  .vmore{margin-top:44px}
+}
+@media (max-width:720px){
+  .vc-col.c2,.vc-col.c3{padding-top:0!important}
+  .vn p{word-break:normal!important;overflow-wrap:anywhere;line-break:strict}
+}
+
+/* ---------- わ・を・ん の節の頭＝コンセプトの見出しを大きく真ん中に（12/9 丸山さん） ---------- */
+.wv-head{text-align:center!important;margin-left:auto;margin-right:auto}
+.wv-kick{font-family:var(--mi);font-weight:400;color:#FBF6EE;letter-spacing:0;line-height:1}
+.wv-k1{display:block;font-family:var(--en);font-size:12px;letter-spacing:.42em;margin-right:-.42em;color:#E7D2BE}
+.wv-k1::after{content:"";display:block;width:1px;height:38px;background:rgba(251,246,238,.5);margin:20px auto 24px}
+.wv-k2{display:block;font-family:var(--mi);font-size:20px;letter-spacing:.3em;margin-right:-.3em;color:#F3DCC2}
+.wv-k3{display:block;font-family:var(--mi);font-weight:500;font-size:112px;letter-spacing:.06em;margin:18px -.06em 0 0;line-height:1.15}
+.wv-k3 i{font-style:normal;font-size:.45em;vertical-align:.45em;margin:0 .12em;color:#E7D2BE}
+.wv-head h2{font-size:26px!important;margin-top:30px!important;letter-spacing:.2em}
+.wv-lead,.wv-note{margin-left:auto!important;margin-right:auto!important}
+@media (max-width:720px){
+  .wv-k1{font-size:11px}
+  .wv-k1::after{height:28px;margin:14px auto 18px}
+  .wv-k2{font-size:16px}
+  .wv-k3{font-size:64px;margin-top:12px}
+  .wv-head h2{font-size:19px!important;margin-top:22px!important;letter-spacing:.14em}
+  .wv-lead{font-size:13.5px}
+  .wv-note{font-size:12px}
+}
