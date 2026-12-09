@@ -1,0 +1,93 @@
+/* 12/9 打ち合わせの直し：お客様の声（トップの一言・手紙のページ）と大きさ比べ */
+@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap');
+
+/* ---------- トップ：印象的な一言 ---------- */
+.voices.vx{position:relative;overflow:hidden;background:#EFE5D4}
+.vx-bgph{position:absolute;inset:0;z-index:0;pointer-events:none}
+.vx-bgph img{width:100%;height:100%;object-fit:cover;filter:sepia(.3) saturate(.75) blur(1px);opacity:.5}
+.vx-bgph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(242,232,217,.5),rgba(242,232,217,.74) 30%,rgba(242,232,217,.78) 75%,rgba(242,232,217,.5))}
+.voices.vx>.wrap{position:relative;z-index:1}
+.vx-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px;align-items:stretch;max-width:1120px;margin:0 auto}
+.vx-n{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 24px 22px;background:#FFFCF6;
+  background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(138,90,59,.10) 31px 32px);
+  box-shadow:0 10px 24px rgba(60,38,20,.12),0 1px 0 rgba(60,38,20,.06);border-radius:3px;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.vx-n::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:20px;margin-left:-37px;background:rgba(214,196,160,.62);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.vx-n:nth-child(4n+1){transform:rotate(-.6deg)}
+.vx-n:nth-child(4n+2){transform:rotate(.5deg)}
+.vx-n:nth-child(4n+3){transform:rotate(-.4deg)}
+.vx-n:nth-child(4n){transform:rotate(.6deg)}
+.vx-n:hover,.vx-n:focus-visible{transform:rotate(0) translateY(-6px);box-shadow:0 18px 34px rgba(60,38,20,.18)}
+.vx-q{font-family:var(--mi);font-size:16.5px;line-height:2;letter-spacing:.04em;color:#2A1F17;word-break:normal;overflow-wrap:anywhere;line-break:strict}
+.vx-by{font-family:"Klee One",var(--mi);font-weight:600;font-size:14px;line-height:1.6;color:var(--ink-k,#9A4528);text-align:right}
+.vx-go{align-self:flex-end;margin-top:auto;font-size:11.5px;letter-spacing:.14em;color:#6B5D50;border-bottom:1px solid rgba(107,93,80,.5);padding-bottom:2px;white-space:nowrap}
+.vx-go::after{content:" →"}
+.vx-shop{background-color:#F7F1E5}
+.voices.vx .vmore{position:relative;z-index:1;margin-top:64px}
+@media (max-width:980px){.vx-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}
+  .vx-n:nth-child(n){transform:rotate(-.5deg)}.vx-n:nth-child(2n){transform:rotate(.5deg)}}
+@media (max-width:720px){
+  .vx-board{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:16px 4px 34px;margin:0 calc(var(--g)*-1);padding-left:var(--g);padding-right:var(--g);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .vx-board::-webkit-scrollbar{display:none}
+  .vx-n{flex:0 0 78%;scroll-snap-align:center;padding:28px 20px 20px}
+  .vx-n:nth-child(n){transform:rotate(-.4deg)}.vx-n:nth-child(2n){transform:rotate(.4deg)}
+  .vx-q{font-size:16px}
+  .voices.vx .vmore{margin-top:30px}
+}
+
+/* ---------- 手紙のページ ---------- */
+.ltpage .lthead .lead{max-width:640px;margin-left:auto;margin-right:auto}
+.lt-note{margin-top:14px;font-size:12.5px;color:#6B5D50;text-align:center}
+.lt-idx{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;max-width:860px;margin:34px auto 0}
+.lt-idx a{font-family:"Klee One",var(--mi);font-size:13.5px;line-height:1.5;padding:5px 12px;border:1px solid rgba(138,90,59,.32);border-radius:30px;background:rgba(255,252,246,.7);white-space:nowrap;transition:background .3s}
+.lt-idx a:hover{background:#FFFCF6}
+.lt-list{padding-top:70px}
+.lt-wrap{max-width:1200px;margin:0 auto;padding:0 var(--g)}
+.lt-list .vh{margin:40px 0 46px}
+.lt{position:relative;display:flex;justify-content:center;padding:92px 0 96px;margin:0 0 26px;scroll-margin-top:90px;border-radius:6px;overflow:hidden;isolation:isolate}
+.lt-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:sepia(.4) saturate(.65) blur(2px);opacity:.34;transform:scale(1.04)}
+.lt::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 50%,rgba(242,232,217,.55) 0,rgba(242,232,217,.82) 60%,rgba(242,232,217,.92) 100%)}
+.lt-env{position:absolute;left:50%;bottom:44px;width:min(760px,92%);height:150px;transform:translateX(-50%);z-index:0;
+  background:linear-gradient(160deg,#E6D3B3,#D9C29C);border-radius:4px;box-shadow:0 14px 28px rgba(60,38,20,.16)}
+.lt-env::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(120,84,50,.16) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.6%,rgba(120,84,50,.16) 50%,transparent 50.6%)}
+.lt-paper{position:relative;z-index:1;width:min(680px,100%);padding:52px 56px 40px;background:#FFFCF6;
+  box-shadow:0 16px 36px rgba(60,38,20,.14),0 1px 0 rgba(60,38,20,.05);border-radius:2px;
+  transform:translateY(46px) rotate(-.4deg);opacity:0;transition:transform 1s var(--ease),opacity .9s var(--ease)}
+.lt:nth-of-type(2n) .lt-paper{transform:translateY(46px) rotate(.4deg)}
+.lt.in .lt-paper{opacity:1;transform:translateY(0) rotate(-.4deg)}
+.lt.in:nth-of-type(2n) .lt-paper{transform:translateY(0) rotate(.4deg)}
+.lt-no{font-size:11px;letter-spacing:.18em;color:#8A7A68}
+.lt-no .en{letter-spacing:.24em;margin-right:6px}
+.lt-from{margin-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.lt-name{font-family:"Klee One",var(--mi);font-weight:600;font-size:25px;line-height:1.4;color:var(--ink-k,#9A4528)}
+.lt-role{font-family:"Klee One",var(--mi);font-size:15px;color:#6B5D50}
+.lt-items{margin-top:6px;font-size:12.5px;line-height:1.8;color:#6B5D50}
+.lt-body{margin-top:26px;font-family:var(--mi);font-size:16px;line-height:36px;letter-spacing:.04em;color:#2A1F17;background-image:repeating-linear-gradient(180deg,transparent 0 35px,rgba(138,90,59,.13) 35px 36px);background-attachment:local}
+.lt-body p{margin:0;overflow-wrap:anywhere;line-break:strict}
+.lt-body p+p{margin-top:0}
+.lt-body a{border-bottom:1px solid rgba(138,90,59,.45);word-break:break-all}
+.lt-body mark{background:linear-gradient(transparent 62%,rgba(214,170,110,.38) 62%);color:inherit;padding:0 1px}
+.lt-more{margin-top:0}.lt-more summary{height:36px;display:inline-flex;align-items:baseline;gap:10px;cursor:pointer;list-style:none;font-family:var(--go);font-size:13px;letter-spacing:.12em;color:#6B4630;border-bottom:1px solid rgba(107,70,48,.5);padding:0;margin-top:0;align-items:center}
+.lt-more summary::-webkit-details-marker{display:none}
+.lt-more summary small{font-size:11px;letter-spacing:.06em;color:#8A7A68}
+.lt-more[open] summary{display:none}
+.lt-src{margin-top:26px;font-size:11.5px;line-height:1.7;text-align:right}
+.lt-src a{color:#8A7A68;border-bottom:1px solid rgba(138,122,104,.4);word-break:break-all}
+.lt:target .lt-paper,.lt.hit .lt-paper{box-shadow:0 0 0 2px rgba(154,69,40,.28),0 18px 40px rgba(60,38,20,.18)}
+.lt.shop .lt-body{font-size:17px}
+@media (prefers-reduced-motion:reduce){.lt-paper,.lt:nth-of-type(2n) .lt-paper{transition:none;opacity:1;transform:none}}
+@media (max-width:720px){
+  .lt-list{padding-top:44px}
+  .lt-wrap{padding:0 16px}
+  .lt{padding:56px 0 60px;margin-bottom:18px}
+  .lt-env{bottom:28px;height:110px}
+  .lt-paper{padding:36px 22px 28px}
+  .lt-name{font-size:22px}
+  .lt-body{font-size:15.5px;line-height:34px;background-image:repeating-linear-gradient(180deg,transparent 0 33px,rgba(138,90,59,.13) 33px 34px)}
+  .lt-more summary{height:34px}
+  .lt-idx{gap:6px 6px;margin-top:26px}
+  .lt-idx a{font-size:12.5px;padding:4px 10px}
+}
+
+/* ---------- 大きさ比べ：仕様の寸法を図の下の文に出す ---------- */
+.szt b.szd{font-weight:400;white-space:nowrap}

@@ -1,0 +1,61 @@
+/* 12/9 打ち合わせの直し：最初の画面の米印・3つの場面・お客様事例の 3・2・3・2（このファイルだけで足す） */
+
+/* ===== 最初の画面の写真の左下の米印 ===== */
+.hs-cover .hint{bottom:70px}
+.hs-cover .hs-note{position:absolute;left:64px;bottom:24px;max-width:min(520px,calc(50% - 110px));margin:0;font-size:10.5px;letter-spacing:.06em;line-height:1.65;color:#fff;opacity:.92;text-shadow:0 0 8px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5)}
+@media (max-width:980px){
+  .hs-cover .hs-note{left:40px}
+}
+@media (max-width:720px){
+  .hs-cover .hint{bottom:auto}
+  .hs-cover .hs-note{left:18px;right:18px;bottom:92px;max-width:none;font-size:9.5px;letter-spacing:.03em;line-height:1.6}
+}
+
+/* ===== お客様事例：3・2・3・2 の並び（2枚の段は大きく） ===== */
+[data-sec=places] .cgrid.c3232{grid-template-columns:repeat(6,minmax(0,1fr));gap:72px 29px;max-width:1105px}
+[data-sec=places] .c3232 .cc{grid-column:span 2}
+[data-sec=places] .c3232 .cc.big{grid-column:span 3}
+[data-sec=places] .c3232 .cc .ph img{aspect-ratio:4/3;height:auto}
+[data-sec=places] .c3232 .cc.big .ph img{aspect-ratio:3/2}
+[data-sec=places] .c3232 .cc.big .no{margin-top:24px}
+[data-sec=places] .c3232 .cc.big .jp{font-size:12.5px}
+[data-sec=places] .c3232 .cc.big .ds{font-size:13.5px}
+@media (max-width:720px){
+  [data-sec=places] .cgrid.c3232{grid-template-columns:1fr;gap:52px}
+  [data-sec=places] .c3232 .cc,[data-sec=places] .c3232 .cc.big{grid-column:auto;display:block;padding-bottom:0;border-bottom:0}
+  [data-sec=places] .c3232 .cc .ph{margin:0 -6px}
+  [data-sec=places] .c3232 .cc .ph img,[data-sec=places] .c3232 .cc.big .ph img{aspect-ratio:4/3}
+  [data-sec=places] .c3232 .cc .no{margin-top:16px;font-size:11px}
+  [data-sec=places] .c3232 .cc .nm{font-size:11.5px}
+  [data-sec=places] .c3232 .cc .jp{font-size:12px;margin-top:6px}
+  [data-sec=places] .c3232 .cc .ds{font-size:13px;line-height:1.8;margin-top:6px}
+}
+
+/* ===== 最初の画面のすぐ下：3つの場面（Vipp のトップのように、1つは動く映像・2つは静止画） ===== */
+.scn-head{text-align:center}
+.scn-head .en{font-size:12px;color:var(--sub);letter-spacing:.3em}
+.scn-head h2{font-family:var(--mi);font-weight:400;font-size:30px;letter-spacing:.08em;line-height:1.6;margin-top:12px}
+.scn-main{margin:48px calc(50% - min(50vw,720px)) 0}
+.scn-fig{margin:0;overflow:hidden;background:#E9E3D8}
+.scn-fig.mov{aspect-ratio:16/9;background:#2a2118}
+.scn-fig video,.scn-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.scn-main .scn-cap{max-width:1136px;margin:26px auto 0;padding:0 var(--g)}
+.scn-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:72px calc(50% - min(50vw,720px)) 0}
+.scn-pair .scn-fig{aspect-ratio:16/10}
+.scn-pair .scn-cap{margin-top:22px;padding:0 40px}
+.scn-cap .en{font-size:11px;color:var(--sub);letter-spacing:.22em}
+.scn-cap .en i{font-style:normal;margin:0 .5em;opacity:.6}
+.scn-cap h3{font-family:var(--mi);font-weight:400;font-size:24px;letter-spacing:.08em;line-height:1.6;margin-top:8px}
+.scn-cap p:not(.en){font-size:14.5px;line-height:1.95;margin-top:10px;max-width:560px}
+.scn-note{font-size:11px;color:var(--sub);margin-top:30px;text-align:center}
+@media (max-width:720px){
+  .scn-head h2{font-size:22px}
+  .scn-main{margin:28px -16px 0}
+  .scn-main .scn-cap{margin-top:18px;padding:0 16px}
+  .scn-pair{grid-template-columns:1fr;gap:44px;margin:48px -16px 0}
+  .scn-pair .scn-fig{aspect-ratio:16/9}
+  .scn-pair .scn-cap{margin-top:18px;padding:0 16px}
+  .scn-cap h3{font-size:20px}
+  .scn-cap p:not(.en){font-size:14px}
+  .scn-note{margin-top:24px}
+}
