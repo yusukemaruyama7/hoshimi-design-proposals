@@ -650,3 +650,151 @@ br.sp{display:none}
 @media (max-width:420px){
   .cx-dev button{padding:10px 8px 12px;font-size:12.5px}
 }
+
+/* =====================================================================
+   C-1（ご意見を反映）12/9：「わ・を・ん」と「お客様の声」（この2節だけ少し温度を上げる）
+   ===================================================================== */
+:root{--kaki:#8A5A3B;--kaki-d:#6E4630;--ink-k:#9A4528;--paper:#F2E8D9;--card:#FBF8F2;
+  --hand:"Klee One","Shippori Mincho",serif}
+
+/* ---------- わ・を・ん（柿渋の茶の大きな面に、白い角丸の枠） ---------- */
+.wawon{background:var(--kaki);color:#FBF6EE;margin-top:150px;padding:130px 0 150px}
+.wv-head{text-align:center;max-width:760px;margin:0 auto 110px}
+.wv-kick{font-family:var(--hand);font-weight:600;font-size:22px;letter-spacing:.12em;color:#F3DCC2}
+.wv-head h2{font-family:var(--mi);font-weight:400;font-size:34px;letter-spacing:.12em;line-height:1.7;margin-top:18px}
+.wv-lead{font-size:14.5px;line-height:2;margin:26px auto 0;max-width:560px;color:#F4EADF}
+.wv-note{font-size:12.5px;line-height:1.9;margin:16px auto 0;max-width:560px;color:#E7D2BE}
+.wv-list{display:grid;gap:130px;max-width:1040px;margin:0 auto}
+.wv-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;
+  background:var(--card);color:var(--ink);border-radius:36px;padding:64px 64px 64px 72px}
+.wv-txt{position:relative}
+.wv-moji{font-family:var(--mi);font-weight:500;font-size:150px;line-height:1;color:var(--kaki);margin:0 0 26px -6px;letter-spacing:0}
+.wv-card h3{font-family:var(--mi);font-weight:500;font-size:27px;line-height:1.6;letter-spacing:.06em}
+.wv-card h3 rt{font-size:11px;letter-spacing:0;color:var(--kaki)}
+.wv-desc{font-size:15px;line-height:2.05;margin-top:20px}
+.wv-tags{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:22px}
+.wv-tags span{font-size:12.5px;letter-spacing:.06em;line-height:1;padding:8px 13px;border-radius:999px;background:#F1E4D4;color:var(--kaki-d);white-space:nowrap}
+.wv-more{display:inline-flex;align-items:center;gap:12px;margin-top:30px;font-size:13.5px;letter-spacing:.12em;line-height:1.4;
+  color:#fff;background:var(--kaki);border-radius:999px;padding:13px 26px 13px 28px;transition:background .3s}
+.wv-more::after{content:"→";font-family:var(--en)}
+.wv-more:hover{background:var(--kaki-d)}
+.wv-more .nw{font-size:11.5px;opacity:.85;letter-spacing:.06em}
+/* 写真は枠からはみ出すくらい大きく */
+.wv-fig{position:relative;margin:-120px -110px 0 0;align-self:start}
+.wv-fig.ph img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:28px;box-shadow:0 18px 40px rgba(40,22,10,.22)}
+.wv-fig.two-ph img:first-child{aspect-ratio:1/1;object-position:50% 50%}
+.wv-fig.two-ph .sub{position:absolute;left:-46px;bottom:-34px;width:40%;height:auto;aspect-ratio:2/3;border-radius:20px;border:6px solid var(--card);box-shadow:0 12px 26px rgba(40,22,10,.2)}
+.wv-fig.cut{margin:-60px -150px 0 -20px;align-self:center}
+.wv-fig.cut img{width:100%;height:auto;filter:drop-shadow(0 26px 22px rgba(40,22,10,.28))}
+.wv-fig figcaption{font-size:11.5px;letter-spacing:.06em;color:var(--sub);margin-top:16px;text-align:right;padding-right:110px}
+.wv-fig.two-ph figcaption{padding-right:110px}
+.wv-fig.cut figcaption{padding-right:150px;margin-top:6px}
+
+/* ---------- お客様の声（温かい紙の地に、写真のコラージュと手書きの言葉） ---------- */
+.voices{background:var(--paper);margin-top:200px;padding:130px 0 150px;
+  background-image:radial-gradient(rgba(138,90,59,.07) 1px,transparent 1.2px);background-size:22px 22px}
+.voices .lhead p:not(.en){color:#6B5D50}
+.vc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;max-width:1080px;margin:0 auto;align-items:start}
+.vc-col{display:flex;flex-direction:column;gap:90px}
+.vc-col.c2{padding-top:90px}
+.vc-col.c3{padding-top:20px}
+.vc-g{display:flex;flex-direction:column;gap:26px}
+.vp{position:relative;background:#fff;padding:10px 10px 12px;box-shadow:0 10px 24px rgba(60,38,20,.16)}
+.vp img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.vp figcaption{font-size:11px;letter-spacing:.06em;color:#7A6B5E;margin-top:8px;line-height:1.5}
+.vp.r-l{transform:rotate(-2deg)}
+.vp.r-r{transform:rotate(1.8deg)}
+.g1 .vp{margin-right:-28px;z-index:1}
+.g3 .vp{margin-left:-24px}
+.g6 .vp{margin-left:24px}
+.vn{font-family:var(--hand);font-weight:600;color:var(--ink-k);font-size:19px;line-height:1.75;letter-spacing:.04em;padding:0 6px}
+.vn.big{font-size:25px;line-height:1.6}
+.vn cite{display:inline-block;font-family:var(--go);font-style:normal;font-weight:400;font-size:12px;letter-spacing:.08em;color:#6B5D50;margin-top:10px;padding-bottom:7px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C 20 1, 38 8, 58 4 S 96 1, 118 5' fill='none' stroke='%239A4528' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/100% 7px no-repeat}
+.vn cite::before{content:"— "}
+.vmore{margin-top:100px}
+
+/* 中くらいの幅 */
+@media (max-width:1180px){
+  .wv-fig{margin-right:-70px}
+  .wv-fig figcaption,.wv-fig.two-ph figcaption{padding-right:70px}
+  .wv-fig.cut{margin-right:-90px}
+  .wv-fig.cut figcaption{padding-right:90px}
+}
+@media (max-width:980px){
+  .wv-card{grid-template-columns:1fr;gap:40px;padding:56px 48px 56px}
+  .wv-fig,.wv-fig.cut{margin:0;order:-1}
+  .wv-fig.ph{margin:-110px -20px 0}
+  .wv-fig.cut{margin:-120px -30px 0}
+  .wv-fig figcaption,.wv-fig.two-ph figcaption,.wv-fig.cut figcaption{padding-right:20px}
+  .wv-moji{margin-top:0}
+  .vc{grid-template-columns:1fr 1fr;gap:70px 48px}
+  .vc-col{display:contents}
+  .vc-col.c2,.vc-col.c3{padding-top:0}
+}
+/* スマホ */
+@media (max-width:720px){
+  .wawon{margin-top:120px;padding:90px 0 100px}
+  .wv-head{margin-bottom:120px;text-align:left}
+  .wv-kick{font-size:19px}
+  .wv-head h2{font-size:24px}
+  .wv-lead,.wv-note{margin-left:0}
+  .wv-list{gap:120px}
+  .wv-card{border-radius:26px;padding:0 22px 40px;gap:26px}
+  .wv-fig.ph{margin:-64px -6px 0}
+  .wv-fig.ph img{border-radius:20px}
+  .wv-fig.two-ph .sub{left:-14px;bottom:-26px;width:36%;border-width:4px;border-radius:14px}
+  .wv-fig.two-ph{margin-bottom:28px}
+  .wv-fig.two-ph figcaption{padding-left:38%}
+  .wv-fig.cut{margin:-70px -18px 0}
+  .wv-fig figcaption{text-align:right;padding-right:6px!important}
+  .wv-moji{font-size:96px;margin:0 0 14px -2px}
+  .wv-card h3{font-size:21px}
+  .wv-desc{font-size:15px}
+  .wv-more{margin-top:26px}
+  .voices{margin-top:120px;padding:90px 0 100px}
+  .vc{grid-template-columns:1fr;gap:70px}
+  .vc-col{display:flex;gap:70px}
+  .vc-g .vp{width:86%;margin:0}
+  .vc-g.g4 .vp,.vc-g.g5 .vp,.vc-g.g6 .vp{margin-left:auto}
+  .vn{font-size:18px}
+  .vn.big{font-size:22px}
+  .vmore{margin-top:80px}
+}
+
+/* ユーザーボイスの一覧ページ（voices.html） */
+.vpage{background:var(--paper);background-image:radial-gradient(rgba(138,90,59,.07) 1px,transparent 1.2px);background-size:22px 22px}
+.vpage .gnav{background:var(--paper)}
+.vlist{padding-top:100px}
+.vh{text-align:center;font-family:var(--mi);font-weight:400;font-size:19px;letter-spacing:.12em;margin:40px 0 56px}
+.vh .en{display:block;font-family:var(--en);font-size:12px;letter-spacing:.2em;color:#7A6B5E;margin-bottom:8px}
+.vcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 36px;max-width:1080px;margin:0 auto 110px;align-items:start}
+.vcard{background:#FFFDF9;padding:30px 28px 24px;box-shadow:0 8px 20px rgba(60,38,20,.1);border-radius:6px}
+.vcard.r-l{transform:rotate(-.6deg)}
+.vcard.r-r{transform:rotate(.6deg)}
+.vq p{font-family:var(--hand);font-weight:600;color:var(--ink-k);font-size:17px;line-height:1.8;letter-spacing:.03em}
+.vq p+p{margin-top:12px}
+.vby{margin-top:18px;padding-top:12px;border-top:1px dashed #D8C8B4;font-size:12.5px;line-height:1.7}
+.vby b{display:block;font-weight:400;letter-spacing:.08em}
+.vby span{display:block;color:#7A6B5E;font-size:11.5px}
+.vsrc{margin-top:8px;font-size:11px;line-height:1.6}
+.vsrc a{color:#7A6B5E;border-bottom:1px solid #D8C8B4}
+@media (max-width:980px){.vcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.vcards{grid-template-columns:minmax(0,1fr);gap:28px}.vsrc a{word-break:break-all}.vlist{padding-top:60px}.vq p{font-size:17px}}
+
+/* ---------- 最初の画面のすぐ下の動画（KEF の「Play it again」の置き方を手本に） ---------- */
+.mv{padding:120px 0 0}
+.mv .mvbox{aspect-ratio:16/9;overflow:hidden;background:#1F1309}
+.mv video{display:block;width:100%;height:100%;object-fit:cover}
+.mv .mvtx{max-width:640px;margin:44px 0 0}
+.mv .en{font-size:12px;color:var(--sub)}
+.mv h2{font-family:var(--mi);font-weight:400;font-size:30px;letter-spacing:.08em;line-height:1.6;margin-top:14px}
+.mv .mvtx p:not(.en){margin-top:18px;font-size:15px;color:var(--ink)}
+.mv .mvtx p.note{font-size:11px;color:var(--sub);margin-top:10px}
+@media (max-width:767px){
+  .mv{padding:64px 0 0}
+  .mv .wrap{padding:0 16px}
+  .mv h2{font-size:23px}
+  .mv .mvtx{margin-top:28px}
+}
+.mv .mvtx p{border:0!important;padding-bottom:0!important}
