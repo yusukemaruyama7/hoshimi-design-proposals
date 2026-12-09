@@ -1114,3 +1114,6 @@ body.gy-ch .gy-it figcaption{margin-top:9px}
   .cgrid.all{grid-template-columns:1fr}
   .cgrid.all .cc,.cgrid.all .cc:nth-child(3n+1):nth-last-child(2){grid-column:auto}
 }
+/* コラムの写真：横長にして縦を詰める（12/9 丸山さん「ダサい・でかい・縦長い」） */
+[data-sec=column] .colfig img{aspect-ratio:3/2!important;height:auto!important;object-fit:cover;object-position:50% 55%}
+[data-sec=column] .colfig{align-self:center}
