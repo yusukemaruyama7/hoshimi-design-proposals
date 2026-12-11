@@ -6,9 +6,9 @@
 <meta name="description" content="MH audio は長野県富士見町の小さな工房です。CDジャケットほどのスピーカーと、手のひらに乗るアンプを一台ずつ作っています。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12092249">
-<link rel="stylesheet" href="add_voices.css?v=12092249">
-<link rel="stylesheet" href="add_scenes.css?v=12092249">
+<link rel="stylesheet" href="style.css?v=12111840">
+<link rel="stylesheet" href="add_voices.css?v=12111840">
+<link rel="stylesheet" href="add_scenes.css?v=12111840">
 </head>
 <body class="home">
 <header class="gnav over" id="gnav">
@@ -57,34 +57,54 @@
 </section>
 <main>
 <section class="mv reveal" data-sec="movie"><div class="wrap">
-  <div class="day" data-scn>
-    <div class="day-intro"><p class="en">A DAY WITH WAON</p><h2><span class="nw">夜も、</span><span class="nw">朝も、</span><span class="nw">昼も。</span></h2></div>
+  <nav class="uc-nav">使い方の場面を3つの案で並べています　<span class="nw"><a href="#ucA">案A</a>　／　<a href="#ucB">案B</a>　／　<a href="#ucC">案C</a></span></nav>
 
-    <figure class="day-night">
-      <video class="sf-v" data-pc="../img/scn2/night_pc.mp4" data-sp="../img/scn2/night_sp.mp4" data-pc-poster="../img/scn2/night_pc.jpg" data-sp-poster="../img/scn2/night_sp.jpg" poster="../img/scn2/night_pc.jpg" muted loop playsinline autoplay preload="none" aria-label="夜のサイドボードやカウンターに置いた WAON を、ゆっくり映していく映像"></video>
-      <figcaption class="cap on"><p class="en">NIGHT</p><h3><span class="nw">夜は、</span><span class="nw">灯りをひとつ。</span></h3><p>棚の上の木の箱で、<span class="nw">好きな一枚を小さな音で。</span></p></figcaption>
+  <!-- 案A -->
+  <div class="uc" id="ucA">
+    <p class="uc-tag"><b>案A</b><span>写真を寄せて組む　手本：ソニー グラスサウンドスピーカーのページ</span></p>
+    <div class="uca-r1">
+      <figure class="uca-tall"><picture><source media="(max-width:720px)" srcset="../img/uc/a01_sp.jpg"><img src="../img/uc/a01_pc.jpg" alt="夜の台所のカウンターに置いた WAON。奥に友だちの手とマグカップ" loading="lazy"></picture></figure>
+      <div class="uca-side">
+        <div class="uca-cap"><p class="en">AT THE COUNTER</p><h3><span class="nw">台所の</span><span class="nw">カウンターに、</span><br><span class="nw">小さな音。</span></h3><p class="uca-ds">友だちが来た夜も、家族の夕ごはんも。CDジャケットほどの木の箱なので、まな板やグラスの横に置けます。</p></div>
+        <figure class="uca-small"><img src="../img/uc/a02.jpg" alt="UA-1 のつまみを回す手元と、まな板のオレンジ" loading="lazy"></figure>
+      </div>
+    </div>
+    <figure class="uca-wide"><picture><source media="(max-width:720px)" srcset="../img/uc/a03_sp.jpg"><img src="../img/uc/a03_pc.jpg" alt="手前にぼけて笑う人、カウンターの WAON" loading="lazy"></picture></figure>
+    <div class="uca-pair">
+      <figure><picture><source media="(max-width:720px)" srcset="../img/uc/a04_sp.jpg"><img src="../img/uc/a04_pc.jpg" alt="棚の CD を取る子どもの手と WAON" loading="lazy"></picture></figure>
+      <figure><picture><source media="(max-width:720px)" srcset="../img/uc/a05_sp.jpg"><img src="../img/uc/a05_pc.jpg" alt="明るい台所で料理する2人と、カウンターの WAON" loading="lazy"></picture></figure>
+    </div>
+    <p class="uca-ds-sp">友だちが来た夜も、家族の夕ごはんも。CDジャケットほどの木の箱なので、まな板やグラスの横に置けます。</p>
+    <p class="uc-note">※写真はイメージです。</p>
+  </div>
+
+  <!-- 案B -->
+  <div class="uc" id="ucB">
+    <p class="uc-tag"><b>案B</b><span>余白に浮かべて並べる　手本：BALMUDA The Lantern のページ</span></p>
+    <div class="ucb-head"><p class="en">HERE AND THERE</p><h3><span class="nw">ここにも、</span><span class="nw">そこにも。</span></h3><p>CDジャケットほどの、<span class="nw">木の箱のスピーカー。</span><br><span class="nw">玄関の棚にも、</span><span class="nw">作業台にも、</span><span class="nw">窓辺の机にも。</span></p></div>
+    <figure class="ucb ucb1"><img src="../img/uc/a06.jpg" alt="朝の玄関の棚の WAON と葉の影" loading="lazy"></figure>
+    <figure class="ucb ucb2"><img src="../img/uc/a07.jpg" alt="夕方の窓辺のテーブル。お茶をそそぐ手と WAON・UA-1" loading="lazy"></figure>
+    <figure class="ucb ucb3"><img src="../img/uc/a08.jpg" alt="WAON を両手で抱えて運ぶ人" loading="lazy"></figure>
+    <div class="ucb-pair">
+      <figure class="ucb ucb4"><img src="../img/uc/a09.jpg" alt="ガレージの作業台の WAON" loading="lazy"></figure>
+      <figure class="ucb ucb5"><img src="../img/uc/a10.jpg" alt="アイランドキッチンで料理を取り分ける友だち3人と WAON" loading="lazy"></figure>
+    </div>
+    <figure class="ucb ucb6"><img src="../img/uc/a11.jpg" alt="夕方の窓辺の机。モニターの左右に WAON" loading="lazy"></figure>
+    <figure class="ucb ucb7"><img src="../img/uc/a12.jpg" alt="窓辺の母と赤ちゃん、奥のチェストに WAON" loading="lazy"></figure>
+    <p class="uc-note ucb-note">※写真はイメージです。</p>
+  </div>
+
+  <!-- 案C -->
+  <div class="uc" id="ucC">
+    <p class="uc-tag"><b>案C</b><span>夕暮れの映像1本　手本：BALMUDA The Speaker の最初の映像</span></p>
+    <figure class="ucc-film">
+      <video class="uc-v" data-pc="../img/uc/uc_c_pc.mp4" data-sp="../img/uc/uc_c_sp.mp4" data-pc-poster="../img/uc/uc_c_pc.jpg" data-sp-poster="../img/uc/uc_c_sp.jpg" poster="../img/uc/uc_c_pc.jpg" muted loop playsinline autoplay preload="none" aria-label="夕暮れの空、灯る真空管、窓辺の WAON、台所の家族や机の若い人を順に映す映像。最後に「WAON 木の箱の、小さなスピーカー。」"></video>
     </figure>
-
-    <div class="day-row is-left">
-      <figure class="big"><img src="../img/scn2/morning_kitchen.jpg" alt="朝の台所。窓辺に WAON 2台と鉢植え" width="2400" height="1350" loading="lazy"></figure>
-      <div class="side">
-        <div class="cap"><p class="en">MORNING</p><h3><span class="nw">朝は、</span><span class="nw">台所の窓辺で。</span></h3><p>お湯が沸くまでの、短い一曲。</p></div>
-        <figure class="small"><img src="../img/scn2/morning_tea.jpg" alt="庭の見える窓辺の WAON と、手前の湯のみ" width="782" height="976" loading="lazy"></figure>
-      </div>
-    </div>
-
-    <div class="day-row is-right">
-      <div class="side">
-        <figure class="small"><img src="../img/scn2/noon_detail.jpg" alt="木の机の上の WAON と多肉の鉢" width="960" height="1200" loading="lazy"></figure>
-        <div class="cap"><p class="en">AFTERNOON</p><h3><span class="nw">昼は、</span><span class="nw">机の上を</span><span class="nw">少し本気に。</span></h3><p>画面の両脇に、<span class="nw">CDジャケットほどの木の箱。</span></p></div>
-      </div>
-      <figure class="big"><img src="../img/scn2/noon_desk.jpg" alt="緑の見える窓辺の机。モニターの両脇に WAON、手前にオレンジの椅子" width="1690" height="1253" loading="lazy"></figure>
-    </div>
-
-    <p class="day-note">※写真は MH audio のギャラリーより</p>
+    <p class="ucc-line"><span class="nw">夕方の台所、机、窓辺。</span><span class="nw">いつもの場所に、木の箱。</span></p>
+    <p class="uc-note ucc-note">※映像の写真はイメージです。</p>
   </div>
   <div class="thisis">
-    <figure class="ti-fig"><img src="../img/waon_01_cut_s.png?v=12091650" alt="スピーカー WAON（2台）" width="1100" height="473" loading="lazy"></figure>
+    <figure class="ti-fig"><img src="../img/waon_01_cut_s.png?v=12111840" alt="スピーカー WAON（2台）" width="1100" height="473" loading="lazy"></figure>
     <div class="ti-tx">
       <p class="en">THIS IS WAON</p>
       <h3>これが、<span class="nw">WAON（ワオン）です。</span></h3>
@@ -191,7 +211,7 @@
   <div class="lhead"><p class="en big">SIZE</p><h2>大きさを、身近な物と比べる</h2><p>製品と、比べる物を押してください。同じ縮尺で並べて描きます。</p></div>
   <div class="sz" data-p="waon" data-c="cd">
 <div class="szw"><div class="szbar" role="group" aria-label="製品"><span>Product 製品</span><button type="button" data-p="waon" data-dc="cd" data-img="../img/home_05.jpg" data-alt="CDの棚の上に置いた WAON 2台" aria-pressed="false">WAON</button><button type="button" data-p="kion" data-dc="cd" data-img="../img/kion_07.jpg" data-alt="CDと並べた KION" aria-pressed="false">KION</button><button type="button" data-p="da1" data-dc="hand" data-img="../img/da1_01.jpg" data-alt="手のひらに乗せた DA-1" aria-pressed="false">DA-1</button><button type="button" data-p="ua1" data-dc="hand" data-img="../img/ua1_10.jpg" data-alt="手のひらに乗せた UA-1" aria-pressed="false">UA-1</button></div><div class="szbar" role="group" aria-label="比べる物"><span>Compare 比べる物</span><button type="button" data-c="cd" aria-pressed="false">CDケース</button><button type="button" data-c="hand" aria-pressed="false">手のひら</button><button type="button" data-c="phone" aria-pressed="false">スマートフォン</button><button type="button" data-c="laptop" aria-pressed="false">ノートパソコン</button><button type="button" data-c="cup" aria-pressed="false">コーヒーカップ</button></div>
-<figure class="szfig"><svg viewBox="-4 20 560 224" role="img" aria-label="製品と比べる物を同じ縮尺で並べた図"><defs><radialGradient id="szshg"><stop offset="0" stop-color="#2a1a0e" stop-opacity=".30"/><stop offset=".6" stop-color="#2a1a0e" stop-opacity=".12"/><stop offset="1" stop-color="#2a1a0e" stop-opacity="0"/></radialGradient></defs><line class="gl" x1="0" y1="240" x2="552" y2="240"/><g class="szall"><!-- 縮尺：1単位＝1mm。製品は正面から写した写真を、正面の幅が仕様の幅になるように置く（仕様＝mh-audio.com の各製品ページ：WAON W124×H124、KION W80×H80、DA-1 W57×H26、UA-1 幅90×高90。DA-1・UA-1 は写真の正面パネルの幅を仕様の幅に合わせた） --><g class="prod" data-p="waon"><ellipse class="szsh" cx="110" cy="240" rx="66" ry="3.2"/><svg x="48" y="116" width="124" height="124" viewBox="0 0 600 600" preserveAspectRatio="none"><image href="../img/waon_front_cut.png?v=12091700" x="0" y="0" width="600" height="600"/></svg></g><g class="prod" data-p="kion"><ellipse class="szsh" cx="110" cy="240" rx="44" ry="3.2"/><svg x="70" y="160" width="80" height="80" viewBox="0 0 600 600" preserveAspectRatio="none"><image href="../img/kion_front_cut.png?v=12091700" x="0" y="0" width="600" height="600"/></svg></g><g class="prod" data-p="da1"><ellipse class="szsh" cx="110" cy="240" rx="32" ry="3.2"/><svg x="81.3" y="209.9" width="57.4" height="30.1" viewBox="0 0 465 244" preserveAspectRatio="none"><image href="../img/da1_front_cut.png?v=12091700" x="0" y="0" width="465" height="244"/></svg></g><g class="prod" data-p="ua1"><ellipse class="szsh" cx="110" cy="240" rx="48" ry="3.2"/><svg x="64.7" y="157.2" width="90.6" height="82.8" viewBox="0 0 558 510" preserveAspectRatio="none"><image href="../img/ua1_front_cut.png?v=12091700" x="0" y="0" width="558" height="510"/></svg></g><!-- CDケース：142×125mm（一般的なCDケース） --><g class="cmp" data-c="cd" transform="translate(230 0)"><rect x="0" y="115" width="142" height="125" pathLength="1"/><path d="M10 115V240" pathLength="1"/><circle class="fa" cx="76" cy="177" r="50" pathLength="1"/><circle class="fa" cx="76" cy="177" r="7" pathLength="1"/></g><!-- 手のひら：大人の手 長さ約185mm・手のひらの幅約85mm（一般的な大きさ） --><g class="cmp" data-c="hand" transform="translate(230 0)"><g transform="matrix(1.2 0 0 1.095 0 -22.8)"><path pathLength="1" d="M18 240V214C11 208 5 198 0 188L-16 160C-21 151 -11 144 -5 151L7 168V97C7 88 21 88 21 97V148Q22.5 152 24 148V80C24 71 40 71 40 80V147Q41.5 151 43 147V86C43 77 59 77 59 86V149Q60.5 153 62 149V106C62 98 75 98 75 106V156C80 175 80 200 72 214V240"/><path class="fa" pathLength="1" d="M20 222Q44 230 70 222"/></g></g><!-- スマートフォン：71×147mm（6.1インチ前後の一般的な大きさ） --><g class="cmp" data-c="phone" transform="translate(230 0)"><rect x="0" y="93" width="71" height="147" rx="9" pathLength="1"/><rect class="fa" x="4" y="101" width="63" height="131" rx="3" pathLength="1"/></g><!-- ノートパソコン：13インチ 幅304mm・画面側の高さ約200mm（MacBook Air 13インチ 304×215mm を目安） --><g class="cmp" data-c="laptop" transform="translate(230 0)"><rect x="2" y="28" width="300" height="200" rx="6" pathLength="1"/><rect class="fa" x="12" y="38" width="280" height="178" pathLength="1"/><path d="M0 228H304V236Q304 240 300 240H4Q0 240 0 236Z" pathLength="1"/></g><!-- コーヒーカップ：直径80mm・高さ88mm＋受け皿 直径140mm（一般的な大きさ） --><g class="cmp" data-c="cup" transform="translate(230 0)"><path d="M26 234L20 146H100L94 234Z" pathLength="1"/><path d="M99 166C126 166 126 212 96 212" pathLength="1"/><rect x="0" y="234" width="140" height="6" rx="3" pathLength="1"/></g></g></svg><figcaption class="szlbl"><b class="lp"></b><span class="lc"></span></figcaption></figure>
+<figure class="szfig"><svg viewBox="-4 20 560 224" role="img" aria-label="製品と比べる物を同じ縮尺で並べた図"><defs><radialGradient id="szshg"><stop offset="0" stop-color="#2a1a0e" stop-opacity=".30"/><stop offset=".6" stop-color="#2a1a0e" stop-opacity=".12"/><stop offset="1" stop-color="#2a1a0e" stop-opacity="0"/></radialGradient></defs><line class="gl" x1="0" y1="240" x2="552" y2="240"/><g class="szall"><!-- 縮尺：1単位＝1mm。製品は正面から写した写真を、正面の幅が仕様の幅になるように置く（仕様＝mh-audio.com の各製品ページ：WAON W124×H124、KION W80×H80、DA-1 W57×H26、UA-1 幅90×高90。DA-1・UA-1 は写真の正面パネルの幅を仕様の幅に合わせた） --><g class="prod" data-p="waon"><ellipse class="szsh" cx="110" cy="240" rx="66" ry="3.2"/><svg x="48" y="116" width="124" height="124" viewBox="0 0 600 600" preserveAspectRatio="none"><image href="../img/waon_front_cut.png?v=12111840" x="0" y="0" width="600" height="600"/></svg></g><g class="prod" data-p="kion"><ellipse class="szsh" cx="110" cy="240" rx="44" ry="3.2"/><svg x="70" y="160" width="80" height="80" viewBox="0 0 600 600" preserveAspectRatio="none"><image href="../img/kion_front_cut.png?v=12111840" x="0" y="0" width="600" height="600"/></svg></g><g class="prod" data-p="da1"><ellipse class="szsh" cx="110" cy="240" rx="32" ry="3.2"/><svg x="81.3" y="209.9" width="57.4" height="30.1" viewBox="0 0 465 244" preserveAspectRatio="none"><image href="../img/da1_front_cut.png?v=12111840" x="0" y="0" width="465" height="244"/></svg></g><g class="prod" data-p="ua1"><ellipse class="szsh" cx="110" cy="240" rx="48" ry="3.2"/><svg x="64.7" y="157.2" width="90.6" height="82.8" viewBox="0 0 558 510" preserveAspectRatio="none"><image href="../img/ua1_front_cut.png?v=12111840" x="0" y="0" width="558" height="510"/></svg></g><!-- CDケース：142×125mm（一般的なCDケース） --><g class="cmp" data-c="cd" transform="translate(230 0)"><rect x="0" y="115" width="142" height="125" pathLength="1"/><path d="M10 115V240" pathLength="1"/><circle class="fa" cx="76" cy="177" r="50" pathLength="1"/><circle class="fa" cx="76" cy="177" r="7" pathLength="1"/></g><!-- 手のひら：大人の手 長さ約185mm・手のひらの幅約85mm（一般的な大きさ） --><g class="cmp" data-c="hand" transform="translate(230 0)"><g transform="matrix(1.2 0 0 1.095 0 -22.8)"><path pathLength="1" d="M18 240V214C11 208 5 198 0 188L-16 160C-21 151 -11 144 -5 151L7 168V97C7 88 21 88 21 97V148Q22.5 152 24 148V80C24 71 40 71 40 80V147Q41.5 151 43 147V86C43 77 59 77 59 86V149Q60.5 153 62 149V106C62 98 75 98 75 106V156C80 175 80 200 72 214V240"/><path class="fa" pathLength="1" d="M20 222Q44 230 70 222"/></g></g><!-- スマートフォン：71×147mm（6.1インチ前後の一般的な大きさ） --><g class="cmp" data-c="phone" transform="translate(230 0)"><rect x="0" y="93" width="71" height="147" rx="9" pathLength="1"/><rect class="fa" x="4" y="101" width="63" height="131" rx="3" pathLength="1"/></g><!-- ノートパソコン：13インチ 幅304mm・画面側の高さ約200mm（MacBook Air 13インチ 304×215mm を目安） --><g class="cmp" data-c="laptop" transform="translate(230 0)"><rect x="2" y="28" width="300" height="200" rx="6" pathLength="1"/><rect class="fa" x="12" y="38" width="280" height="178" pathLength="1"/><path d="M0 228H304V236Q304 240 300 240H4Q0 240 0 236Z" pathLength="1"/></g><!-- コーヒーカップ：直径80mm・高さ88mm＋受け皿 直径140mm（一般的な大きさ） --><g class="cmp" data-c="cup" transform="translate(230 0)"><path d="M26 234L20 146H100L94 234Z" pathLength="1"/><path d="M99 166C126 166 126 212 96 212" pathLength="1"/><rect x="0" y="234" width="140" height="6" rx="3" pathLength="1"/></g></g></svg><figcaption class="szlbl"><b class="lp"></b><span class="lc"></span></figcaption></figure>
 <p class="szt" aria-live="polite"></p>
 <p class="szn">製品は、正面から写した写真を仕様の大きさ（WAON 幅124×高さ124mm、KION 幅80×高さ80mm、DA-1 幅57×高さ26mm、UA-1 幅90×高さ90mm）に合わせて描いています。比べる物は一般的な大きさ（CDケース 142×125mm、スマートフォン 71×147mm、13インチのノートパソコン 幅304mm、大人の手のひら 長さ約185mm、コーヒーカップ 直径80mm）です。</p>
 </div>
@@ -272,9 +292,9 @@
     <div class="cp"><span>© MH AUDIO</span><span>デザイン提案（株式会社hoshimi）／実際のサイトではありません</span></div>
   </div>
 </footer>
-<script src="site.js?v=12092249"></script>
-<script src="add_scenes.js?v=12092249"></script>
-<script src="add_voices.js?v=12092249"></script>
-<script src="fab.js?v=12092249"></script>
+<script src="site.js?v=12111840"></script>
+<script src="add_scenes.js?v=12111840"></script>
+<script src="add_voices.js?v=12111840"></script>
+<script src="fab.js?v=12111840"></script>
 </body>
 </html>

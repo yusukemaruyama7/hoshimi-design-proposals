@@ -31,68 +31,103 @@
   [data-sec=places] .c3232 .cc .ds{font-size:13px;line-height:1.8;margin-top:6px}
 }
 
-/* ===== 最初の画面のすぐ下：場面「夜も、朝も、昼も。」（12/9 夜・設計書 DESIGN_場面_1209夜.md のとおり）
-   暗いのは夜の映像の帯だけ。上と下は .thisis と同じ明るい地。 */
+/* ===== 最初の画面のすぐ下：使い方の場面 3案（12/11・設計書 DESIGN_場面3案_1211.md の 3〜7 のとおり）
+   前の「夜も、朝も、昼も。」は 保全/…/デザイン案/99_古い版/c1b_day_夜朝昼_1211前.css に控えた。 */
 [data-sec=movie]{padding-top:0!important}
-.day{--paper:#F7F4ED;width:100vw;margin-left:calc(50% - 50vw);background:var(--paper);color:#26221E;padding-bottom:40px}
-.day .nw{display:inline-block}
-.day figure{margin:0}
-.day img,.day video{display:block;width:100%;height:100%;object-fit:cover}
-.day .en{font-family:var(--en);font-size:11px;letter-spacing:.32em;color:#7A7268}
-.day h2,.day h3{font-family:var(--mi);font-weight:400;letter-spacing:.12em;line-height:1.6}
+.uc-nav,.uc{width:100vw;margin-left:calc(50% - 50vw);background:#F7F4ED;color:#26221E}
+.uc .nw,.uc-nav .nw{display:inline-block}
+/* 設計書7の .uc figure{margin:0} は、.ucb1 などの margin を打ち消して余白が0になったため、強さを下げる（値は同じ） */
+:where(.uc) figure{margin:0}
+.uc img,.uc video{display:block;width:100%;height:100%;object-fit:cover}
+.uc .en{font-family:var(--en);font-size:11px;letter-spacing:.32em;color:#7A7268}
+.uc h3{font-family:var(--mi);font-weight:400;letter-spacing:.12em;line-height:1.6}
+.uc-note{font-size:11px;letter-spacing:.06em;color:#9A9288;margin:20px 64px 0}
 
-.day-intro{text-align:center;padding:112px 24px 56px}
-.day-intro h2{font-size:34px;letter-spacing:.14em;margin-top:20px}
+.uc-nav{text-align:center;padding:40px 24px 0;font-size:12px;color:#8A847A;letter-spacing:.06em}
+.uc-nav a{color:#26221E;text-decoration:none}
 
-.day-night{position:relative;height:82vh;min-height:560px;max-height:900px;overflow:hidden;background:#141313}
-.day-night::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(to top,rgba(12,11,10,.78),rgba(12,11,10,0));pointer-events:none}
-.day-night .cap{position:absolute;z-index:2;left:64px;bottom:56px;max-width:520px;color:#F3EEE5}
-.day-night .cap .en{color:#BDB5A8}
-.day-night .cap h3{font-size:36px;margin-top:12px}
-.day-night .cap p:not(.en){font-size:14px;line-height:2;margin-top:12px;color:#D9D2C6}
+.uc-tag{margin:96px 64px 28px;padding-top:16px;border-top:1px solid #CFCBC0;font-size:12px;color:#8A847A;letter-spacing:.06em}
+#ucA .uc-tag{margin-top:72px}
+.uc-tag b{font-weight:500;font-size:13px;letter-spacing:.12em;color:#26221E;margin-right:16px}
 
-.day-row{display:grid;margin-top:120px;align-items:stretch}
-.day-row.is-left{grid-template-columns:58vw 1fr}
-.day-row.is-right{grid-template-columns:1fr 60vw}
-.day-row.is-left .big{aspect-ratio:16/9}
-.day-row.is-right .big{aspect-ratio:3/2}
-.day-row .big{align-self:start;width:100%;min-width:0}
-.day-row .side{display:flex;flex-direction:column}
-.day-row.is-left .side{justify-content:space-between;padding:42px 64px 0 6vw}
-.day .day-row.is-left .small{width:17vw;aspect-ratio:4/5}
-.day-row.is-right .side{padding:72px 6vw 0 64px}
-.day .day-row.is-right .small{width:20vw;aspect-ratio:4/5;margin-bottom:32px}
-.day-row .cap h3{font-size:30px;margin-top:12px}
-.day-row .cap p:not(.en){font-size:14px;line-height:2;margin-top:10px;color:#7A7268}
-.day-note{margin:32px 0 0 64px;font-size:11px;letter-spacing:.08em;color:#9A9288}
+/* 案A */
+.uca-r1,.uca-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.uca-tall{aspect-ratio:4/5}
+.uca-side{display:flex;flex-direction:column}
+.uca-cap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:56px}
+.uca-cap h3{font-size:30px;margin-top:14px}
+.uca-ds{font-size:14px;line-height:2;color:#6F675D;margin-top:16px;max-width:420px}
+.uca-small{aspect-ratio:3/2}
+.uca-wide{aspect-ratio:21/9;margin-top:12px}
+.uca-pair{margin-top:12px}
+.uca-pair figure{aspect-ratio:4/3}
+.uca-ds-sp{display:none}
 
-/* 夜の暗い帯が画面にある間は、右下のお問い合わせの札を隠す（このページだけ） */
+/* 案B */
+.ucb-head{text-align:center;padding:72px 24px 0}
+.ucb-head h3{font-size:36px;letter-spacing:.14em;margin-top:20px}
+.ucb-head p:last-child{font-size:15px;line-height:2.4;color:#6F675D;margin-top:40px}
+.ucb1{margin:120px 0 0 20.3vw;width:79.7vw;aspect-ratio:7/4}
+.ucb2{margin-top:74px;width:84.7vw;aspect-ratio:1.45}
+.ucb3{margin:80px 0 0 19vw;width:81vw;aspect-ratio:16/9}
+.ucb-pair{position:relative;margin-top:135px;height:calc(26.3vw + 46.8vw / .9)}
+.ucb4{position:absolute;left:0;top:0;width:50vw;aspect-ratio:1.06}
+.ucb5{position:absolute;left:53.2vw;top:26.3vw;width:46.8vw;aspect-ratio:.9}
+.ucb6{margin-top:73px;width:64.4vw;aspect-ratio:1.54}
+.ucb7{margin:93px 0 0 9.5vw;width:90.5vw;aspect-ratio:16/9}
+.ucb-note{text-align:right;margin:24px 64px 0}
+
+/* 案C */
+#ucC .uc-tag{margin-bottom:12px}
+.ucc-film{aspect-ratio:16/9;max-height:100vh;background:#0E0F12;overflow:hidden}
+.ucc-line{text-align:center;margin-top:28px;font-size:13px;letter-spacing:.08em;color:#6F675D}
+.ucc-note{text-align:center;margin-top:12px}
+
+/* 案Cの暗い帯が画面にある間は、右下のお問い合わせの札を隠す（このページだけ） */
 body.scn-in .fab{opacity:0!important;visibility:hidden!important;pointer-events:none!important;animation:none!important}
 
 @media (max-width:980px){
-  .day-night .cap{left:40px}
-  .day-row.is-left .side{padding-right:40px}
-  .day-row.is-right .side{padding-left:40px}
-  .day-row .cap h3{font-size:28px}
-  .day-note{margin-left:40px}
+  .uc-tag,.uc-note{margin-left:40px;margin-right:40px}
+  .uca-cap{padding:40px}
+  .uca-cap h3{font-size:26px}
 }
 @media (max-width:720px){
-  .day{padding-bottom:24px}
-  .day-intro{padding:72px 20px 36px}
-  .day-intro h2{font-size:25px}
-  .day-night{height:auto;min-height:0;max-height:none;aspect-ratio:4/5}
-  .day-night::after{height:60%}
-  .day-night .cap{left:20px;right:20px;bottom:24px;max-width:none}
-  .day-night .cap h3{font-size:24px}
-  .day-night .cap p:not(.en){font-size:13.5px}
-  .day-row,.day-row.is-left,.day-row.is-right{display:block;margin-top:48px}
-  .day-row .big{width:100vw;aspect-ratio:4/3!important}
-  .day-row.is-right .big img{object-position:42% 55%}
-  .day .day-row .small{display:none}
-  .day-row .side,.day-row.is-left .side,.day-row.is-right .side{padding:24px 20px 0}
-  .day-row.is-right{display:flex;flex-direction:column-reverse}
-  .day-row .cap h3{font-size:22px}
-  .day-row .cap p:not(.en){font-size:13.5px}
-  .day-note{margin:24px 20px 0}
+  .uc-nav{padding:32px 20px 0;font-size:11.5px;line-height:1.9}
+  .uc-tag{margin:64px 20px 20px;font-size:11px}
+  #ucA .uc-tag{margin-top:48px}
+  .uc-tag b{font-size:12px;display:block;margin:0}
+  .uc-tag span{display:block;margin-top:4px}
+  .uc-note{margin:12px 20px 0}
+
+  .uca-r1,.uca-pair{gap:10px}
+  .uca-tall{aspect-ratio:.593}
+  .uca-cap{padding:0 4px 14px 14px}
+  .uca-cap .en{font-size:9.5px;letter-spacing:.28em}
+  .uca-cap h3{font-size:17px;letter-spacing:.08em;line-height:1.55;margin-top:8px}
+  .uca-ds{display:none}
+  .uca-wide{aspect-ratio:16/10;margin-top:10px}
+  .uca-pair{margin-top:10px}
+  .uca-pair figure{aspect-ratio:4/5}
+  .uca-ds-sp{display:block;margin:24px 20px 0;font-size:13.5px;line-height:1.95;color:#6F675D}
+
+  .ucb-head{padding-top:40px}
+  .ucb-head .en{font-size:10px}
+  .ucb-head h3{font-size:22px;letter-spacing:.12em;margin-top:14px}
+  .ucb-head p:last-child{font-size:13px;line-height:2.1;margin-top:24px}
+  .ucb1{margin:56px 0 0 30%;width:70%}
+  .ucb2{margin-top:40px;width:90%}
+  .ucb3{margin:40px 0 0 30%;width:70%}
+  .ucb-pair{position:static;height:auto;margin-top:48px}
+  .ucb4{position:static;width:64%}
+  .ucb5{position:static;margin:24px 0 0 40%;width:60%}
+  .ucb6{margin-top:40px;width:82%}
+  .ucb7{margin:40px 0 0 12%;width:88%}
+  .ucb-note{margin:16px 20px 0}
+
+  .ucc-film{aspect-ratio:4/5;max-height:none}
+  .ucc-line{margin:20px 20px 0;font-size:12.5px}
 }
-@media (prefers-reduced-motion:reduce){.day-night video{display:none}.day-night{background:#141313 url(../img/scn2/night_pc.jpg) center/cover}}
+@media (prefers-reduced-motion:reduce){.ucc-film video{display:none}.ucc-film{background:#0E0F12 url(../img/uc/uc_c_pc.jpg) center/cover}}
+
+/* 案A：暗い写真の黒のつぶれを少し起こす（デザイナー役の指摘・1211） */
+#ucA .uca-small img,#ucA .uca-wide img,#ucA .uca-pair img{filter:brightness(1.1) contrast(.96)}
