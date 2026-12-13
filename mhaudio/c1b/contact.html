@@ -6,7 +6,7 @@
 <meta name="description" content="カートはありません。メールで使う場所をうかがってから、作り手が組み合わせをご提案し、ご注文をお受けします。お店・ホテルの導入のご相談も、ご自宅の一組も、同じように承ります。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12091325">
+<link rel="stylesheet" href="style.css?v=12131804">
 </head>
 <body class="page contact">
 <header class="gnav" id="gnav">
@@ -43,15 +43,22 @@
 </ol>
 <div class="note" style="margin-top:36px"><h3>試聴できるお店</h3><ul><li>銀座 山野楽器 本店（東京都中央区 銀座）</li><li>代官山 蔦屋書店（東京都渋谷区 代官山）</li><li>二子玉川 蔦屋家電（東京都世田谷区 二子玉川）</li></ul><p style="margin-top:10px;font-size:12px">展示の内容はお店によって異なります。お出かけ前にお問い合わせください。</p></div>
 </div>
-<form class="f" onsubmit="return false">
-<label>お名前<input type="text" placeholder="例：山田 花子"></label>
-<label>メールアドレス<input type="email" placeholder="例：mail@example.jp"></label>
-<label>使う場所<select><option>ご自宅・デスク</option><option>お店</option><option>ホテル・宿</option><option>事務所・その他</option></select></label>
-<label>気になる商品<select><option>まだ決めていない</option><option>WAON</option><option>WAON wn</option><option>WAON take</option><option>UA-1</option><option>DA-1</option><option>オーディオセット</option><option>HA-1</option></select></label>
-<label>ご相談の内容<textarea placeholder="置きたい場所・広さ・今お使いの機器など"></textarea></label>
-<button type="button">相談を送る</button>
-<p>入力欄の見本です。いただいたメールには、作り手が順にお返事します。</p>
+<form class="f" id="askform" action="mailto:monozuki.taro@gmail.com" method="post" enctype="text/plain">
+<label>お名前<input type="text" name="name" required placeholder="例：山田 花子"></label>
+<label>メールアドレス<input type="email" name="email" required placeholder="例：mail@example.jp"></label>
+<label>使う場所<select name="place"><option>ご自宅・デスク</option><option>お店</option><option>ホテル・宿</option><option>事務所・その他</option></select></label>
+<label>気になる商品<select name="item"><option>まだ決めていない</option><option>WAON</option><option>WAON wn</option><option>WAON take</option><option>UA-1</option><option>DA-1</option><option>オーディオセット</option><option>HA-1</option></select></label>
+<label>ご相談の内容<textarea name="body" placeholder="置きたい場所・広さ・今お使いの機器など"></textarea></label>
+<button type="submit">相談を送る</button>
+<p>「相談を送る」を押すと、お使いのメールの画面が開きます。そのまま送信してください。宛先は <a href="mailto:monozuki.taro@gmail.com">monozuki.taro@gmail.com</a> です。いただいたメールには、作り手が順にお返事します。</p>
 </form>
+<script>
+(function(){var f=document.getElementById('askform');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
+var v=function(n){var x=f.elements[n];return x?x.value:''};
+var sub='【ご相談】'+v('item')+'（'+v('place')+'）';
+var body='お名前：'+v('name')+'\nメールアドレス：'+v('email')+'\n使う場所：'+v('place')+'\n気になる商品：'+v('item')+'\n\nご相談の内容：\n'+v('body');
+location.href='mailto:monozuki.taro@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);});})();
+</script>
 </div></div></section>
 <figure class="wide"><img src="../img/katakura_02.jpg" alt="かたくらシルクホテルの客室"><figcaption>かたくらシルクホテル様の客室。リニューアルの計画段階からご相談をいただきました。</figcaption></figure>
 <div style="height:80px"></div>
@@ -69,6 +76,6 @@
     <div class="cp"><span>© MH AUDIO</span><span>デザイン提案（株式会社hoshimi）／実際のサイトではありません</span></div>
   </div>
 </footer>
-<script src="site.js?v=12091325"></script>
+<script src="site.js?v=12131804"></script>
 </body>
 </html>

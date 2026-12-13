@@ -1124,3 +1124,38 @@ body.gy-ch .gy-it figcaption{margin-top:9px}
   .wv-card{padding-top:56px}
 }
 @media (min-width:721px){.wv-txt{padding-top:150px!important}.wv-moji{top:-160px!important;left:-70px!important}}
+
+/* ---------- わ・お・ん：星野様の案（12/13 丸山さん「んがどこか分かりやすいように」「赤箱を参考に、ワクワクする感じで」）
+   見出しの中で、その音になる字に色を付け、下の読みの行で、その音をかるたの札のような丸で見せる ---------- */
+.wv-card h3 .wv-hit{font-weight:600;color:var(--wv-c);position:relative}
+.wv-card h3 .wv-hit::after{content:"";position:absolute;left:8%;right:8%;bottom:.02em;height:.16em;border-radius:99px;background:var(--wv-c);opacity:.35}
+.wv-card:nth-child(1){--wv-c:#C97A2E;--wv-b:#F2B46B}
+.wv-card:nth-child(2){--wv-c:#C4613F;--wv-b:#EE9C7E}
+.wv-card:nth-child(3){--wv-c:#B0841C;--wv-b:#F5CF6E}
+.wv-yomi{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:16px;font-size:13px;letter-spacing:.08em;color:var(--sub)}
+.wv-yomi span{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.wv-yomi i{font-style:normal;font-family:var(--hand);font-weight:600;font-size:15px;letter-spacing:.1em;color:var(--ink);display:inline-flex;align-items:center}
+.wv-yomi i::before{content:"（";color:var(--sub);font-weight:400}
+.wv-yomi i::after{content:"）";color:var(--sub);font-weight:400}
+.wv-yomi em{font-style:normal;display:inline-grid;place-items:center;width:1.75em;height:1.75em;margin:0 .14em;border-radius:50%;
+  background:var(--wv-b);color:#4A2A16;font-size:15px;line-height:1;letter-spacing:0;box-shadow:0 4px 10px rgba(80,40,10,.18);
+  transform:scale(0) rotate(-25deg);transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
+.wv-card.in .wv-yomi em{transform:none}
+.wv-card.in .wv-yomi span:nth-child(1) em{transition-delay:1.1s}
+.wv-card.in .wv-yomi span:nth-child(2) em{transition-delay:1.35s}
+@media (max-width:720px){
+  .wv-yomi{gap:8px 18px;margin-top:12px;font-size:12px}
+  .wv-yomi i,.wv-yomi em{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.wv-yomi em{transform:none;transition:none}}
+/* 「ん」と見出しの間を「わ」と同じに（12/13・見出しが2行になり、んの尾が見出しにかかったため） */
+@media (min-width:721px){.wv-card:nth-child(3) .wv-txt{padding-top:190px!important}.wv-moji.m-n{top:-180px!important}}
+/* コラムの一番上：記事を固定する場所（12/13 丸山さん「一旦空白で良い」。記事が決まったら .col-pin-box の中に写真と題を入れる） */
+.col-pin-sec{padding-bottom:0!important}
+.col-pin-sec + .col-list{padding-top:56px!important}
+.col-pin-k{display:flex;align-items:baseline;gap:16px;font-family:var(--mi);font-size:17px;letter-spacing:.1em;margin-bottom:18px}
+.col-pin-k .en{font-family:var(--en);font-size:11.5px;letter-spacing:.26em;color:var(--sub)}
+.col-pin-box{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;min-height:300px;padding:28px;border:1px solid var(--line);background:rgba(255,255,255,.35)}
+.col-pin-ph{aspect-ratio:16/10;background:rgba(0,0,0,.04)}
+.col-pin-bd{min-height:160px}
+@media (max-width:720px){.col-pin-box{grid-template-columns:1fr;gap:20px;min-height:0;padding:16px}.col-pin-bd{min-height:90px}.col-pin-k{font-size:15px}}

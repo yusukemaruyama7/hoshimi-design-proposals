@@ -185,3 +185,13 @@
   .fz-faq summary::after{top:17px}
   .fz-faq details p{padding:0 4px 22px 28px}
 }
+/* 12/13 星野様のお返事：電源アダプター・もう一つのセット・岡谷市 */
+.fz-adp{margin:56px auto 0!important;max-width:640px;text-align:center}
+.fz-small{margin-top:70px}
+.fz-small>*{min-width:0}
+.fz-small img{box-sizing:border-box;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:transparent;padding:6% 12%;filter:drop-shadow(0 18px 22px rgba(40,28,16,.16))}
+.fz-small .more{display:inline-block;margin-left:10px;font-size:13px;border-bottom:1px solid currentColor}
+.fz-okaya{margin-top:22px;background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.fz-okaya .fz-go{border-color:var(--ink)}
+.fz-okaya .fz-go:hover{background:var(--ink);color:var(--bg)}
+@media (max-width:720px){.fz-adp{text-align:left}.fz-small{margin-top:56px}.fz-okaya{margin-top:16px}}
