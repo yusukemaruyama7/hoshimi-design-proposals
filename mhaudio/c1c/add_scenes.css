@@ -127,7 +127,7 @@ body.scn-in .fab{opacity:0!important;visibility:hidden!important;pointer-events:
   .ucc-film{aspect-ratio:4/5;max-height:none}
   .ucc-line{margin:20px 20px 0;font-size:12.5px}
 }
-@media (prefers-reduced-motion:reduce){.ucc-film video{display:none}.ucc-film{background:#0E0F12 url(../img/uc/uc_c_pc.jpg) center/cover}}
+@media (prefers-reduced-motion:reduce){.ucc-film video{display:none}.ucc-film{background:#0E0F12 url(../img/uc17_c_pc.jpg) center/cover}}
 
 /* 案A：暗い写真の黒のつぶれを少し起こす（デザイナー役の指摘・1211） */
-#ucA .uca-small img,#ucA .uca-wide img,#ucA .uca-pair img{filter:brightness(1.1) contrast(.96)}
+/* 12/17 写真を作り直したので明るさの補正は外した */
