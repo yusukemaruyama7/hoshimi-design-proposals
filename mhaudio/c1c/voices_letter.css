@@ -1,0 +1,55 @@
+/* 12/9 夜：声のページ＝商談の版の並び（3列）のまま、1枚ずつを手紙（便箋）の見た目に */
+.lvpage{background-color:#EFE6D8;background-image:radial-gradient(rgba(120,84,52,.06) 1px,transparent 1.2px),linear-gradient(180deg,#F2EADF,#EADFCF);background-size:22px 22px,100% 100%}
+.lvpage .gnav{background:#F2EADF}
+.lvpage .vcards{gap:56px 40px}
+
+/* 便箋：生成りの紙・薄い罫線・左の赤い綴じ線・上に小さな封の帯 */
+.lvpage .vcard.lv,.lvpage .vcard.lv.r-l,.lvpage .vcard.lv.r-r{
+  position:relative;padding:44px 30px 26px 40px;border-radius:2px;
+  background-color:#FFFCF5;
+  background-image:
+    linear-gradient(90deg,transparent 22px,rgba(176,92,70,.28) 22px,rgba(176,92,70,.28) 23px,transparent 23px),
+    repeating-linear-gradient(180deg,transparent 0,transparent 31px,rgba(120,150,170,.22) 31px,rgba(120,150,170,.22) 32px);
+  background-position:0 0,0 40px;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 16px 30px -18px rgba(60,38,20,.35),0 2px 4px rgba(60,38,20,.06)}
+.lvpage .vcard.lv.r-l{transform:rotate(-.7deg)}
+.lvpage .vcard.lv.r-r{transform:rotate(.6deg)}
+.lvpage .vcard.lv::before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:22px;transform:translateX(-50%) rotate(-2deg);background:rgba(214,190,150,.72);box-shadow:0 1px 2px rgba(60,38,20,.12)}
+.lvpage .vcard.lv:nth-child(3n+2)::before{transform:translateX(-50%) rotate(2.5deg);background:rgba(198,170,140,.7)}
+.lvpage .vcard.lv:nth-child(3n)::before{transform:translateX(-50%) rotate(-.5deg);background:rgba(220,200,170,.75)}
+/* 便箋の下の端を少し折り返したように */
+.lvpage .vcard.lv::after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(135deg,#EFE4D2 0,#E4D6BF 50%,transparent 50%);transform:rotate(180deg);box-shadow:-2px -2px 3px rgba(60,38,20,.06)}
+
+.lv-no{font-family:var(--en);font-size:10.5px;letter-spacing:.22em;color:#9A8572;margin:0 0 18px}
+.lv-no .en{color:#B0765C;margin-right:4px}
+
+/* 本文：手書きに近い字（Klee One）で、罫線に乗る行の高さ */
+.lvpage .vcard.lv .vq p{font-family:var(--hand);font-weight:600;color:#3C2E24;font-size:16px;line-height:32px;letter-spacing:.04em;text-indent:0;padding-left:0}
+.lvpage .vcard.lv .vq p+p{margin-top:0}
+
+/* 差出人：右に寄せて署名のように */
+.lvpage .vcard.lv .vby{border-top:0;margin-top:14px;padding-top:0;text-align:right}
+.lvpage .vcard.lv .vby b{font-family:var(--hand);font-weight:600;font-size:15px;color:#3C2E24;letter-spacing:.06em}
+.lvpage .vcard.lv .vby b::before{content:"── ";color:#B9A58E}
+.lvpage .vcard.lv .vby span{font-size:11px;line-height:1.7;margin-top:2px}
+
+/* 全文：押すと便箋の続きが開く */
+.lv-full{margin-top:16px;border-top:1px dashed #D8C8B4;padding-top:12px}
+.lv-full summary{cursor:pointer;list-style:none;font-size:12px;letter-spacing:.12em;color:#8A5A3B;display:inline-flex;align-items:center;gap:6px}
+.lv-full summary::-webkit-details-marker{display:none}
+.lv-full summary::after{content:"＋";font-size:12px}
+.lv-full[open] summary::after{content:"－"}
+.lv-body{margin-top:10px}
+.lv-body p{font-family:var(--hand);font-weight:400;font-size:14px;line-height:28px;color:#4A3B30;letter-spacing:.03em;overflow-wrap:anywhere}
+.lv-body p+p{margin-top:4px}
+.lvpage .vcard.lv .vsrc{margin-top:12px;text-align:right}
+
+/* トップの一言から飛んで来たとき */
+.lvpage .vcard.lv:target{box-shadow:0 0 0 2px rgba(176,118,92,.45),0 16px 30px -18px rgba(60,38,20,.35)}
+
+@media (max-width:720px){
+  .lvpage .vcards{gap:40px}
+  .lvpage .vcard.lv,.lvpage .vcard.lv.r-l,.lvpage .vcard.lv.r-r{padding:40px 20px 22px 34px;transform:none}
+  .lvpage .vcard.lv .vq p{font-size:15.5px;line-height:30px}
+  .lvpage .vcard.lv{background-image:linear-gradient(90deg,transparent 18px,rgba(176,92,70,.28) 18px,rgba(176,92,70,.28) 19px,transparent 19px),repeating-linear-gradient(180deg,transparent 0,transparent 29px,rgba(120,150,170,.22) 29px,rgba(120,150,170,.22) 30px)}
+}

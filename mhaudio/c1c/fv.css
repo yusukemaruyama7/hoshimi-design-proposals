@@ -1,0 +1,66 @@
+/* 12/17 c1c：最初の画面の前半＝水彩で描いた3つの部屋（このファイルだけで足す）
+   WAON 2台は1枚の透明な重ね絵で、3枚の部屋の上に同じ所に置いたまま動かさない。部屋だけがふわっと入れ替わる。
+   3枚目のあと、今までと同じ動き（右から入る）で「実際に使われている写真」のスライドへ移る。 */
+.wc{position:absolute;inset:0;z-index:6;background:#F8F5F3;color:var(--ink);overflow:hidden;
+  transition:transform 1.6s var(--ease),opacity 1.6s var(--ease);-webkit-tap-highlight-color:transparent}
+.wc.out{transform:translate3d(-6%,0,0);opacity:0;pointer-events:none}
+.wc.gone{display:none}
+.wc-art{position:absolute;left:0;top:0;width:100%;height:100%}
+.wc-art img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.wc-bg{opacity:0;transition:opacity 1.5s cubic-bezier(.45,0,.55,1)}
+.wc-bg.on{opacity:1}
+.wc-sp{z-index:2}
+/* 左の余白の紙の色を少し足して、見出しを読みやすくする */
+.wc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:46%;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(248,245,243,.92) 0%,rgba(248,245,243,.78) 55%,rgba(248,245,243,0) 100%)}
+
+.wc-copy{position:absolute;z-index:3;left:clamp(40px,5.6vw,88px);top:37%;transform:translateY(-50%);max-width:44%}
+.wc-copy .no{font-family:var(--en);font-weight:400;font-size:12px;letter-spacing:.46em;line-height:1;color:var(--sub)}
+.wc-copy .h{font-family:var(--mi);font-weight:400;font-size:clamp(23px,2.05vw,31px);letter-spacing:.2em;line-height:1.5;margin-top:28px;white-space:nowrap}
+.wc-copy .jp{font-family:var(--mi);font-size:13.5px;letter-spacing:.26em;line-height:1.7;margin-top:22px;color:#3d3a35}
+.wc-copy .jp::before{content:"";display:block;width:28px;height:1px;background:var(--line);margin-bottom:22px}
+
+.wc-foot{position:absolute;z-index:3;left:clamp(40px,5.6vw,88px);bottom:26px;max-width:min(520px,40%)}
+.wc-row{display:flex;align-items:center;gap:16px}
+.wc-bars{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex:none}
+.wc-bars li{position:relative;width:26px;height:2px;background:rgba(30,29,27,.16);overflow:hidden}
+.wc-bars li i{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.wc-bars li.done i{transform:scaleX(1)}
+.wc-bars li.on i{animation:wcbar var(--wc-step,5.5s) linear forwards}
+@keyframes wcbar{to{transform:scaleX(1)}}
+.wc-cap{font-family:var(--mi);font-size:13px;letter-spacing:.14em;line-height:1.6;margin:0}
+.wc-cap span{display:inline-block;transition:opacity .6s}
+.wc-skip{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:0 0 3px;border:0;border-bottom:1px solid var(--ink);background:none;font:inherit;font-size:12px;letter-spacing:.14em;color:var(--ink);cursor:pointer}
+.wc-skip::after{content:"→";font-family:var(--en)}
+.wc-skip:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.wc-note{margin:18px 0 0;font-size:10.5px;letter-spacing:.06em;line-height:1.65;color:var(--sub)}
+
+/* 水彩の間は、写真の上の文字・操作・下への矢印の白を隠す（下への矢印だけ墨の色で水彩の上に出す） */
+.hs.wc-on .hs-cover,.hs.wc-on .hs-ctrl,.hs.wc-on .hs-shade{opacity:0;visibility:hidden}
+.hs.wc-on .hs-pin{visibility:hidden}
+.hs.wc-on .hs-down{z-index:7;color:var(--ink);transition:color 1.2s,opacity .4s}
+.hs.wc-leave .hs-cover,.hs.wc-leave .hs-ctrl,.hs.wc-leave .hs-shade{opacity:1;visibility:visible;transition:opacity 1.2s .5s}
+.hs.wc-leave .hs-down{color:#fff}
+
+/* 縦長の画面（スマホ・縦向きのタブレット）：上に見出し、下に絵。絵は横を少し広げ、スピーカー2台が両方入る所で切る */
+.wc.stack::before{display:none}
+.wc.stack .wc-art{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 93%,transparent 100%)}
+.wc.stack .wc-copy{left:0;right:0;top:9%;transform:none;max-width:none;text-align:center}
+.wc.stack .wc-copy .no{font-size:10px;letter-spacing:.42em;margin-right:-.42em}
+.wc.stack .wc-copy .h{font-size:clamp(17px,5vw,24px);letter-spacing:.16em;margin-right:-.16em;margin-top:18px}
+.wc.stack .wc-copy .jp{font-size:11.5px;letter-spacing:.2em;margin-right:-.2em;margin-top:14px}
+.wc.stack .wc-copy .jp::before{margin:0 auto 14px}
+.wc.stack .wc-foot{left:20px;right:20px;bottom:18px;max-width:none}
+.wc.stack .wc-row{gap:12px}
+.wc.stack .wc-bars li{width:20px}
+.wc.stack .wc-cap{font-size:12px;letter-spacing:.1em}
+.wc.stack .wc-skip{margin-top:12px;font-size:11.5px}
+.wc.stack .wc-note{margin-top:12px;font-size:9.5px;letter-spacing:.03em;line-height:1.6}
+/* 縦長の画面では、水彩の間は下への矢印を出さない（下の文字と重なるため） */
+.hs.wc-on.wc-stack:not(.wc-leave) .hs-down{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .wc,.wc-bg,.wc-cap span{transition-duration:.01s !important}
+  .wc-bars li.on i{animation:none;transform:scaleX(1)}
+}
+.wc-bars li.on i{animation-play-state:var(--wc-play,running)}
