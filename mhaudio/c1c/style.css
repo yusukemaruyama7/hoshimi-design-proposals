@@ -1,4 +1,4 @@
-/* MH audio デザイン案 C-1（ご意見を反映）：C-1を土台に、最初の画面・元のロゴ・大きさ比べ・つなぎ方を足した版 */
+/* MHaudio デザイン案 C-1（ご意見を反映）：C-1を土台に、最初の画面・元のロゴ・大きさ比べ・つなぎ方を足した版 */
 :root{
   --bg:#F7F4ED; --band:#EEECE3; --foot:#E4E2D9;
   --ink:#1E1D1B; --sub:#5E5B55; --line:#CFCBC0;
@@ -24,7 +24,7 @@ b,strong{font-weight:400}
 .gnav.over{color:var(--ink);border-bottom:1px solid rgba(0,0,0,.06)}
 .gnav.fixed{position:fixed;background:var(--bg);color:var(--ink);border-bottom:1px solid rgba(0,0,0,.06)}
 .gnav .logo{display:block;flex:none;line-height:0}
-.gnav .logo img{display:block;height:32px;width:auto}
+.gnav .logo img{display:block;height:50px;width:auto}
 .menu ul{display:flex;gap:38px}
 .menu li{position:relative}
 .menu li>a{display:block;font-size:12.5px;letter-spacing:.1em;padding:6px 0;white-space:nowrap;border-bottom:1px solid transparent;transition:border-color .3s}
@@ -152,7 +152,7 @@ p.mt.c{margin-top:100px}
 /* ---------- フッター ---------- */
 .ft{background:var(--foot);padding:90px 0 40px;font-size:12.5px}
 .ft .logo{display:inline-block;line-height:0}
-.ft .logo img{display:block;height:28px;width:auto}
+.ft .logo img{display:block;height:44px;width:auto}
 .ft .addr{color:var(--sub);font-size:12px;margin-top:10px}
 .ft .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:56px}
 .ft .grid b{display:block;font-family:var(--en);font-size:11px;letter-spacing:.2em;margin-bottom:12px}
@@ -337,7 +337,7 @@ table a{border-bottom:1px solid var(--line)}
   :root{--g:28px;--col:100%;--hh:64px}
   body{font-size:14.5px}
   .gnav{padding:0 22px 0 20px}
-  .gnav .logo img{height:26px}
+  .gnav .logo img{height:42px}
   .page .crumb .wrap{padding-top:92px}
   .chero{height:calc(86vh - var(--hh));min-height:480px}
   .chero .no{font-size:15px;margin-bottom:16px}
@@ -438,7 +438,7 @@ h1,h2,h3,.intro,.state,.lhead p,.closing p,.pagehead .lead,.cp span,.say cite,.s
 /* ---------- 最初の画面：場所の写真が右から入れ替わる・押すと近づく ---------- */
 /* トップだけ：上の帯は明るい地のまま細く（ほかのページは変えない） */
 body.home{--hh:60px}
-body.home .gnav .logo img{height:24px}
+body.home .gnav .logo img{height:46px}
 body.home .menu li>a{font-size:12px}
 
 .hs{position:relative;margin-top:var(--hh);overflow:hidden;background:#1d1b18;color:#fff}
@@ -454,19 +454,19 @@ body.home .menu li>a{font-size:12px}
 .hs-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 46% 30% at 50% 50%,rgba(14,12,10,.30) 0%,rgba(14,12,10,0) 100%),linear-gradient(180deg,rgba(14,12,10,.16) 0%,rgba(14,12,10,.06) 30%,rgba(14,12,10,.10) 60%,rgba(14,12,10,.55) 100%);transition:opacity .7s}
 .hs-cover{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .6s}
 /* 文字は真ん中に小さく */
-.hs-copy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 48px);text-align:center;text-shadow:0 0 18px rgba(0,0,0,.35)}
+.hs-copy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 48px);text-align:center;}
 .hs-copy .no{font-family:var(--en);font-weight:400;font-size:12px;letter-spacing:.46em;margin-right:-.46em;line-height:1}
 .hs-copy h1{font-family:var(--mi);font-weight:400;font-size:30px;letter-spacing:.32em;margin-right:-.32em;line-height:1.4;margin-top:30px;white-space:nowrap}
 .hs-copy .jp{font-family:var(--mi);font-size:13px;letter-spacing:.32em;margin-right:-.32em;line-height:1.6;margin-top:26px}
-.hs-cover .hint{position:absolute;left:64px;bottom:44px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;line-height:1.6;opacity:.85;text-shadow:0 0 10px rgba(0,0,0,.45)}
+.hs-cover .hint{position:absolute;left:64px;bottom:44px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;line-height:1.6;opacity:.85;}
 .hs-cover .hint::before{content:"";flex:none;width:11px;height:11px;border:1px solid #fff;border-radius:50%}
 
 .hs-pin{position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;color:#fff;cursor:pointer;opacity:0;transition:opacity .6s .5s;z-index:2}
 .hs-slide.on .hs-pin{opacity:1}
-.hs-pin::before{content:"";position:absolute;inset:11px;border:1px solid rgba(255,255,255,.95);border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.hs-pin::before{content:"";position:absolute;inset:11px;border:1px solid rgba(255,255,255,.95);border-radius:50%;}
 .hs-pin::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff}
 .hs-pin .ring{position:absolute;inset:11px;border:1px solid rgba(255,255,255,.7);border-radius:50%;animation:hsbreathe 3.2s ease-out infinite}
-.hs-pin em{position:absolute;left:44px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--en);font-size:10.5px;letter-spacing:.24em;white-space:nowrap;text-shadow:0 0 10px rgba(0,0,0,.5);opacity:.9;transition:letter-spacing .4s}
+.hs-pin em{position:absolute;left:44px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--en);font-size:10.5px;letter-spacing:.24em;white-space:nowrap;opacity:.9;transition:letter-spacing .4s}
 .hs-pin.lft em{left:auto;right:44px}
 .hs-pin.nolab em{display:none}
 .hs-pin:hover em,.hs-pin:focus-visible em{letter-spacing:.3em}
@@ -477,7 +477,7 @@ body.home .menu li>a{font-size:12px}
 
 /* 右下：場所の名前と、細い線の小さな矢印・何枚目か（進み具合の線は置かない） */
 .hs-ctrl{position:absolute;right:56px;bottom:38px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:4;transition:opacity .5s}
-.hs-place{font-size:11px;letter-spacing:.14em;line-height:1.6;text-shadow:0 0 10px rgba(0,0,0,.5);text-align:right;max-width:320px;opacity:.85}
+.hs-place{font-size:11px;letter-spacing:.14em;line-height:1.6;text-align:right;max-width:320px;opacity:.85}
 .hs-place span{display:inline-block;transition:opacity .5s}
 .hs-nav{display:flex;align-items:center;gap:2px}
 .hs-nav button{position:relative;width:32px;height:32px;padding:0;border:0;background:none;color:#fff;cursor:pointer;opacity:.6;transition:opacity .3s}
@@ -521,7 +521,7 @@ body.home .menu li>a{font-size:12px}
 }
 @media (max-width:720px){
   body.home{--hh:52px}
-  body.home .gnav .logo img{height:22px}
+  body.home .gnav .logo img{height:40px}
   .hs-stage{min-height:460px}
   .hs-copy{top:40%;max-width:calc(100% - 32px)}
   .hs-shade{background:radial-gradient(ellipse 62% 17% at 50% 42%,rgba(14,12,10,.40) 0%,rgba(14,12,10,0) 100%),linear-gradient(180deg,rgba(14,12,10,.14) 0%,rgba(14,12,10,.06) 30%,rgba(14,12,10,.08) 62%,rgba(14,12,10,.55) 100%)}
@@ -681,11 +681,11 @@ br.sp{display:none}
 .wv-more .nw{font-size:11.5px;opacity:.85;letter-spacing:.06em}
 /* 写真は枠からはみ出すくらい大きく */
 .wv-fig{position:relative;margin:-120px -110px 0 0;align-self:start}
-.wv-fig.ph img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:28px;box-shadow:0 18px 40px rgba(40,22,10,.22)}
+.wv-fig.ph img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:28px;}
 .wv-fig.two-ph img:first-child{aspect-ratio:1/1;object-position:50% 50%}
-.wv-fig.two-ph .sub{position:absolute;left:-46px;bottom:-34px;width:40%;height:auto;aspect-ratio:2/3;border-radius:20px;border:6px solid var(--card);box-shadow:0 12px 26px rgba(40,22,10,.2)}
+.wv-fig.two-ph .sub{position:absolute;left:-46px;bottom:-34px;width:40%;height:auto;aspect-ratio:2/3;border-radius:20px;border:6px solid var(--card);}
 .wv-fig.cut{margin:-60px -150px 0 -20px;align-self:center}
-.wv-fig.cut img{width:100%;height:auto;filter:drop-shadow(0 26px 22px rgba(40,22,10,.28))}
+.wv-fig.cut img{width:100%;height:auto;}
 .wv-fig figcaption{font-size:11.5px;letter-spacing:.06em;color:var(--sub);margin-top:16px;text-align:right;padding-right:110px}
 .wv-fig.two-ph figcaption{padding-right:110px}
 .wv-fig.cut figcaption{padding-right:150px;margin-top:6px}
@@ -699,7 +699,7 @@ br.sp{display:none}
 .vc-col.c2{padding-top:90px}
 .vc-col.c3{padding-top:20px}
 .vc-g{display:flex;flex-direction:column;gap:26px}
-.vp{position:relative;background:#fff;padding:10px 10px 12px;box-shadow:0 10px 24px rgba(60,38,20,.16)}
+.vp{position:relative;background:#fff;padding:10px 10px 12px;}
 .vp img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .vp figcaption{font-size:11px;letter-spacing:.06em;color:#7A6B5E;margin-top:8px;line-height:1.5}
 .vp.r-l{transform:rotate(-2deg)}
@@ -769,7 +769,7 @@ br.sp{display:none}
 .vh{text-align:center;font-family:var(--mi);font-weight:400;font-size:19px;letter-spacing:.12em;margin:40px 0 56px}
 .vh .en{display:block;font-family:var(--en);font-size:12px;letter-spacing:.2em;color:#7A6B5E;margin-bottom:8px}
 .vcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 36px;max-width:1080px;margin:0 auto 110px;align-items:start}
-.vcard{background:#FFFDF9;padding:30px 28px 24px;box-shadow:0 8px 20px rgba(60,38,20,.1);border-radius:6px}
+.vcard{background:#FFFDF9;padding:30px 28px 24px;border-radius:6px}
 .vcard.r-l{transform:rotate(-.6deg)}
 .vcard.r-r{transform:rotate(.6deg)}
 .vq p{font-family:var(--hand);font-weight:600;color:var(--ink-k);font-size:17px;line-height:1.8;letter-spacing:.03em}
@@ -803,7 +803,7 @@ br.sp{display:none}
 .wv-txt{padding-top:130px}
 .wv-moji{position:absolute;z-index:4;left:-150px;top:-300px;margin:0!important;font-size:340px;line-height:1;pointer-events:none;
   transform:translate3d(0,var(--py,0px),0) rotate(var(--pr,0deg));will-change:transform}
-.wv-mj{display:inline-block;filter:drop-shadow(0 20px 26px rgba(55,28,10,.30));
+.wv-mj{display:inline-block;
   opacity:0;transform:translateY(90px) scale(.6) rotate(-10deg);transition:opacity 1s ease,transform 1.5s cubic-bezier(.18,1.35,.4,1)}
 .m-wa .wv-mj{color:#F2B46B}
 .m-wo .wv-mj{color:#EE9C7E}
@@ -931,7 +931,7 @@ br.sp{display:none}
 
 /* 動画の下＝「これが WAON です」（12/9 丸山さん「何の商材か分かりづらい。映像はイメージですの下に商品を」） */
 .thisis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:90px;padding-top:70px;border-top:1px solid var(--line)}
-.ti-fig img{width:100%;height:auto;filter:drop-shadow(0 24px 20px rgba(40,22,10,.22))}
+.ti-fig img{width:100%;height:auto;}
 .ti-tx .en{font-size:12px;color:var(--sub);letter-spacing:.3em}
 .ti-tx h3{font-family:var(--mi);font-weight:400;font-size:30px;letter-spacing:.08em;line-height:1.6;margin-top:12px}
 .ti-tx p:not(.en){font-size:15px;line-height:2;margin-top:16px}
@@ -939,7 +939,7 @@ br.sp{display:none}
 .mv{padding-bottom:0}
 /* 「WAON の、」の横の小さな WAON（アイコンのように） */
 .wv-k2{display:inline-flex!important;align-items:center;gap:12px}
-.wv-ico{width:38px;height:auto;filter:drop-shadow(0 4px 5px rgba(40,22,10,.3));transform:rotate(-8deg);animation:wvico 3.2s ease-in-out infinite}
+.wv-ico{width:38px;height:auto;transform:rotate(-8deg);animation:wvico 3.2s ease-in-out infinite}
 @keyframes wvico{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(4deg) translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.wv-ico{animation:none}}
 @media (max-width:720px){
@@ -1031,7 +1031,7 @@ br.sp{display:none}
 @media (max-width:720px){.thisis{grid-template-columns:1fr!important}.ti-fig{justify-self:center}}
 /* お問い合わせ：作り手（星野様）の似顔絵をふわっと（12/9 丸山さん） */
 .closing .maker{margin:34px auto 6px;width:150px;text-align:center}
-.closing .maker img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #FBF8F2;box-shadow:0 12px 26px rgba(60,38,20,.16);animation:mkfloat 5.5s ease-in-out infinite}
+.closing .maker img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #FBF8F2;animation:mkfloat 5.5s ease-in-out infinite}
 .closing .maker figcaption{margin-top:14px;font-family:var(--mi);font-size:15px;letter-spacing:.14em;line-height:1.6}
 .closing .maker figcaption span{display:block;font-family:var(--go);font-size:11px;letter-spacing:.12em;color:var(--sub)}
 @keyframes mkfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -1062,12 +1062,12 @@ body.gy-ch .gy-it figcaption{margin-top:9px}
   font-family:var(--go);font-weight:300;font-size:11px;letter-spacing:.14em;line-height:1.6;color:var(--sub)}
 .vn cite::before{content:"";flex:none;width:18px;height:1px;background:var(--kaki);opacity:.7}
 .vc .vp{padding:0;background:none;transform:none;box-shadow:none}
-.vc .vp img{box-shadow:0 14px 30px -12px rgba(40,26,14,.28)}
+.vc .vp img{}
 .vc-g{gap:24px}
 .vc .vp figcaption{font-family:var(--go);font-size:10.5px;letter-spacing:.12em;color:var(--sub);margin-top:10px}
 .g1 .vp,.g3 .vp,.g6 .vp{margin-left:0;margin-right:0}
 /* 一覧ページ（voices.html）のカードも同じ調子に */
-.vcard,.vcard.r-l,.vcard.r-r{transform:none;border-radius:0;padding:34px 30px 26px;box-shadow:0 14px 30px -16px rgba(40,26,14,.22)}
+.vcard,.vcard.r-l,.vcard.r-r{transform:none;border-radius:0;padding:34px 30px 26px;}
 .vq p{font-size:16px;line-height:2}
 .vq p+p{margin-top:14px}
 .vby{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
@@ -1138,7 +1138,7 @@ body.gy-ch .gy-it figcaption{margin-top:9px}
 .wv-yomi i::before{content:"（";color:var(--sub);font-weight:400}
 .wv-yomi i::after{content:"）";color:var(--sub);font-weight:400}
 .wv-yomi em{font-style:normal;display:inline-grid;place-items:center;width:1.75em;height:1.75em;margin:0 .14em;border-radius:50%;
-  background:var(--wv-b);color:#4A2A16;font-size:15px;line-height:1;letter-spacing:0;box-shadow:0 4px 10px rgba(80,40,10,.18);
+  background:var(--wv-b);color:#4A2A16;font-size:15px;line-height:1;letter-spacing:0;
   transform:scale(0) rotate(-25deg);transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
 .wv-card.in .wv-yomi em{transform:none}
 .wv-card.in .wv-yomi span:nth-child(1) em{transition-delay:1.1s}
@@ -1159,3 +1159,13 @@ body.gy-ch .gy-it figcaption{margin-top:9px}
 .col-pin-ph{aspect-ratio:16/10;background:rgba(0,0,0,.04)}
 .col-pin-bd{min-height:160px}
 @media (max-width:720px){.col-pin-box{grid-template-columns:1fr;gap:20px;min-height:0;padding:16px}.col-pin-bd{min-height:90px}.col-pin-k{font-size:15px}}
+
+/* 12/19 星野様：写真を押すと一時停止。止まっている間だけ小さな札を出す（影なし・細い線の枠） */
+.hs-stage::after{content:"一時停止中　もう一度押すと再開します";position:absolute;left:50%;top:22px;z-index:6;transform:translateX(-50%);padding:6px 14px;font-size:11px;letter-spacing:.12em;line-height:1.6;color:#fff;background:rgba(30,29,27,.55);border:1px solid rgba(255,255,255,.6);border-radius:999px;opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.hs.hs-paused .hs-stage::after{opacity:1}
+.hs.hs-paused .hs-kb{animation-play-state:paused!important}
+
+/* 12/20 事例の一覧「こんな場所でも」：3つを同じ幅で並べる */
+.cases-more{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:8px}
+.cases-more .note{margin:0}
+@media (max-width:720px){.cases-more{grid-template-columns:1fr}}

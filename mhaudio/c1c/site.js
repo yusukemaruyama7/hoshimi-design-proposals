@@ -29,7 +29,8 @@
     var panel=hs.querySelector('.hs-panel'),infos=[].slice.call(panel.querySelectorAll('.hs-info'));
     var placeEl=hs.querySelector('.hs-place span'),countEl=hs.querySelector('.hs-count b');
     var copyEl=hs.querySelector('.hs-copy'),hintEl=hs.querySelector('.hs-cover .hint');
-    var N=slides.length,cur=0,state='idle',timer=0,resumeT=0,zoomed=null,geo=[],seen=true;
+    var N=slides.length,cur=0,state='idle',timer=0,resumeT=0,zoomed=null,geo=[],seen=true,paused=false,pauseT=0;
+    var PAUSE_MAX=10000; // 12/19 星野様：押すと一時停止、もう一度押すと再開、10秒たったら自動で再開
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var INTERVAL=7000,SLIDE=reduce?20:1600,ZOOM=reduce?20:1200,PANEL_AT=0.7,KB=9500,KBS=1.06;
     var fine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -229,7 +230,7 @@
     // 自動の入れ替え（近づいている間・画面の外・別のタブの間は止める）
     function startAuto(){
       clearTimeout(timer);clearTimeout(resumeT);
-      if(reduce||state!=='idle')return;
+      if(reduce||state!=='idle'||paused)return;
       timer=setTimeout(function(){if(seen&&!document.hidden)next();else startAuto()},INTERVAL);
     }
     function stopAuto(){clearTimeout(timer);clearTimeout(resumeT)}
@@ -246,7 +247,9 @@
         }
       });
     });
-    stage.addEventListener('click',function(){if(state==='zoomed')close()});
+    function pause(){paused=true;stopAuto();hs.classList.add('hs-paused');clearTimeout(pauseT);pauseT=setTimeout(unpause,PAUSE_MAX)}
+    function unpause(){if(!paused)return;paused=false;clearTimeout(pauseT);hs.classList.remove('hs-paused');startAuto()}
+    stage.addEventListener('click',function(){if(state==='zoomed'){close();return}if(state==='idle'){paused?unpause():pause()}});
     panel.addEventListener('click',function(e){e.stopPropagation()});
     hs.querySelector('.hs-back').addEventListener('click',close);
     document.addEventListener('keydown',function(e){

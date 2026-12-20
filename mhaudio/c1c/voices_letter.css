@@ -11,14 +11,14 @@
     linear-gradient(90deg,transparent 22px,rgba(176,92,70,.28) 22px,rgba(176,92,70,.28) 23px,transparent 23px),
     repeating-linear-gradient(180deg,transparent 0,transparent 31px,rgba(120,150,170,.22) 31px,rgba(120,150,170,.22) 32px);
   background-position:0 0,0 40px;
-  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 16px 30px -18px rgba(60,38,20,.35),0 2px 4px rgba(60,38,20,.06)}
+  }
 .lvpage .vcard.lv.r-l{transform:rotate(-.7deg)}
 .lvpage .vcard.lv.r-r{transform:rotate(.6deg)}
-.lvpage .vcard.lv::before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:22px;transform:translateX(-50%) rotate(-2deg);background:rgba(214,190,150,.72);box-shadow:0 1px 2px rgba(60,38,20,.12)}
+.lvpage .vcard.lv::before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:22px;transform:translateX(-50%) rotate(-2deg);background:rgba(214,190,150,.72);}
 .lvpage .vcard.lv:nth-child(3n+2)::before{transform:translateX(-50%) rotate(2.5deg);background:rgba(198,170,140,.7)}
 .lvpage .vcard.lv:nth-child(3n)::before{transform:translateX(-50%) rotate(-.5deg);background:rgba(220,200,170,.75)}
 /* 便箋の下の端を少し折り返したように */
-.lvpage .vcard.lv::after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(135deg,#EFE4D2 0,#E4D6BF 50%,transparent 50%);transform:rotate(180deg);box-shadow:-2px -2px 3px rgba(60,38,20,.06)}
+.lvpage .vcard.lv::after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(135deg,#EFE4D2 0,#E4D6BF 50%,transparent 50%);transform:rotate(180deg);}
 
 .lv-no{font-family:var(--en);font-size:10.5px;letter-spacing:.22em;color:#9A8572;margin:0 0 18px}
 .lv-no .en{color:#B0765C;margin-right:4px}
@@ -45,7 +45,7 @@
 .lvpage .vcard.lv .vsrc{margin-top:12px;text-align:right}
 
 /* トップの一言から飛んで来たとき */
-.lvpage .vcard.lv:target{box-shadow:0 0 0 2px rgba(176,118,92,.45),0 16px 30px -18px rgba(60,38,20,.35)}
+.lvpage .vcard.lv:target{outline:2px solid rgba(176,118,92,.45);outline-offset:0}
 
 @media (max-width:720px){
   .lvpage .vcards{gap:40px}

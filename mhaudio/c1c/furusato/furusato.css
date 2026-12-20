@@ -189,9 +189,21 @@
 .fz-adp{margin:56px auto 0!important;max-width:640px;text-align:center}
 .fz-small{margin-top:70px}
 .fz-small>*{min-width:0}
-.fz-small img{box-sizing:border-box;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:transparent;padding:6% 12%;filter:drop-shadow(0 18px 22px rgba(40,28,16,.16))}
+.fz-small img{box-sizing:border-box;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:transparent;padding:6% 12%;}
 .fz-small .more{display:inline-block;margin-left:10px;font-size:13px;border-bottom:1px solid currentColor}
 .fz-okaya{margin-top:22px;background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .fz-okaya .fz-go{border-color:var(--ink)}
 .fz-okaya .fz-go:hover{background:var(--ink);color:var(--bg)}
 @media (max-width:720px){.fz-adp{text-align:left}.fz-small{margin-top:56px}.fz-okaya{margin-top:16px}}
+
+/* 12/19 星野様：扱いのあるサイトの例（影なし・細い線） */
+.fz-sites{margin-top:40px;padding:32px 36px;border:1px solid rgba(138,90,59,.28);border-radius:14px;background:#FFFCF6}
+.fz-sites h3{font-family:var(--mi);font-weight:500;font-size:20px;line-height:1.6;margin:6px 0 12px}
+.fz-sites>p{font-size:14px;line-height:1.9}
+.fz-sites-g{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;margin:20px 0 6px}
+.fz-sites-g b{display:block;font-size:14px;letter-spacing:.08em;padding-bottom:8px;border-bottom:1px solid rgba(138,90,59,.25);margin-bottom:8px}
+.fz-sites-g ul{list-style:none;margin:0;padding:0}
+.fz-sites-g li{padding:6px 0;font-size:14px;line-height:1.6}
+.fz-sites-g a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.fz-sites-g a::after{content:" ↗";font-size:11px;color:#8A5A3B}
+@media (max-width:720px){.fz-sites{padding:24px 20px}.fz-sites-g{grid-template-columns:1fr}}
