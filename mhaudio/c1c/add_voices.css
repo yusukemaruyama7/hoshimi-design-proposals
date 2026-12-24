@@ -95,4 +95,4 @@
 /* 12/24 お客様の声に、顔を描かない鉛筆と淡い水彩の挿絵を添える（声の場面だけ・人は描かない） */
 .vn .vsk{display:block;width:104px;height:104px;margin:0 0 10px;mix-blend-mode:multiply}
 .vn.big .vsk{width:112px;height:112px}
-@media (max-width:720px){.vn .vsk,.vn.big .vsk{width:72px;height:72px;margin-bottom:6px}}
+@media (max-width:720px){.vn .vsk,.vn.big .vsk{float:right;width:58px;height:58px;margin:0 0 4px 8px}.vn cite{clear:right}}
