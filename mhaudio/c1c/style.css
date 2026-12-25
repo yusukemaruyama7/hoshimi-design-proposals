@@ -24,7 +24,7 @@ b,strong{font-weight:400}
 .gnav.over{color:var(--ink);border-bottom:1px solid rgba(0,0,0,.06)}
 .gnav.fixed{position:fixed;background:var(--bg);color:var(--ink);border-bottom:1px solid rgba(0,0,0,.06)}
 .gnav .logo{display:block;flex:none;line-height:0}
-.gnav .logo img{display:block;height:50px;width:auto}
+.gnav .logo img{display:block;height:40px;width:auto}
 .menu ul{display:flex;gap:38px}
 .menu li{position:relative}
 .menu li>a{display:block;font-size:12.5px;letter-spacing:.1em;padding:6px 0;white-space:nowrap;border-bottom:1px solid transparent;transition:border-color .3s}
@@ -337,7 +337,7 @@ table a{border-bottom:1px solid var(--line)}
   :root{--g:28px;--col:100%;--hh:64px}
   body{font-size:14.5px}
   .gnav{padding:0 22px 0 20px}
-  .gnav .logo img{height:42px}
+  .gnav .logo img{height:34px}
   .page .crumb .wrap{padding-top:92px}
   .chero{height:calc(86vh - var(--hh));min-height:480px}
   .chero .no{font-size:15px;margin-bottom:16px}
@@ -438,7 +438,7 @@ h1,h2,h3,.intro,.state,.lhead p,.closing p,.pagehead .lead,.cp span,.say cite,.s
 /* ---------- 最初の画面：場所の写真が右から入れ替わる・押すと近づく ---------- */
 /* トップだけ：上の帯は明るい地のまま細く（ほかのページは変えない） */
 body.home{--hh:60px}
-body.home .gnav .logo img{height:46px}
+body.home .gnav .logo img{height:38px}
 body.home .menu li>a{font-size:12px}
 
 .hs{position:relative;margin-top:var(--hh);overflow:hidden;background:#1d1b18;color:#fff}
@@ -521,7 +521,7 @@ body.home .menu li>a{font-size:12px}
 }
 @media (max-width:720px){
   body.home{--hh:52px}
-  body.home .gnav .logo img{height:40px}
+  body.home .gnav .logo img{height:32px}
   .hs-stage{min-height:460px}
   .hs-copy{top:40%;max-width:calc(100% - 32px)}
   .hs-shade{background:radial-gradient(ellipse 62% 17% at 50% 42%,rgba(14,12,10,.40) 0%,rgba(14,12,10,0) 100%),linear-gradient(180deg,rgba(14,12,10,.14) 0%,rgba(14,12,10,.06) 30%,rgba(14,12,10,.08) 62%,rgba(14,12,10,.55) 100%)}
