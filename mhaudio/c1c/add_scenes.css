@@ -159,7 +159,7 @@ body.scn-in .fab{opacity:0!important;visibility:hidden!important;pointer-events:
   .uca2-cap h3,.uca3-cap h3{font-size:26px}
 }
 @media (max-width:720px){
-  .uca2-wide{aspect-ratio:16/10}
+  .uca2-wide{aspect-ratio:2/1}
   .uca2-r2{grid-template-columns:1fr;gap:4px;margin-top:4px}
   .uca2-cap{padding:28px 20px 20px}
   .uca2-cap .en{font-size:9.5px;letter-spacing:.28em}
