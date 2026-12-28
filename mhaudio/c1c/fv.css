@@ -10,6 +10,8 @@
 .wc-bg{opacity:0;transition:opacity 1.5s cubic-bezier(.45,0,.55,1)}
 .wc-bg.on{opacity:1}
 .wc-sp{z-index:2}
+.wc-amp{z-index:1;opacity:0;transition:opacity 1.5s cubic-bezier(.45,0,.55,1)}
+.wc-amp.on{opacity:1}
 /* 左の余白の紙の色を少し足して、見出しを読みやすくする */
 .wc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:46%;z-index:1;pointer-events:none;
   background:linear-gradient(90deg,rgba(248,245,243,.92) 0%,rgba(248,245,243,.78) 55%,rgba(248,245,243,0) 100%)}
@@ -60,7 +62,7 @@
 .hs.wc-on.wc-stack:not(.wc-leave) .hs-down{opacity:0;pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){
-  .wc,.wc-bg,.wc-cap span{transition-duration:.01s !important}
+  .wc,.wc-bg,.wc-amp,.wc-cap span{transition-duration:.01s !important}
   .wc-bars li.on i{animation:none;transform:scaleX(1)}
 }
 .wc-bars li.on i{animation-play-state:var(--wc-play,running)}

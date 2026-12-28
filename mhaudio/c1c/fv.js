@@ -1,12 +1,12 @@
 /* 12/17 c1c：最初の画面の前半＝水彩で描いた3つの部屋。
-   - WAON 2台と UA-1 は、実物の写真の切り抜きを重ねた透明な絵1枚（fv_waon10.png＝12/28 15時40分：アンプを低い角度から撮った写真（ua1_01）に替えて台の角度に合わせ、2枚目の花瓶と重ならないよう左のスピーカーの左へ移した。前の版 fv_waon9.png＝12/28 15時半：2枚目のリビングで台の縁から落ちそうだったスピーカー2台とアンプを天板の奥へ寄せた。前の版 fv_waon8.png＝12/28 15時：アンプを実寸の比に小さくし天板の奥へ・色と光を部屋に合わせた。前の版 fv_waon7.png＝12/28 午後：実物の写真（waon_18 の左のスピーカーを左右反転・ua1_07 の右のアンプ）を高い解像度のまま切り抜き、2倍の細かさで重ねた。台座は平らに置かれた写真のまま。アンプは明るさを部屋に合わせた）に 
+   - WAON 2台と UA-1 は、実物の写真の切り抜きを重ねた透明な絵（スピーカー＝fv_waon_sp.png・アンプ＝部屋ごとに fv_amp_c3/a/b.png。12/28 15時50分：アンプを前の角度（ua1_07）に戻し、部屋ごとに2台のスピーカーの間の真ん中寄りで物と重ならない場所へ置いた。その前の版 fv_waon10.png＝12/28 15時40分：アンプを低い角度から撮った写真（ua1_01）に替えて台の角度に合わせ、2枚目の花瓶と重ならないよう左のスピーカーの左へ移した。前の版 fv_waon9.png＝12/28 15時半：2枚目のリビングで台の縁から落ちそうだったスピーカー2台とアンプを天板の奥へ寄せた。前の版 fv_waon8.png＝12/28 15時：アンプを実寸の比に小さくし天板の奥へ・色と光を部屋に合わせた。前の版 fv_waon7.png＝12/28 午後：実物の写真（waon_18 の左のスピーカーを左右反転・ua1_07 の右のアンプ）を高い解像度のまま切り抜き、2倍の細かさで重ねた。台座は平らに置かれた写真のまま。アンプは明るさを部屋に合わせた）に 
    - 部屋は約4秒ずつ見せ、約1.5秒でふわっと入れ替える。3枚目のあと、今の写真のスライドと同じ動き（今の画面は左へ少し流れて薄くなり、次が右から入る・1.6秒）で写真の1枚目へ。
    - 動きを減らす設定の人には、入れ替えだけ（ふわっと・横の動きなし）。
    - 写真のスライド（site.js）は、ここが終わってから自動の入れ替えを始める（'wc:done' の知らせで）。 */
 (function(){
   var hs=document.querySelector('.hs.wc-on');if(!hs)return;
   var wc=hs.querySelector('.wc'),stage=hs.querySelector('.hs-stage'),art=wc.querySelector('.wc-art');
-  var bgs=[].slice.call(wc.querySelectorAll('.wc-bg')),bars=[].slice.call(wc.querySelectorAll('.wc-bars li'));
+  var bgs=[].slice.call(wc.querySelectorAll('.wc-bg')),bars=[].slice.call(wc.querySelectorAll('.wc-bars li')),amps=[].slice.call(wc.querySelectorAll('.wc-amp'));
   var cap=wc.querySelector('.wc-cap span'),copy=wc.querySelector('.wc-copy'),foot=wc.querySelector('.wc-foot');
   var CAPS=['台所で、料理と会話のそばに','リビングで、ゆっくりくつろいで','机で、仕事や動画づくりのそばに'];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,7 +51,7 @@
     var im=bgs[i];
     ready(im).then(function(){
       if(left)return;
-      bgs.forEach(function(b,k){b.classList.toggle('on',k===i)});
+      bgs.forEach(function(b,k){b.classList.toggle('on',k===i)});amps.forEach(function(b,k){b.classList.toggle('on',k===i)});
       setBar(i);
       cap.style.opacity=0;
       setTimeout(function(){cap.textContent=CAPS[i];cap.style.opacity=''},reduce?0:FADE*.45);
