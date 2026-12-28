@@ -1169,3 +1169,6 @@ body.gy-ch .gy-it figcaption{margin-top:9px}
 .cases-more{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:8px}
 .cases-more .note{margin:0}
 @media (max-width:720px){.cases-more{grid-template-columns:1fr}}
+/* 12/28 和音：漢字の上に小さいひらがなを載せる（わ・お・ん にかけた字） */
+.wv-card h3{line-height:1.9}
+.wv-card h3 .wv-hit rt{font-family:var(--hand),var(--mi);font-size:.5em;font-weight:700;letter-spacing:0;color:var(--wv-c);line-height:1;padding-bottom:.15em;ruby-align:center;text-align:center}
