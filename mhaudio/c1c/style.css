@@ -24,7 +24,7 @@ b,strong{font-weight:400}
 .gnav.over{color:var(--ink);border-bottom:1px solid rgba(0,0,0,.06)}
 .gnav.fixed{position:fixed;background:var(--bg);color:var(--ink);border-bottom:1px solid rgba(0,0,0,.06)}
 .gnav .logo{display:block;flex:none;line-height:0}
-.gnav .logo img{display:block;height:40px;width:auto}
+.gnav .logo img{display:block;height:52px;width:auto;transform:translateY(17.45%)}
 .menu ul{display:flex;gap:38px}
 .menu li{position:relative}
 .menu li>a{display:block;font-size:12.5px;letter-spacing:.1em;padding:6px 0;white-space:nowrap;border-bottom:1px solid transparent;transition:border-color .3s}
@@ -152,7 +152,7 @@ p.mt.c{margin-top:100px}
 /* ---------- フッター ---------- */
 .ft{background:var(--foot);padding:90px 0 40px;font-size:12.5px}
 .ft .logo{display:inline-block;line-height:0}
-.ft .logo img{display:block;height:44px;width:auto}
+.ft .logo img{display:block;height:40px;width:auto}
 .ft .addr{color:var(--sub);font-size:12px;margin-top:10px}
 .ft .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:56px}
 .ft .grid b{display:block;font-family:var(--en);font-size:11px;letter-spacing:.2em;margin-bottom:12px}
@@ -337,7 +337,7 @@ table a{border-bottom:1px solid var(--line)}
   :root{--g:28px;--col:100%;--hh:64px}
   body{font-size:14.5px}
   .gnav{padding:0 22px 0 20px}
-  .gnav .logo img{height:34px}
+  .gnav .logo img{height:41px}
   .page .crumb .wrap{padding-top:92px}
   .chero{height:calc(86vh - var(--hh));min-height:480px}
   .chero .no{font-size:15px;margin-bottom:16px}

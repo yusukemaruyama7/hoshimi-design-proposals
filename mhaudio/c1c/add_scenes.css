@@ -46,20 +46,20 @@
 .uc-nav{text-align:center;padding:40px 24px 0;font-size:12px;color:#8A847A;letter-spacing:.06em}
 .uc-nav a{color:#26221E;text-decoration:none}
 
-.uc-tag{margin:96px 64px 28px;padding-top:16px;border-top:1px solid #CFCBC0;font-size:12px;color:#8A847A;letter-spacing:.06em}
+.uc-tag{margin:72px 64px 20px;padding-top:16px;border-top:1px solid #CFCBC0;font-size:12px;color:#8A847A;letter-spacing:.06em}
 #ucA .uc-tag{margin-top:72px}
 .uc-tag b{font-weight:500;font-size:13px;letter-spacing:.12em;color:#26221E;margin-right:16px}
 
 /* 案A */
-.uca-r1,.uca-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.uca-r1,.uca-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .uca-tall{aspect-ratio:4/5}
 .uca-side{display:flex;flex-direction:column}
 .uca-cap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:56px}
 .uca-cap h3{font-size:30px;margin-top:14px}
 .uca-ds{font-size:14px;line-height:2;color:#6F675D;margin-top:16px;max-width:420px}
 .uca-small{aspect-ratio:3/2}
-.uca-wide{aspect-ratio:21/9;margin-top:12px}
-.uca-pair{margin-top:12px}
+.uca-wide{aspect-ratio:21/9;margin-top:6px}
+.uca-pair{margin-top:6px}
 .uca-pair figure{aspect-ratio:4/3}
 .uca-ds-sp{display:none}
 
@@ -99,14 +99,14 @@ body.scn-in .fab{opacity:0!important;visibility:hidden!important;pointer-events:
   .uc-tag span{display:block;margin-top:4px}
   .uc-note{margin:12px 20px 0}
 
-  .uca-r1,.uca-pair{gap:10px}
+  .uca-r1,.uca-pair{gap:4px}
   .uca-tall{aspect-ratio:.593}
   .uca-cap{padding:0 4px 14px 14px}
   .uca-cap .en{font-size:9.5px;letter-spacing:.28em}
   .uca-cap h3{font-size:17px;letter-spacing:.08em;line-height:1.55;margin-top:8px}
   .uca-ds{display:none}
-  .uca-wide{aspect-ratio:16/10;margin-top:10px}
-  .uca-pair{margin-top:10px}
+  .uca-wide{aspect-ratio:16/10;margin-top:4px}
+  .uca-pair{margin-top:4px}
   .uca-pair figure{aspect-ratio:4/5}
   .uca-ds-sp{display:block;margin:24px 20px 0;font-size:13.5px;line-height:1.95;color:#6F675D}
 
@@ -131,3 +131,49 @@ body.scn-in .fab{opacity:0!important;visibility:hidden!important;pointer-events:
 
 /* 案A：暗い写真の黒のつぶれを少し起こす（デザイナー役の指摘・1211） */
 /* 12/17 写真を作り直したので明るさの補正は外した */
+
+/* ===== 12/28 打ち合わせ後の直し：案B・案Cを外し、案Aの派生を2つ（写真の間は 6px・スマホ 4px） ===== */
+/* 案A-2 */
+.uca2-wide{aspect-ratio:21/9}
+.uca2-r2{display:grid;grid-template-columns:5fr 7fr;gap:6px;margin-top:6px}
+.uca2-cap{display:flex;flex-direction:column;justify-content:center;padding:48px 56px}
+.uca2-cap h3{font-size:30px;margin-top:14px}
+.uca2-r2img{aspect-ratio:3/2}
+.uca2-r3{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.uca2-tall{aspect-ratio:4/5}
+.uca2-stack{display:grid;grid-template-rows:1fr 1fr;gap:6px;min-height:0}
+.uca2-stack figure{min-height:0;overflow:hidden}
+.uca2-stack picture{display:block;height:100%}
+/* 案A-3 */
+.uca3-r1{display:grid;grid-template-columns:7fr 4fr;gap:6px}
+.uca3-big{aspect-ratio:16/9}
+.uca3-side{min-height:0;overflow:hidden}
+.uca3-cap{text-align:center;padding:56px 24px 52px}
+.uca3-cap h3{font-size:30px;margin-top:14px}
+.uca3-cap .uca-ds{margin:16px auto 0}
+.uca3-r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.uca3-r2 figure{aspect-ratio:3/2}
+@media (max-width:980px){
+  .uca2-cap{padding:32px 36px}
+  .uca2-cap h3,.uca3-cap h3{font-size:26px}
+}
+@media (max-width:720px){
+  .uca2-wide{aspect-ratio:16/10}
+  .uca2-r2{grid-template-columns:1fr;gap:4px;margin-top:4px}
+  .uca2-cap{padding:28px 20px 20px}
+  .uca2-cap .en{font-size:9.5px;letter-spacing:.28em}
+  .uca2-cap h3{font-size:19px;letter-spacing:.08em;margin-top:8px}
+  .uca2-cap .uca-ds{display:none}
+  .uca2-r3{gap:4px;margin-top:4px}
+  .uca2-tall{aspect-ratio:3/5}
+  .uca2-stack{gap:4px}
+  #ucA2 .uca-ds-sp{display:block;margin:20px 20px 0;font-size:13.5px;line-height:1.95;color:#6F675D}
+  .uca3-r1{grid-template-columns:1fr;gap:4px}
+  .uca3-big{aspect-ratio:16/10}
+  .uca3-side{aspect-ratio:4/3}
+  .uca3-cap{padding:32px 20px 28px}
+  .uca3-cap .en{font-size:9.5px;letter-spacing:.28em}
+  .uca3-cap h3{font-size:19px;letter-spacing:.08em;margin-top:8px}
+  .uca3-cap .uca-ds{font-size:13.5px;line-height:1.95}
+  .uca3-r2{grid-template-columns:1fr;gap:4px}
+}
