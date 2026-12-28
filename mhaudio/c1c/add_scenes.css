@@ -135,23 +135,24 @@ body.scn-in .fab{opacity:0!important;visibility:hidden!important;pointer-events:
 /* ===== 12/28 打ち合わせ後の直し：案B・案Cを外し、案Aの派生を2つ（写真の間は 6px・スマホ 4px） ===== */
 /* 案A-2 */
 .uca2-wide{aspect-ratio:21/9}
-.uca2-r2{display:grid;grid-template-columns:5fr 7fr;gap:6px;margin-top:6px}
+.uca2-r2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px;margin-top:6px}
 .uca2-cap{display:flex;flex-direction:column;justify-content:center;padding:48px 56px}
 .uca2-cap h3{font-size:30px;margin-top:14px}
 .uca2-r2img{aspect-ratio:3/2}
-.uca2-r3{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.uca2-r3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:6px}
 .uca2-tall{aspect-ratio:4/5}
 .uca2-stack{display:grid;grid-template-rows:1fr 1fr;gap:6px;min-height:0}
 .uca2-stack figure{min-height:0;overflow:hidden}
 .uca2-stack picture{display:block;height:100%}
 /* 案A-3 */
-.uca3-r1{display:grid;grid-template-columns:7fr 4fr;gap:6px}
+.uca3-r1{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:6px}
 .uca3-big{aspect-ratio:16/9}
-.uca3-side{min-height:0;overflow:hidden}
+.uca3-side{position:relative;min-height:0;overflow:hidden}
+.uca3-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .uca3-cap{text-align:center;padding:56px 24px 52px}
 .uca3-cap h3{font-size:30px;margin-top:14px}
 .uca3-cap .uca-ds{margin:16px auto 0}
-.uca3-r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.uca3-r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
 .uca3-r2 figure{aspect-ratio:3/2}
 @media (max-width:980px){
   .uca2-cap{padding:32px 36px}
@@ -171,6 +172,7 @@ body.scn-in .fab{opacity:0!important;visibility:hidden!important;pointer-events:
   .uca3-r1{grid-template-columns:1fr;gap:4px}
   .uca3-big{aspect-ratio:16/10}
   .uca3-side{aspect-ratio:4/3}
+  .uca3-side img{object-position:50% 40%}
   .uca3-cap{padding:32px 20px 28px}
   .uca3-cap .en{font-size:9.5px;letter-spacing:.28em}
   .uca3-cap h3{font-size:19px;letter-spacing:.08em;margin-top:8px}
