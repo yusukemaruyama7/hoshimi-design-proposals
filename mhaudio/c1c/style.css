@@ -10,8 +10,8 @@
   --hh:80px; --ease:cubic-bezier(.22,.61,.36,1); --zease:cubic-bezier(.33,0,.12,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--go);font-weight:300;font-size:15px;line-height:1.95;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--go);font-weight:300;font-size:15px;line-height:1.95;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 ul,ol{list-style:none}
@@ -521,7 +521,7 @@ body.home .menu li>a{font-size:14px}
 }
 @media (max-width:720px){
   body.home{--hh:52px}
-  body.home .gnav .logo img{height:39px}
+  body.home .gnav .logo img{height:34px}
   .hs-stage{min-height:460px}
   .hs-copy{top:40%;max-width:calc(100% - 32px)}
   .hs-shade{background:radial-gradient(ellipse 62% 17% at 50% 42%,rgba(14,12,10,.40) 0%,rgba(14,12,10,0) 100%),linear-gradient(180deg,rgba(14,12,10,.14) 0%,rgba(14,12,10,.06) 30%,rgba(14,12,10,.08) 62%,rgba(14,12,10,.55) 100%)}
